@@ -1,0 +1,8 @@
+# Keep the repository LF everywhere; Windows editors and scripts must not reintroduce CRLF.
+* text=auto eol=lf
+# Binary assets
+*.png binary
+*.woff2 binary
+*.zip binary
+# Audit evidence is kept byte-for-byte as recorded (its hashes are listed in evidence/audit-inventory-2026-12-01.json)
+evidence/audit-* -text
