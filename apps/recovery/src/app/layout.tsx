@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
   referrer: 'no-referrer',
 };
-export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#0b1522' };
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#05080c' };
 
 /** Visitor layout: no navigation, no account, no operator controls, no wallet prompt. */
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -27,37 +27,46 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <meta httpEquiv="Content-Security-Policy" content={META_CSP} />
         </head>
       ) : null}
-      <body>
+      <body className="flex min-h-dvh flex-col bg-void">
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-surface focus:px-4 focus:py-3 focus:shadow-pop">
           Skip to main content
         </a>
         <EnvironmentBanner environment={RECOVERY_ENV} label="Fork test environment · not X Layer mainnet" />
-        <header className="border-b border-line bg-surface">
-          <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-3 px-4 sm:px-6">
+        <header className="on-night border-b border-hair bg-void text-on-night">
+          <div className="mx-auto flex h-[4.25rem] w-full max-w-6xl items-center justify-between gap-3 px-5 sm:px-8">
             <div className="flex items-center gap-3">
-              <Logo className="text-lg" />
-              <span className="hidden h-5 w-px bg-line sm:block" aria-hidden />
-              <p className="hidden text-[0.9375rem] font-medium text-muted sm:block">Recovery page</p>
+              <Logo className="font-display text-xl text-on-night [&_svg]:text-accent-night" />
+              <span className="hidden rounded-full border border-hair-strong px-2.5 py-1 font-mono text-[0.75rem] uppercase tracking-[0.16em] text-on-night-muted sm:inline-block">
+                Recovery portal
+              </span>
             </div>
             {PRODUCT_URL ? (
-              <a href={PRODUCT_URL} rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-[0.9375rem] font-medium">
+              <a href={PRODUCT_URL} rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-[0.95rem] font-medium text-accent-night no-underline hover:underline">
                 What is Fallback?
               </a>
             ) : null}
           </div>
         </header>
-        <main id="main" tabIndex={-1} className="outline-none">
+        <main id="main" tabIndex={-1} className="on-night flex-1 bg-void text-on-night outline-none">
           {children}
         </main>
-        <footer className="border-t border-line bg-surface">
-          <div className="mx-auto max-w-5xl space-y-2 px-4 py-8 text-sm text-muted sm:px-6">
-            <p className="max-w-prose">
-              This page needs no account, wallet or cookies. It reads files from the blockchain in your browser and compares them with a release the publisher approved. It cannot tell you that the
-              code is free of bugs or malicious logic.
+        <footer className="on-night border-t border-hair bg-void text-on-night-muted">
+          <div className="mx-auto w-full max-w-6xl space-y-3 px-5 py-10 text-sm sm:px-8">
+            <p className="max-w-2xl leading-relaxed">
+              This page needs no account, wallet or cookies. It reads files from X Layer in your browser and compares them with a release the publisher approved. It cannot tell you that the code is
+              free of bugs or malicious logic.
             </p>
             {PRODUCT_URL ? (
-              <p>
-                <a href={PRODUCT_URL}>About Fallback</a> · <a href={`${PRODUCT_URL}/disclosures`}>Limits and disclosures</a> · <a href={`${PRODUCT_URL}/privacy`}>Privacy</a>
+              <p className="flex flex-wrap gap-x-4 gap-y-1">
+                <a className="text-on-night-muted no-underline hover:text-on-night hover:underline" href={PRODUCT_URL}>
+                  About Fallback
+                </a>
+                <a className="text-on-night-muted no-underline hover:text-on-night hover:underline" href={`${PRODUCT_URL}/disclosures`}>
+                  Limits and disclosures
+                </a>
+                <a className="text-on-night-muted no-underline hover:text-on-night hover:underline" href={`${PRODUCT_URL}/privacy`}>
+                  Privacy
+                </a>
               </p>
             ) : null}
           </div>

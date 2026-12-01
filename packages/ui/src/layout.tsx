@@ -4,7 +4,7 @@ import { cn } from './cn.ts';
 
 export function Card({ className, children, as: As = 'section', ...rest }: React.HTMLAttributes<HTMLElement> & { as?: 'section' | 'div' | 'article' }) {
   return (
-    <As className={cn('rounded-lg border border-line bg-surface', className)} {...rest}>
+    <As className={cn('rounded-lg border border-line bg-surface text-ink', className)} {...rest}>
       {children}
     </As>
   );
@@ -28,7 +28,7 @@ export const CardBody = ({ className, ...p }: React.HTMLAttributes<HTMLDivElemen
 /** Native <details>: keyboard + screen-reader behaviour for free, no custom ARIA to get wrong. */
 export function Disclosure({ summary, children, defaultOpen, className }: { summary: React.ReactNode; children: React.ReactNode; defaultOpen?: boolean; className?: string }) {
   return (
-    <details open={defaultOpen} className={cn('group rounded-lg border border-line bg-surface', className)}>
+    <details open={defaultOpen} className={cn('group rounded-lg border border-line bg-surface text-ink', className)}>
       <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-lg px-4 py-2 text-sm font-medium text-ink marker:content-none [&::-webkit-details-marker]:hidden">
         <span>{summary}</span>
         <ChevronDown aria-hidden className="size-4 shrink-0 text-muted transition-transform group-open:rotate-180 motion-reduce:transition-none" />

@@ -150,12 +150,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 5095,
+                      "duration": 3997,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-01T13:00:55.921Z",
+                      "startTime": "2026-12-01T14:31:16.893Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -184,12 +184,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 5187,
+                      "duration": 5362,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-01T13:01:02.066Z",
+                      "startTime": "2026-12-01T14:31:21.830Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -218,12 +218,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1615,
+                      "duration": 1394,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-01T13:01:07.276Z",
+                      "startTime": "2026-12-01T14:31:27.216Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -252,12 +252,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 4031,
+                      "duration": 3818,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-01T13:01:08.916Z",
+                      "startTime": "2026-12-01T14:31:28.637Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -286,12 +286,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 24197,
+                      "duration": 22646,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-01T13:01:12.969Z",
+                      "startTime": "2026-12-01T14:31:32.481Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -320,12 +320,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2136,
+                      "duration": 2176,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-01T13:01:37.188Z",
+                      "startTime": "2026-12-01T14:31:55.151Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -354,12 +354,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 916,
+                      "duration": 957,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-01T13:01:39.349Z",
+                      "startTime": "2026-12-01T14:31:57.348Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -388,12 +388,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2207,
+                      "duration": 2279,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-01T13:01:40.290Z",
+                      "startTime": "2026-12-01T14:31:58.330Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -422,12 +422,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1424,
+                      "duration": 1387,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-01T13:01:42.519Z",
+                      "startTime": "2026-12-01T14:32:00.631Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -456,12 +456,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 9183,
+                      "duration": 9159,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-01T13:01:43.969Z",
+                      "startTime": "2026-12-01T14:32:02.045Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -490,12 +490,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 988,
+                      "duration": 872,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-01T13:01:53.177Z",
+                      "startTime": "2026-12-01T14:32:11.229Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -541,12 +541,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2744,
+                      "duration": 3093,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-01T13:01:54.212Z",
+                      "startTime": "2026-12-01T14:32:12.156Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -575,12 +575,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 710,
+                      "duration": 871,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-01T13:01:56.969Z",
+                      "startTime": "2026-12-01T14:32:15.271Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -609,12 +609,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 821,
+                      "duration": 806,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-01T13:01:57.704Z",
+                      "startTime": "2026-12-01T14:32:16.163Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -643,12 +643,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 66,
+                      "duration": 91,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-01T13:01:58.547Z",
+                      "startTime": "2026-12-01T14:32:16.991Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -677,12 +677,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2100,
+                      "duration": 2287,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-01T13:01:58.629Z",
+                      "startTime": "2026-12-01T14:32:17.103Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -730,12 +730,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2209,
+                  "duration": 2168,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T13:02:00.801Z",
+                  "startTime": "2026-12-01T14:32:19.461Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -782,12 +782,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2180,
+                  "duration": 2075,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T13:02:04.034Z",
+                  "startTime": "2026-12-01T14:32:22.630Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -834,12 +834,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 477028,
+                  "duration": 464322,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T13:02:06.242Z",
+                  "startTime": "2026-12-01T14:32:24.743Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -886,12 +886,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 66,
+                  "duration": 54,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T13:10:03.309Z",
+                  "startTime": "2026-12-01T14:40:09.090Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -938,12 +938,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 57829,
+                  "duration": 61955,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T13:10:03.414Z",
+                  "startTime": "2026-12-01T14:40:09.176Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -990,12 +990,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1947,
+                  "duration": 1941,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T13:11:01.293Z",
+                  "startTime": "2026-12-01T14:41:11.157Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -1042,12 +1042,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1306,
+                  "duration": 1482,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T13:11:03.290Z",
+                  "startTime": "2026-12-01T14:41:13.130Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -1094,12 +1094,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2424,
+                  "duration": 2231,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T13:11:04.622Z",
+                  "startTime": "2026-12-01T14:41:14.658Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -1145,12 +1145,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2294,
+                  "duration": 2076,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T13:11:07.271Z",
+                  "startTime": "2026-12-01T14:41:17.121Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1179,12 +1179,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1570,
+                  "duration": 1734,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T13:11:09.584Z",
+                  "startTime": "2026-12-01T14:41:19.225Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1213,12 +1213,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1558,
+                  "duration": 1526,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T13:11:11.180Z",
+                  "startTime": "2026-12-01T14:41:20.979Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1247,12 +1247,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1211,
+                  "duration": 1148,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T13:11:12.761Z",
+                  "startTime": "2026-12-01T14:41:22.533Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1281,12 +1281,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2280,
+                  "duration": 2278,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T13:11:13.992Z",
+                  "startTime": "2026-12-01T14:41:23.706Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1316,7 +1316,7 @@
           "specs": [
             {
               "title": "11a. changed file on chain => File mismatch, recovery copy not offered",
-              "ok": true,
+              "ok": false,
               "tags": [],
               "tests": [
                 {
@@ -1338,13 +1338,32 @@
                     {
                       "workerIndex": 0,
                       "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 48720,
-                      "errors": [],
+                      "status": "failed",
+                      "duration": 59852,
+                      "error": {
+                        "message": "Error: axe serious/critical violations on recovery-mismatch\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"color-contrast (serious): tr:nth-child(1) > .font-normal[scope=\\\"row\\\"] | tr:nth-child(1) > td\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                        "stack": "Error: axe serious/critical violations on recovery-mismatch\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"color-contrast (serious): tr:nth-child(1) > .font-normal[scope=\\\"row\\\"] | tr:nth-child(1) > td\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at expectNoSeriousA11y (C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\helpers\\ui.ts:80:5)\n    at C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts:47:7",
+                        "location": {
+                          "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\helpers\\ui.ts",
+                          "column": 5,
+                          "line": 80
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39mhelpers\\ui.ts:80\n\n \u001b[90m 78 |\u001b[39m     )\u001b[33m,\u001b[39m\n \u001b[90m 79 |\u001b[39m     \u001b[32m`axe serious/critical violations on ${label}`\u001b[39m\u001b[33m,\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 80 |\u001b[39m   )\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 81 |\u001b[39m }\n \u001b[90m 82 |\u001b[39m\n \u001b[90m 83 |\u001b[39m \u001b[90m/** Console + network health: collects page errors and failed requests so critical journeys can assert none occurred. */\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\helpers\\ui.ts",
+                            "column": 5,
+                            "line": 80
+                          },
+                          "message": "Error: axe serious/critical violations on recovery-mismatch\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"color-contrast (serious): tr:nth-child(1) > .font-normal[scope=\\\"row\\\"] | tr:nth-child(1) > td\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at helpers\\ui.ts:80\n\n  78 |     ),\n  79 |     `axe serious/critical violations on ${label}`,\n> 80 |   ).toEqual([]);\n     |     ^\n  81 | }\n  82 |\n  83 | /** Console + network health: collects page errors and failed requests so critical journeys can assert none occurred. */\n    at expectNoSeriousA11y (C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\helpers\\ui.ts:80:5)\n    at C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts:47:7"
+                        }
+                      ],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-01T13:11:16.335Z",
+                      "startTime": "2026-12-01T14:41:26.033Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -1355,10 +1374,31 @@
                           }
                         }
                       ],
-                      "attachments": []
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\04-visitor-failures-visito-16cc7-h-recovery-copy-not-offered-chromium\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\04-visitor-failures-visito-16cc7-h-recovery-copy-not-offered-chromium\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\04-visitor-failures-visito-16cc7-h-recovery-copy-not-offered-chromium\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\helpers\\ui.ts",
+                        "column": 5,
+                        "line": 80
+                      }
                     }
                   ],
-                  "status": "expected"
+                  "status": "unexpected"
                 }
               ],
               "id": "00c5a3af04f075762055-86691a9877eef41d9ee0",
@@ -1388,29 +1428,20 @@
                   "projectName": "chromium",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 60495,
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-01T13:12:05.079Z",
-                      "annotations": [
-                        {
-                          "type": "serial",
-                          "location": {
-                            "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts",
-                            "line": 0,
-                            "column": 0
-                          }
-                        }
-                      ],
+                      "startTime": "2026-12-01T14:42:26.374Z",
+                      "annotations": [],
                       "attachments": []
                     }
                   ],
-                  "status": "expected"
+                  "status": "skipped"
                 }
               ],
               "id": "00c5a3af04f075762055-74cfcce79622dd08ad05",
@@ -1440,29 +1471,20 @@
                   "projectName": "chromium",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 918,
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-01T13:13:05.606Z",
-                      "annotations": [
-                        {
-                          "type": "serial",
-                          "location": {
-                            "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts",
-                            "line": 0,
-                            "column": 0
-                          }
-                        }
-                      ],
+                      "startTime": "2026-12-01T14:42:26.375Z",
+                      "annotations": [],
                       "attachments": []
                     }
                   ],
-                  "status": "expected"
+                  "status": "skipped"
                 }
               ],
               "id": "00c5a3af04f075762055-65745019ff69a4f9607d",
@@ -1492,29 +1514,20 @@
                   "projectName": "chromium",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 850,
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-01T13:13:06.550Z",
-                      "annotations": [
-                        {
-                          "type": "serial",
-                          "location": {
-                            "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts",
-                            "line": 0,
-                            "column": 0
-                          }
-                        }
-                      ],
+                      "startTime": "2026-12-01T14:42:26.375Z",
+                      "annotations": [],
                       "attachments": []
                     }
                   ],
-                  "status": "expected"
+                  "status": "skipped"
                 }
               ],
               "id": "00c5a3af04f075762055-ddd3e7686d74fa6addbf",
@@ -1544,29 +1557,20 @@
                   "projectName": "chromium",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 1626,
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-01T13:13:07.426Z",
-                      "annotations": [
-                        {
-                          "type": "serial",
-                          "location": {
-                            "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts",
-                            "line": 0,
-                            "column": 0
-                          }
-                        }
-                      ],
+                      "startTime": "2026-12-01T14:42:26.375Z",
+                      "annotations": [],
                       "attachments": []
                     }
                   ],
-                  "status": "expected"
+                  "status": "skipped"
                 }
               ],
               "id": "00c5a3af04f075762055-3c7364f8b7a16cbafb52",
@@ -1596,29 +1600,20 @@
                   "projectName": "chromium",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 792,
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-01T13:13:09.081Z",
-                      "annotations": [
-                        {
-                          "type": "serial",
-                          "location": {
-                            "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts",
-                            "line": 0,
-                            "column": 0
-                          }
-                        }
-                      ],
+                      "startTime": "2026-12-01T14:42:26.375Z",
+                      "annotations": [],
                       "attachments": []
                     }
                   ],
-                  "status": "expected"
+                  "status": "skipped"
                 }
               ],
               "id": "00c5a3af04f075762055-95f970a226d6e851906f",
@@ -1648,29 +1643,20 @@
                   "projectName": "chromium",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 29112,
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-01T13:13:09.899Z",
-                      "annotations": [
-                        {
-                          "type": "serial",
-                          "location": {
-                            "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts",
-                            "line": 0,
-                            "column": 0
-                          }
-                        }
-                      ],
+                      "startTime": "2026-12-01T14:42:26.375Z",
+                      "annotations": [],
                       "attachments": []
                     }
                   ],
-                  "status": "expected"
+                  "status": "skipped"
                 }
               ],
               "id": "00c5a3af04f075762055-b65f60553b44eea07fd9",
@@ -1700,29 +1686,20 @@
                   "projectName": "chromium",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 948,
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-01T13:13:39.037Z",
-                      "annotations": [
-                        {
-                          "type": "serial",
-                          "location": {
-                            "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts",
-                            "line": 0,
-                            "column": 0
-                          }
-                        }
-                      ],
+                      "startTime": "2026-12-01T14:42:26.375Z",
+                      "annotations": [],
                       "attachments": []
                     }
                   ],
-                  "status": "expected"
+                  "status": "skipped"
                 }
               ],
               "id": "00c5a3af04f075762055-78c7af23ad348b8da064",
@@ -1760,29 +1737,20 @@
                   "projectName": "chromium",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 967,
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-01T13:13:40.009Z",
-                      "annotations": [
-                        {
-                          "type": "serial",
-                          "location": {
-                            "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts",
-                            "line": 0,
-                            "column": 0
-                          }
-                        }
-                      ],
+                      "startTime": "2026-12-01T14:42:26.376Z",
+                      "annotations": [],
                       "attachments": []
                     }
                   ],
-                  "status": "expected"
+                  "status": "skipped"
                 }
               ],
               "id": "00c5a3af04f075762055-13164d65422cb43e26a0",
@@ -1812,29 +1780,20 @@
                   "projectName": "chromium",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 781,
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-01T13:13:41.001Z",
-                      "annotations": [
-                        {
-                          "type": "serial",
-                          "location": {
-                            "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts",
-                            "line": 0,
-                            "column": 0
-                          }
-                        }
-                      ],
+                      "startTime": "2026-12-01T14:42:26.376Z",
+                      "annotations": [],
                       "attachments": []
                     }
                   ],
-                  "status": "expected"
+                  "status": "skipped"
                 }
               ],
               "id": "00c5a3af04f075762055-d8091b33333d71f53cf3",
@@ -1864,29 +1823,20 @@
                   "projectName": "chromium",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 691,
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-01T13:13:41.804Z",
-                      "annotations": [
-                        {
-                          "type": "serial",
-                          "location": {
-                            "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts",
-                            "line": 0,
-                            "column": 0
-                          }
-                        }
-                      ],
+                      "startTime": "2026-12-01T14:42:26.376Z",
+                      "annotations": [],
                       "attachments": []
                     }
                   ],
-                  "status": "expected"
+                  "status": "skipped"
                 }
               ],
               "id": "00c5a3af04f075762055-e61db8f2bbaf9e1088ae",
@@ -1916,29 +1866,20 @@
                   "projectName": "chromium",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 1028,
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-01T13:13:42.514Z",
-                      "annotations": [
-                        {
-                          "type": "serial",
-                          "location": {
-                            "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts",
-                            "line": 0,
-                            "column": 0
-                          }
-                        }
-                      ],
+                      "startTime": "2026-12-01T14:42:26.376Z",
+                      "annotations": [],
                       "attachments": []
                     }
                   ],
-                  "status": "expected"
+                  "status": "skipped"
                 }
               ],
               "id": "00c5a3af04f075762055-8d9bbbb36327c7796502",
@@ -1968,29 +1909,20 @@
                   "projectName": "chromium",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 965,
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-01T13:13:43.563Z",
-                      "annotations": [
-                        {
-                          "type": "serial",
-                          "location": {
-                            "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts",
-                            "line": 0,
-                            "column": 0
-                          }
-                        }
-                      ],
+                      "startTime": "2026-12-01T14:42:26.376Z",
+                      "annotations": [],
                       "attachments": []
                     }
                   ],
-                  "status": "expected"
+                  "status": "skipped"
                 }
               ],
               "id": "00c5a3af04f075762055-dcf13e7360ce26b27c78",
@@ -2021,15 +1953,15 @@
               "projectName": "chromium",
               "results": [
                 {
-                  "workerIndex": 0,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 391615,
+                  "duration": 392556,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T13:13:44.577Z",
+                  "startTime": "2026-12-01T14:42:29.264Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -2072,15 +2004,15 @@
               "projectName": "chromium",
               "results": [
                 {
-                  "workerIndex": 0,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 66015,
+                  "duration": 66407,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T13:20:16.261Z",
+                  "startTime": "2026-12-01T14:49:02.702Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -2124,15 +2056,15 @@
               "projectName": "chromium",
               "results": [
                 {
-                  "workerIndex": 0,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1377,
+                  "duration": 1231,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T13:21:22.294Z",
+                  "startTime": "2026-12-01T14:50:09.133Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -2176,15 +2108,15 @@
               "projectName": "chromium",
               "results": [
                 {
-                  "workerIndex": 0,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4435,
+                  "duration": 4509,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T13:21:23.692Z",
+                  "startTime": "2026-12-01T14:50:10.378Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -2228,15 +2160,15 @@
               "projectName": "chromium",
               "results": [
                 {
-                  "workerIndex": 0,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 14000,
+                  "duration": 13827,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T13:21:28.147Z",
+                  "startTime": "2026-12-01T14:50:14.905Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -2280,15 +2212,15 @@
               "projectName": "chromium",
               "results": [
                 {
-                  "workerIndex": 0,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3770,
+                  "duration": 3848,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T13:21:42.169Z",
+                  "startTime": "2026-12-01T14:50:28.752Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -2332,15 +2264,15 @@
               "projectName": "chromium",
               "results": [
                 {
-                  "workerIndex": 0,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 910,
+                  "duration": 913,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T13:21:45.977Z",
+                  "startTime": "2026-12-01T14:50:32.633Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -2383,15 +2315,15 @@
               "projectName": "chromium",
               "results": [
                 {
-                  "workerIndex": 0,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3254,
+                  "duration": 3058,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T13:21:46.999Z",
+                  "startTime": "2026-12-01T14:50:33.664Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -2417,15 +2349,15 @@
               "projectName": "chromium",
               "results": [
                 {
-                  "workerIndex": 0,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 16,
+                  "duration": 14,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T13:21:50.287Z",
+                  "startTime": "2026-12-01T14:50:36.752Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -2443,11 +2375,11 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-01T13:00:29.842Z",
-    "duration": 1281913.5219999999,
-    "expected": 51,
-    "skipped": 0,
-    "unexpected": 0,
+    "startTime": "2026-12-01T14:30:55.788Z",
+    "duration": 1182176.729,
+    "expected": 38,
+    "skipped": 12,
+    "unexpected": 1,
     "flaky": 0
   }
 }

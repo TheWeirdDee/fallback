@@ -146,16 +146,17 @@ export function RecoveryClient() {
   if (phase === 'checking') {
     return (
       <div className="space-y-6" data-testid="checking">
-        <h1 ref={headingRef} tabIndex={-1} className="text-2xl font-semibold outline-none sm:text-3xl">
+        <p className="font-mono text-sm uppercase tracking-[0.18em] text-accent-night">Recovery check</p>
+        <h1 ref={headingRef} tabIndex={-1} className="font-display text-4xl font-semibold tracking-tight text-on-night outline-none sm:text-5xl">
           Checking this release
         </h1>
         <Callout tone="info" icon="loader" role="status" title={CHECKING_STATUS.headline}>
           {CHECKING_STATUS.explanation}
         </Callout>
-        <LiveRegion className="text-sm text-muted">
+        <LiveRegion className="text-sm text-on-night-muted">
           {slow ? 'This is taking longer than usual. Public chain nodes can be slow. You can keep waiting.' : 'Reading files from independent chain nodes…'}
         </LiveRegion>
-        <div className="space-y-3" aria-hidden>
+        <div className="space-y-3 opacity-20" aria-hidden>
           <Skeleton className="h-6 w-2/3" />
           <Skeleton className="h-6 w-1/2" />
           <Skeleton className="h-28 w-full" />
@@ -240,18 +241,23 @@ export function RecoveryClient() {
   return (
     <div className="space-y-8">
       <div>
-        {p ? <p className="text-sm font-medium text-muted">Recovery page for</p> : null}
-        <h1 ref={headingRef} tabIndex={-1} className="text-2xl font-semibold outline-none sm:text-3xl">
+        {p ? <p className="font-mono text-sm uppercase tracking-[0.18em] text-accent-night">Recovery page for</p> : null}
+        <h1 ref={headingRef} tabIndex={-1} className="mt-2 font-display text-4xl font-semibold tracking-tight text-on-night outline-none sm:text-5xl">
           {p ? p.publisher : 'This link cannot be used'}
         </h1>
         {p ? (
-          <p className="mt-1 text-base text-muted">
+          <p className="mt-3 text-base text-on-night-muted">
             Release version <span className="mono">{p.version}</span> · <span className="mono">{p.name}</span>
           </p>
         ) : null}
       </div>
 
-      <section aria-labelledby="result-h" className="space-y-4" data-testid="result" data-status={status.key}>
+      <section
+        aria-labelledby="result-h"
+        className="space-y-4 rounded-2xl border border-hair-strong bg-surface p-5 text-ink shadow-[0_30px_80px_-40px_rgba(0,0,0,0.9)] sm:p-7"
+        data-testid="result"
+        data-status={status.key}
+      >
         <h2 id="result-h" className="sr-only">
           Result of the check
         </h2>
@@ -321,7 +327,7 @@ export function RecoveryClient() {
       </section>
 
       {p ? (
-        <section aria-labelledby="mean-h" className="space-y-3">
+        <section aria-labelledby="mean-h" className="space-y-3 rounded-2xl border border-hair-strong bg-surface p-5 text-ink shadow-[0_30px_80px_-40px_rgba(0,0,0,0.9)] sm:p-7">
           <h2 id="mean-h" className="text-lg font-semibold">
             What this means
           </h2>

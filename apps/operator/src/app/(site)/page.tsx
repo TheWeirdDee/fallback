@@ -147,7 +147,7 @@ export default function HomePage() {
       <Marquee />
 
       {/* ====================================================================================== PROBLEM */}
-      <section id="problem" aria-labelledby="problem-h" className="scroll-mt-20 py-28 sm:py-36">
+      <section id="problem" aria-labelledby="problem-h" className="scroll-mt-12 lg:mt-14 py-16 sm:py-20 lg:py-24">
         <div className={wrap}>
           <p className={kicker} data-reveal>
             <span className="text-dim">01 /</span> The problem
@@ -158,7 +158,7 @@ export default function HomePage() {
           <p aria-hidden className="mt-8 max-w-5xl font-display text-[2rem] font-semibold leading-[1.12] tracking-[-0.03em] sm:text-5xl sm:leading-[1.08]" data-scrub-words>
             When a website fails, its backups often fail with it. The hard day is not restoring from backup. It is when the host, the domain or the pipeline is the thing that broke.
           </p>
-          <ol className="mt-20 grid grid-cols-1 gap-x-10 gap-y-12 md:grid-cols-3">
+          <ol className="mt-12 lg:mt-14 grid grid-cols-1 gap-x-10 gap-y-12 md:grid-cols-3">
             {PROBLEMS.map(([t, d], i) => (
               <li key={t} className="border-t border-hair-strong pt-6" data-reveal>
                 <p className="font-mono text-sm text-dim">0{i + 1}</p>
@@ -167,22 +167,22 @@ export default function HomePage() {
               </li>
             ))}
           </ol>
-          <p className="mt-16 max-w-3xl text-xl leading-relaxed text-on-night" data-reveal>
+          <p className="mt-10 lg:mt-12 max-w-3xl text-xl leading-relaxed text-on-night" data-reveal>
             Fallback is the second route, prepared before you need it: an independently retrievable copy of the release you approved, that does not share the first route’s weak points.
           </p>
         </div>
       </section>
 
       {/* ================================================================================= HOW IT WORKS */}
-      <section id="how-it-works" aria-labelledby="how-it-works-h" className="scroll-mt-20 border-t border-hair bg-void-2/60 py-28 sm:py-36">
+      <section id="how-it-works" aria-labelledby="how-it-works-h" className="scroll-mt-12 lg:mt-14 border-t border-hair bg-void-2/60 py-16 sm:py-20 lg:py-24">
         <div className={wrap}>
           <SectionHead id="how-it-works" n="02" label="How it works" title="Four steps. Once per release.">
             Publishing, checking and approving are separate on purpose. A published file is not a verified file, and a verified file is not an approved release.
           </SectionHead>
-          <div className="mt-20">
+          <div className="mt-12 lg:mt-14">
             <StepsScroller />
           </div>
-          <figure className="mt-24" data-reveal>
+          <figure className="mt-14 lg:mt-16">
             <div className="overflow-hidden rounded-2xl border border-hair-strong bg-void-3 shadow-[0_50px_140px_-50px_rgba(127,214,206,0.35)]">
               <div aria-hidden className="flex items-center gap-1.5 border-b border-hair px-4 py-3">
                 <span className="size-2.5 rounded-full bg-hair-strong" />
@@ -192,8 +192,7 @@ export default function HomePage() {
               <img
                 src="/preview/operator-release.png"
                 width={1280}
-                height={2707}
-                loading="lazy"
+                height={2709}
                 decoding="async"
                 alt="The operator dashboard: a release with every step done, an independent verification result “Files match the recorded manifest” with each file marked as matching, and the recovery link to share."
                 className="h-[26rem] w-[230%] max-w-none object-cover object-left-top sm:h-[38rem] sm:w-full sm:max-w-full sm:object-top"
@@ -203,7 +202,7 @@ export default function HomePage() {
               The operator dashboard today. A real screenshot from the local test environment, so it shows the test-chain banner on purpose.
             </figcaption>
           </figure>
-          <p className="mt-16" data-reveal>
+          <p className="mt-10 lg:mt-12" data-reveal>
             <Link href="/how-it-works" className="inline-flex min-h-11 items-center gap-2 text-lg font-semibold text-accent-night no-underline hover:underline">
               Read the full explanation <ArrowRight aria-hidden className="size-5" />
             </Link>
@@ -212,24 +211,24 @@ export default function HomePage() {
       </section>
 
       {/* ================================================================================ VISITOR VIEW */}
-      <section id="visitor" aria-labelledby="visitor-h" className="scroll-mt-20 py-28 sm:py-36">
+      <section id="visitor" aria-labelledby="visitor-h" className="scroll-mt-12 lg:mt-14 py-16 sm:py-20 lg:py-24">
         <div className={wrap}>
           <SectionHead id="visitor" n="03" label="What your users see" title="A plain answer, and a copy they can open.">
             No sign-up, no wallet prompt, nothing to install. The page says exactly what it checked and what it found, in one of three outcomes.
           </SectionHead>
-          <div className="mt-16" data-reveal>
+          <div className="mt-10 lg:mt-12" data-reveal>
             <OutcomeTabs />
           </div>
         </div>
       </section>
 
       {/* ================================================================================ VERIFICATION */}
-      <section id="verification" aria-labelledby="verification-h" className="scroll-mt-20 border-t border-hair py-28 sm:py-36">
+      <section id="verification" aria-labelledby="verification-h" className="scroll-mt-12 lg:mt-14 border-t border-hair py-16 sm:py-20 lg:py-24">
         <div className={wrap}>
           <SectionHead id="verification" n="04" label="Verification" title="What “verified” means. Exactly.">
             Fallback only says “match” when every file matches. It never reports success when it could not finish checking.
           </SectionHead>
-          <dl className="mt-16 divide-y divide-hair border-y border-hair">
+          <dl className="mt-10 lg:mt-12 divide-y divide-hair border-y border-hair">
             {CHECKED.map(([t, d]) => (
               <div key={t} className="grid grid-cols-1 gap-2 py-6 md:grid-cols-[18rem_1fr] md:gap-10" data-reveal>
                 <dt className="font-display text-xl font-semibold tracking-tight">{t}</dt>
@@ -237,7 +236,7 @@ export default function HomePage() {
               </div>
             ))}
           </dl>
-          <div className="mt-16 grid grid-cols-1 gap-14 md:grid-cols-2 md:gap-0 md:divide-x md:divide-hair">
+          <div className="mt-10 lg:mt-12 grid grid-cols-1 gap-14 md:grid-cols-2 md:gap-0 md:divide-x md:divide-hair">
             <div className="md:pr-12" data-reveal>
               <h3 className="font-display text-3xl font-semibold tracking-tight text-success-night">A match shows</h3>
               <ul className="mt-6 space-y-4 text-lg leading-relaxed">
@@ -269,15 +268,15 @@ export default function HomePage() {
       </section>
 
       {/* =================================================================================== ECOSYSTEM */}
-      <section id="ecosystem" aria-labelledby="ecosystem-h" className="scroll-mt-20 border-t border-hair bg-void-2/60 py-28 sm:py-36">
+      <section id="ecosystem" aria-labelledby="ecosystem-h" className="scroll-mt-12 lg:mt-14 border-t border-hair bg-void-2/60 py-16 sm:py-20 lg:py-24">
         <div className={wrap}>
           <SectionHead id="ecosystem" n="05" label="Built on TapeOut" title="Every byte lives on X Layer, through TapeOut.">
             Fallback is a TapeOut DeWEB application. Your release is published into a TapeOut container you own, and read back with the TapeKit kernel, so recovery never depends on Fallback being up.
           </SectionHead>
-          <div className="mt-20">
+          <div className="mt-12 lg:mt-14">
             <EcosystemFlow />
           </div>
-          <dl className="mt-20 grid grid-cols-1 gap-x-12 gap-y-10 md:grid-cols-2">
+          <dl className="mt-12 lg:mt-14 grid grid-cols-1 gap-x-12 gap-y-10 md:grid-cols-2">
             {[
               ['TapeOut DeWEB SiteRegistry', 'Each file, its chunks and the release manifest are written to your container. Registry 0xd6ef…adb6 on X Layer (chain 196).'],
               [
@@ -297,10 +296,10 @@ export default function HomePage() {
       </section>
 
       {/* ============================================================================ WHO + USE CASES */}
-      <section id="who" aria-labelledby="who-h" className="scroll-mt-20 py-28 sm:py-36">
+      <section id="who" aria-labelledby="who-h" className="scroll-mt-12 lg:mt-14 py-16 sm:py-20 lg:py-24">
         <div className={wrap}>
           <SectionHead id="who" n="06" label="Who it’s for" title="For teams whose users can’t be left at a dead link." />
-          <div className="mt-16 grid grid-cols-1 gap-16 lg:grid-cols-2 lg:gap-20">
+          <div className="mt-10 lg:mt-12 grid grid-cols-1 gap-16 lg:grid-cols-2 lg:gap-20">
             <ul className="divide-y divide-hair border-y border-hair">
               {AUDIENCES.map(([t, d]) => (
                 <li key={t} className="py-6" data-reveal>
@@ -309,7 +308,7 @@ export default function HomePage() {
                 </li>
               ))}
             </ul>
-            <div id="use-cases" aria-labelledby="use-cases-h" className="scroll-mt-24" role="region">
+            <div id="use-cases" aria-labelledby="use-cases-h" className="scroll-mt-14 lg:mt-16" role="region">
               <h3 id="use-cases-h" className="font-mono text-[0.875rem] uppercase tracking-[0.2em] text-accent-night" data-reveal>
                 Use cases
               </h3>
@@ -330,13 +329,13 @@ export default function HomePage() {
       </section>
 
       {/* ===================================================================================== PRICING */}
-      <section id="pricing" aria-labelledby="pricing-h" className="scroll-mt-20 border-t border-hair bg-void-2/60 py-28 sm:py-36">
+      <section id="pricing" aria-labelledby="pricing-h" className="scroll-mt-12 lg:mt-14 border-t border-hair bg-void-2/60 py-16 sm:py-20 lg:py-24">
         <div className={wrap}>
           <SectionHead id="pricing" n="07" label="Business model" title="Open source. Paid when we run it for you.">
             The chain’s security properties are not something we can charge for. The work around them is: publishing and checking every release, rehearsing failover, and noticing when the live site
             stops matching.
           </SectionHead>
-          <div className="mt-16 grid grid-cols-1 gap-px overflow-hidden rounded-3xl border border-hair bg-hair lg:grid-cols-3">
+          <div className="mt-10 lg:mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-3xl border border-hair bg-hair lg:grid-cols-3">
             {[
               {
                 name: 'Open source',
@@ -384,12 +383,12 @@ export default function HomePage() {
       </section>
 
       {/* ====================================================================================== LIMITS */}
-      <section id="limits" aria-labelledby="limits-h" className="scroll-mt-20 py-28 sm:py-36">
+      <section id="limits" aria-labelledby="limits-h" className="scroll-mt-12 lg:mt-14 py-16 sm:py-20 lg:py-24">
         <div className={wrap}>
           <SectionHead id="limits" n="08" label="Limits" title="What Fallback can’t do.">
             The honest list, before you rely on it.
           </SectionHead>
-          <ul className="mt-16 grid grid-cols-1 gap-x-16 md:grid-cols-2">
+          <ul className="mt-10 lg:mt-12 grid grid-cols-1 gap-x-16 md:grid-cols-2">
             {LIMITS.map(([t, d]) => (
               <li key={t} className="flex gap-4 border-t border-hair py-6" data-reveal>
                 <X aria-hidden className="mt-1 size-5 shrink-0 text-dim" />
@@ -411,12 +410,12 @@ export default function HomePage() {
       </section>
 
       {/* ================================================================================= GET STARTED */}
-      <section id="get-started" aria-labelledby="get-started-h" className="scroll-mt-20 border-t border-hair bg-void-2/60 py-28 sm:py-36">
+      <section id="get-started" aria-labelledby="get-started-h" className="scroll-mt-12 lg:mt-14 border-t border-hair bg-void-2/60 py-16 sm:py-20 lg:py-24">
         <div className={wrap}>
           <SectionHead id="get-started" n="09" label="Get started" title="What you need, and what you do.">
             Nothing is published and no funds are spent until you confirm each transaction in your own wallet.
           </SectionHead>
-          <ol className="mt-16 grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+          <ol className="mt-10 lg:mt-12 grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
             {[
               ['Have a static build', 'A .zip or a folder such as dist/, with an index.html.'],
               ['Have a wallet and a circuit', 'A wallet that signs on X Layer and a TapeOut circuit it owns. The app shows live fees for anything still to set up.'],
@@ -442,7 +441,7 @@ export default function HomePage() {
       </section>
 
       {/* =================================================================================== FINAL CTA */}
-      <section aria-labelledby="final-h" className="relative isolate overflow-hidden py-32 sm:py-44">
+      <section aria-labelledby="final-h" className="relative isolate overflow-hidden py-20 sm:py-28">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
           <div className="absolute left-1/2 top-1/2 size-[52rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent-night/10 blur-[160px]" />
           <div className="absolute inset-0 bg-[linear-gradient(to_right,var(--color-hair)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-hair)_1px,transparent_1px)] bg-[size:72px_72px] [mask-image:radial-gradient(ellipse_50%_50%_at_50%_50%,#000_20%,transparent_70%)]" />

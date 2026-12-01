@@ -135,16 +135,16 @@ export function StepsScroller() {
       (entries) => {
         for (const e of entries) if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.index));
       },
-      { rootMargin: '-45% 0px -45% 0px' },
+      { rootMargin: '-40% 0px -50% 0px' },
     );
     panels.current.forEach((p) => p && io.observe(p));
     return () => io.disconnect();
   }, []);
 
   return (
-    <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,20rem)_1fr] lg:gap-20">
+    <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,17rem)_1fr] lg:gap-14">
       <div aria-hidden className="hidden lg:block">
-        <div className="sticky top-32">
+        <div className="sticky top-28">
           <ol className="relative space-y-1 border-l border-hair">
             <span className="absolute -left-px top-0 w-px bg-accent-night transition-all duration-500 ease-out" style={{ height: `${((active + 1) / STEPS.length) * 100}%` }} />
             {STEPS.map((s, i) => (
@@ -156,7 +156,7 @@ export function StepsScroller() {
           </ol>
         </div>
       </div>
-      <ol className="space-y-16 lg:space-y-0">
+      <ol className="space-y-12 lg:space-y-16">
         {STEPS.map((s, i) => (
           <li
             key={s.t}
@@ -164,7 +164,7 @@ export function StepsScroller() {
             ref={(el) => {
               panels.current[i] = el;
             }}
-            className="grid grid-cols-1 gap-8 lg:min-h-[78vh] lg:content-center"
+            className="grid grid-cols-1 gap-6 xl:grid-cols-2 xl:items-center xl:gap-10"
           >
             <div data-reveal>
               <p className="font-mono text-sm text-accent-night">Step 0{i + 1}</p>
@@ -172,7 +172,7 @@ export function StepsScroller() {
               <p className="mt-4 max-w-xl text-lg leading-relaxed text-on-night-muted">{s.d}</p>
             </div>
             {/* an illustrative mock-up; the step text above says the same in words */}
-            <div data-reveal aria-hidden className="max-w-xl">
+            <div data-reveal aria-hidden className="max-w-xl xl:max-w-none">
               <s.V />
             </div>
           </li>
