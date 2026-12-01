@@ -124,7 +124,13 @@ export function openDb(file: string): Db {
 export function getDb(): Db {
   const file = appConfig().dbPath;
   if (!globalThis.__fallbackDb || globalThis.__fallbackDbPath !== file) {
-    globalThis.__fallbackDb = openDb(file);
+    const db = openDb(file);
+    // Operator rotation: when the configured operator changed since the last run, the old operator's sessions end here,
+    // at startup, rather than lingering until they expire (audit 2026-12-01, finding 4).
+    const op = appConfig().operatorAddress;
+    if (op) db.prepare('DELETE FROM sessions WHERE lower(address) != ?').run(op.toLowerCase());
+    else db.prepare('DELETE FROM sessions').run();
+    globalThis.__fallbackDb = db;
     globalThis.__fallbackDbPath = file;
   }
   return globalThis.__fallbackDb;

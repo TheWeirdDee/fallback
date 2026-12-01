@@ -6,3 +6,6 @@ playwright-report
 *.log
 .env*
 !.env.example
+apps/recovery/out
+*.tsbuildinfo
+FALLBACK_AGENT_HANDOFF_PACKAGE.zip

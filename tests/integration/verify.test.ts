@@ -45,7 +45,9 @@ beforeAll(async () => {
   B = await startFaultProxy({ upstream: 'http://127.0.0.1:8545', host: '127.0.0.1' });
   await executePlan(p, rel.plan.txs);
   await mine(p.pub, 6);
-}, 240_000);
+  // Setup is bound by the fork fetching untouched state from its upstream (measured 2026-12-01 with DEBUG_FORK=1: 136 s just to
+  // provision a container). The budget covers that latency; no assertion depends on it.
+}, 600_000);
 afterAll(async () => {
   await A?.stop();
   await B?.stop();

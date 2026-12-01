@@ -11,6 +11,7 @@ interface CheckResult {
   state?: { name: string; container: string; circuits: string; owner: string; opened: boolean; activated: boolean };
   setup?: { steps: Array<{ id: string; label: string; to: string; data: string; valueWei: string; valueOKB: string; why: string }>; totalValueOKB: string; note: string };
   overwrites?: string[];
+  replaces?: string[];
   plan?: { txCount: number; payloadBytes: number; estGas: number; gasModel: string };
   gasPriceWei?: string | null;
 }
@@ -372,11 +373,26 @@ export function PublishPanel({
               </li>
               <li>Environment: {environment === 'fork' ? 'fork test environment (not mainnet)' : 'X Layer mainnet (real funds)'}.</li>
             </ul>
-            {check?.overwrites?.length ? (
-              <p className="mt-3 rounded-md border border-warning-line bg-warning-bg p-3 text-warning">
-                <strong>This container already holds files.</strong> {check.overwrites.length} file{check.overwrites.length === 1 ? '' : 's'} not in this release will be removed from the container:{' '}
-                <span className="mono break-all">{check.overwrites.slice(0, 4).join(', ')}</span>. A previous release’s recovery link will stop matching.
-              </p>
+            {check?.overwrites?.length || check?.replaces?.length ? (
+              <div className="mt-3 rounded-md border border-warning-line bg-warning-bg p-3 text-warning" data-testid="container-overwrite-warning">
+                <p>
+                  <strong>This container already holds files.</strong> Any earlier release’s recovery link that points here will stop matching once publishing starts.
+                </p>
+                {check.replaces?.length ? (
+                  <p className="mt-1">
+                    {check.replaces.length} file{check.replaces.length === 1 ? '' : 's'} will be replaced with different content:{' '}
+                    <span className="mono break-all">{check.replaces.slice(0, 4).join(', ')}</span>
+                    {check.replaces.length > 4 ? ' …' : ''}.
+                  </p>
+                ) : null}
+                {check.overwrites?.length ? (
+                  <p className="mt-1">
+                    {check.overwrites.length} file{check.overwrites.length === 1 ? '' : 's'} not in this release will be removed:{' '}
+                    <span className="mono break-all">{check.overwrites.slice(0, 4).join(', ')}</span>
+                    {check.overwrites.length > 4 ? ' …' : ''}.
+                  </p>
+                ) : null}
+              </div>
             ) : null}
           </>
         }

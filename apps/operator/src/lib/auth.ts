@@ -57,16 +57,33 @@ export async function login(nonce: string, signature: `0x${string}`): Promise<Lo
   return { ok: true, token, address: signer, expiresAt };
 }
 
-export function sessionFromToken(token: string | undefined | null): `0x${string}` | null {
+/**
+ * A session is valid only while it is unexpired AND belongs to the operator configured right now. After the operator address
+ * is changed (rotation), sessions of the previous operator are deleted on first use instead of staying valid until expiry
+ * (audit 2026-12-01, finding 4). Startup also purges them: see purgeForeignSessions().
+ */
+function liveSession(token: string | undefined | null): { address: `0x${string}`; preview: boolean } | null {
   if (!token) return null;
   const d = getDb();
-  const row = d.prepare('SELECT address, expires_at FROM sessions WHERE token_hash = ?').get(sha(token)) as { address: string; expires_at: number } | undefined;
+  const row = d.prepare('SELECT address, expires_at, preview FROM sessions WHERE token_hash = ?').get(sha(token)) as { address: string; expires_at: number; preview: number } | undefined;
   if (!row) return null;
-  if (row.expires_at < nowMs()) {
+  const operator = appConfig().operatorAddress;
+  if (row.expires_at < nowMs() || !operator || row.address.toLowerCase() !== operator.toLowerCase()) {
     d.prepare('DELETE FROM sessions WHERE token_hash = ?').run(sha(token));
     return null;
   }
-  return row.address as `0x${string}`;
+  return { address: row.address as `0x${string}`, preview: row.preview === 1 };
+}
+
+export function sessionFromToken(token: string | undefined | null): `0x${string}` | null {
+  return liveSession(token)?.address ?? null;
+}
+
+/** Deletes every session that does not belong to the configured operator. Safe to call repeatedly. */
+export function purgeForeignSessions(): number {
+  const operator = appConfig().operatorAddress;
+  const r = operator ? getDb().prepare('DELETE FROM sessions WHERE lower(address) != ?').run(operator.toLowerCase()) : getDb().prepare('DELETE FROM sessions').run();
+  return Number(r.changes);
 }
 export interface SessionInfo {
   address: `0x${string}`;
@@ -74,10 +91,7 @@ export interface SessionInfo {
 }
 /** Like sessionFromToken, but also says whether this is a developer-preview session (look only: no publish, verify or approve). */
 export function sessionInfoFromToken(token: string | undefined | null): SessionInfo | null {
-  if (!token) return null;
-  const row = getDb().prepare('SELECT address, expires_at, preview FROM sessions WHERE token_hash = ?').get(sha(token)) as { address: string; expires_at: number; preview: number } | undefined;
-  if (!row || row.expires_at < nowMs()) return null;
-  return { address: row.address as `0x${string}`, preview: row.preview === 1 };
+  return liveSession(token);
 }
 export function logout(token: string | undefined | null) {
   if (token) getDb().prepare('DELETE FROM sessions WHERE token_hash = ?').run(sha(token));

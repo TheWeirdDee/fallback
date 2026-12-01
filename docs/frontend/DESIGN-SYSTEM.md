@@ -2,7 +2,12 @@
 
 Source of truth for values: `packages/ui/src/styles.css`. `packages/ui/test/contrast.test.ts` re-checks every colour pairing against WCAG 2.2 AA on each run (30 checks). Reference screens are the real rendered pages in `evidence/frontend/` (six required widths plus 320 px).
 
-## Direction
+## Public site (since 1 December 2026, DECISIONS D-023)
+The public pages (`/`, `/how-it-works`, `/disclosures`, `/privacy`) use a dark `void` surface (`--color-void`, `--color-void-2`, `--color-void-3`, hairlines `--color-hair`, `--color-hair-strong`, secondary text `--color-dim`, caution `--color-warn-night`) with the mint accent. Display type is Bricolage Grotesque (`--font-display`, used by every `h1` and `h2` in all three surfaces), reading type Instrument Sans (`--font-sans`), data JetBrains Mono (`--font-mono`).
+
+Motion lives in `apps/operator/src/components/site/motion/SiteMotion.tsx` and is declared in markup: `data-reveal` (fade and lift on entry), `data-split` (headline lines rise; `"now"` for above the fold), `data-scrub-words` (paragraph lights up word by word with scroll), `data-parallax="0.2"`, `data-draw` (SVG stroke draws within `[data-draw-scope]`). Lenis drives smooth scrolling and in-page anchors. None of it runs for `prefers-reduced-motion: reduce`, and nothing is hidden without JavaScript. The hero's animated console (`HeroConsole`) is decorative (`aria-hidden`, described by its caption) and shows its final, verified frame when motion is off.
+
+## Direction (operator workspace and recovery portal)
 A calm, precise developer-infrastructure tool. Neutral surfaces, one teal action colour, separate semantic colours for state, generous whitespace, hairline borders. Technical identifiers (hashes, addresses, blocks, transaction ids) are set in monospace with tabular numerals. No gradients, glow, glass, decorative charts or stock imagery. Two surfaces, deliberately different:
 - **Operator workspace** — dense, multi-section, wide (max 72 rem), navigation and sign-in.
 - **Recovery portal** — single narrow column (max 48 rem), no navigation, no account chrome; the verification result is the first thing read; limitations are never hidden below a fold.

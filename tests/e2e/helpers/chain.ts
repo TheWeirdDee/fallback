@@ -19,9 +19,10 @@ export function loadWallet() {
   const w = JSON.parse(readFileSync(join(process.cwd(), '.data', 'e2e', 'wallet.json'), 'utf8')) as { privateKey: Hex; address: `0x${string}` };
   return { ...w, account: privateKeyToAccount(w.privateKey) };
 }
-export const pub = createPublicClient({ chain, transport: http(FORK, { timeout: 60_000 }) });
+// 180 s: a fork write that touches state not yet fetched from the upstream node (with anvil's retries) can exceed a minute
+export const pub = createPublicClient({ chain, transport: http(FORK, { timeout: 180_000 }) });
 export function walletClient() {
-  return createWalletClient({ account: loadWallet().account, chain, transport: http(FORK, { timeout: 60_000 }) });
+  return createWalletClient({ account: loadWallet().account, chain, transport: http(FORK, { timeout: 180_000 }) });
 }
 
 export async function setProxy(which: 'A' | 'B', mode: Record<string, unknown>) {

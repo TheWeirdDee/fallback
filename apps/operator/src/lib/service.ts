@@ -271,7 +271,10 @@ export interface PrepareResult {
   reason?: string;
   setup?: SetupQuote;
   state?: { name: string; container: string; circuits: string; owner: string; opened: boolean; activated: boolean };
+  /** paths on chain that this release removes */
   overwrites?: string[];
+  /** paths on chain whose content this release changes */
+  replaces?: string[];
   plan?: PlanSummary;
   gasPriceWei?: string | null;
 }
@@ -312,6 +315,16 @@ export async function prepareRelease(id: string, circuitName: string, wallet: st
     throw new ServiceError(409, 'ILLEGAL_TRANSITION', `Release is ${r.state}; the container can only be chosen before publication starts.`);
   const q = await setupQuote(circuitName, wallet);
   if (!q.ready || !q.state) return q;
+  // Never write into the container the current approved release lives in: its recovery link would stop matching the moment the
+  // first file is replaced, long before the new release is verified and approved (audit 2026-12-01, finding 2).
+  const live = db().prepare("SELECT id, version FROM releases WHERE state = 'APPROVED_CURRENT' AND lower(container) = ? AND id != ?").get(q.state.container.toLowerCase(), id) as
+    { id: string; version: string } | undefined;
+  if (live)
+    throw new ServiceError(
+      409,
+      'CONTAINER_IN_USE',
+      `${q.state.name} holds the current approved release (version ${live.version}). Publishing here would change the files its recovery link checks before this release is approved. Choose a different circuit for this release.`,
+    );
   const manifest = JSON.parse(r.manifest_json!) as Manifest;
   const digest = r.manifest_digest!;
   const { digest: relDigest, releaseId } = await releaseDigest({
@@ -332,8 +345,25 @@ export async function prepareRelease(id: string, circuitName: string, wallet: st
     bytes: Uint8Array;
   }>;
   const publishFiles: PublishFile[] = files.map((f) => ({ path: f.path, bytes: new Uint8Array(f.bytes), contentType: f.content_type, sha256: f.sha256 }));
-  const onChain = await readChainPaths(q.state.container).catch(() => ({ paths: [] as string[] }));
+  // What is already in the container decides which files get replaced or removed. If it cannot be read reliably, stop:
+  // guessing "empty" would plan without the deletions and spend fees on a release that cannot verify (audit finding 8).
+  let onChain: Awaited<ReturnType<typeof readChainPaths>>;
+  try {
+    onChain = await readChainPaths(q.state.container);
+  } catch {
+    throw new ServiceError(
+      503,
+      'CHAIN_READ_FAILED',
+      'The container’s current files could not be read from the chain, so a safe publication plan cannot be made. Nothing was changed. Try again shortly.',
+    );
+  }
   const stale = onChain.paths.filter((p) => !publishFiles.some((f) => f.path === p) && p !== MANIFEST_PATH);
+  const replaced = publishFiles
+    .filter((f) => {
+      const st = onChain.states.get(f.path);
+      return !!st && st.sha256 !== f.sha256.toLowerCase();
+    })
+    .map((f) => f.path);
   const plan = await buildPublicationPlan({
     chainId: cfg.chainId,
     registry: cfg.registry as `0x${string}`,
@@ -363,7 +393,7 @@ export async function prepareRelease(id: string, circuitName: string, wallet: st
   const gasPrice = await clientFor(cfg)
     .getGasPrice()
     .catch(() => null);
-  return { ...q, ready: true, overwrites: stale, plan: summarize(plan), gasPriceWei: gasPrice === null ? null : gasPrice.toString() };
+  return { ...q, ready: true, overwrites: stale, replaces: replaced, plan: summarize(plan), gasPriceWei: gasPrice === null ? null : gasPrice.toString() };
 }
 
 async function readChainPaths(container: string): Promise<{ paths: string[]; states: Map<string, ChainFileState>; fallback: string | null }> {

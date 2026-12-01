@@ -19,12 +19,12 @@ npm run check:vendor        # vendored TapeKit kernel is byte-identical to the p
 ```powershell
 cd C:\Users\DELL\Desktop\fallback        # use the uppercase C:\ path
 npm install
-npm run dev          # operator http://localhost:3000 and recovery http://localhost:3100, hot reload
+npm run dev          # operator http://localhost:3000 and recovery http://127.0.0.1:3100 (two hostnames on purpose), hot reload
 npm run dev:chain    # optional, separate terminal: local anvil FORK of X Layer (test chain, no real funds) so publish/verify work
 npm run build        # production builds of both apps
 npm run start        # serve the production builds (after npm run build)
 ```
-Pages: `http://localhost:3000/` is the public homepage (no sign-in needed); operator sign-in is `/login` and the workspace `/app`; visitors use the recovery portal on port 3100. Set `NEXT_PUBLIC_PRODUCT_URL` when building the recovery portal so its "What is Fallback?" link points at your public site.
+Pages: `http://localhost:3000/` is the public homepage (no sign-in needed); operator sign-in is `/login` and the workspace `/app`; visitors use the recovery portal at http://127.0.0.1:3100 (a different hostname, so the dashboard's cookie can never reach it). Set `NEXT_PUBLIC_PRODUCT_URL` when building the recovery portal so its "What is Fallback?" link points at your public site.
 
 `npm run dev` defaults to the **fork test environment** (a banner says so) and enables a **local-preview sign-in**: on `http://localhost:3000/login` press "Open the dashboard (preview)" to see every page without a wallet extension. That button exists only when `NODE_ENV=development`, `FALLBACK_DEV_LOGIN=1` and the fork environment are all true; it is absent from production builds (verified: the endpoint returns 404). It cannot publish or approve, which still need a real wallet signature. To use a real wallet instead, set `FALLBACK_OPERATOR_ADDRESS` to your address first and sign in normally.
 
@@ -83,3 +83,7 @@ Evidence is written to `evidence/` (`verification/`, `accessibility/`, `frontend
 - Deploy `apps/operator` (Node server, needs a persistent disk for SQLite) and `apps/recovery` (static output; any static host) on **different origins**. Set the security headers from each `next.config.ts` at your host if you serve the static export.
 - Put TLS in front of both. The operator session cookie is `Secure; HttpOnly; SameSite=Strict` when `FALLBACK_OPERATOR_ORIGIN` is https.
 - Never put a node URL with an API key in `NEXT_PUBLIC_RPC_URLS`: it is public by design.
+
+
+## Deploy
+See [docs/DEPLOY.md](docs/DEPLOY.md): the operator app on a Node host with a persistent volume, the recovery portal as a static export (`npm run build:static -w @fallback/recovery`) on any static host, on two different hostnames.

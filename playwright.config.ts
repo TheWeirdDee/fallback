@@ -10,7 +10,8 @@ export default defineConfig({
   expect: { timeout: 20_000 },
   retries: 0,
   reporter: [['list'], ['html', { outputFolder: 'playwright-report', open: 'never' }], ['json', { outputFile: 'evidence/verification/e2e-results.json' }]],
-  use: { baseURL: 'http://operator.localhost:3000', trace: 'retain-on-failure', screenshot: 'only-on-failure', video: 'off', actionTimeout: 30_000 },
+  // Reduced motion by default so axe scans and full-page captures see final states; the homepage spec has its own motion-on test.
+  use: { baseURL: 'http://operator.localhost:3000', trace: 'retain-on-failure', screenshot: 'only-on-failure', video: 'off', actionTimeout: 30_000, reducedMotion: 'reduce' },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'], ...(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {}) } }],
   webServer: {
     command: 'node tests/e2e/run-stack.mjs',

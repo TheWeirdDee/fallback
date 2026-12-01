@@ -1,5 +1,5 @@
 import { validateArchive, validateFiles, DEFAULT_LIMITS, type RawFile } from '@fallback/core';
-import { apiError, handle, json, mutating, rateLimit } from '@/lib/http';
+import { apiError, handle, json, mutating, rateLimit, readBodyLimited } from '@/lib/http';
 import { createReleaseFromBuild, ServiceError } from '@/lib/service';
 
 export const runtime = 'nodejs';
@@ -11,13 +11,25 @@ const MAX_BODY = DEFAULT_LIMITS.maxArchiveBytes + 2 * 1024 * 1024;
 export const POST = mutating(
   async (req, _ctx, operator) => {
     rateLimit('upload:' + operator, 20);
-    const len = Number(req.headers.get('content-length') ?? 0);
-    if (len > MAX_BODY) return apiError(413, 'TOO_LARGE', `Upload is larger than the ${Math.round(DEFAULT_LIMITS.maxArchiveBytes / 1048576)} MB limit. Nothing was stored.`);
+    // The byte limit is enforced while the body streams in, before any multipart parsing (audit 2026-12-01, finding 5).
+    let raw: Uint8Array;
+    try {
+      raw = await readBodyLimited(req, MAX_BODY);
+    } catch (e) {
+      if (e instanceof ServiceError && e.status === 413)
+        return apiError(413, 'TOO_LARGE', `Upload is larger than the ${Math.round(DEFAULT_LIMITS.maxArchiveBytes / 1048576)} MB limit. Nothing was stored.`);
+      throw e;
+    }
     let form: FormData;
     try {
-      form = await req.formData();
+      form = await new Request(req.url, { method: 'POST', headers: { 'content-type': req.headers.get('content-type') ?? '' }, body: raw as BodyInit }).formData();
     } catch {
       return apiError(400, 'BAD_FORM', 'Upload could not be read.');
+    }
+    // small text fields are bounded too, so a huge "publisher" string cannot slip through
+    for (const k of ['publisher', 'version', 'sourceCommit'] as const) {
+      const v = form.get(k);
+      if (typeof v === 'string' && v.length > 200) return apiError(400, 'BAD_FORM', `The ${k} field is too long.`);
     }
     const publisher = String(form.get('publisher') ?? '').trim();
     const version = String(form.get('version') ?? '').trim();

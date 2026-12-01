@@ -1,3 +1,5 @@
+> **Historical baseline (labelled 1 December 2026).** This is the requirements document the build started from. Statements such as "no implementation exists" describe the project on 22 November 2026, not today. For the current state see `README.md`, `TASKS.md` and `docs/product/SUBMISSION.md`. The canonical copy of each PRD version lives in `docs/product/`; copies elsewhere are byte-identical except for this note.
+
 # FALLBACK
 
 ## Product Requirements Document v3.0 --- Build-from-Zero Edition

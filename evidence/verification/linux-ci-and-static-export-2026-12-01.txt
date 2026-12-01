@@ -1,0 +1,57 @@
+﻿== Linux x86_64 node v22.20.0 npm 10.9.3
+== npm ci
+npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+
+added 454 packages in 57s
+== check:vendor
+OK: 15 vendored files match the recorded hashes
+== check
+ Test Files  7 passed (7)
+      Tests  184 passed (184)
+== build:static (mainnet settings)
+✓ Compiled successfully in 15.4s
+Static recovery portal ready in /root/fallback-ci/apps/recovery/out
+404.html
+__next.__PAGE__.txt
+__next._full.txt
+__next._tree.txt
+_headers
+_next
+_not-found
+_not-found.html
+_not-found.txt
+icon.svg
+index.html
+index.txt
+r
+r.html
+r.txt
+== _headers
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' blob: data:; style-src 'self' 'unsafe-inline' blob: data:; img-src 's
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cache-Control: no-store
+== serve + probe
+static recovery portal: /root/fallback-ci/apps/recovery/out on http://127.0.0.1:3199
+/                200 text/html; charset=utf-8
+/r               200 text/html; charset=utf-8
+/r/              200 text/html; charset=utf-8
+/does-not-exist  404 text/html; charset=utf-8
+/_headers        404 text/html; charset=utf-8
+/r#abc           200 text/html; charset=utf-8
+-- headers on /r:
+content-security-policy: default-src 'self'; script-src 'self' 'unsafe-inline' blob: data:; style-src 'self' 'unsafe-inline' blob: data:; im
+x-content-type-options: nosniff
+referrer-policy: no-referrer
+x-frame-options: DENY
+permissions-policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+-- meta CSP in r.html:
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; blob: data:; style-src &#x27;self&#x
+-- mainnet RPCs baked in:
+apps/recovery/out/_next/static/chunks/3i1m8k_anm4dl.js:rpc.xlayer.tech
+== build:operator
+✓ Compiled successfully in 41s
+== LINUX_DONE

@@ -2,6 +2,7 @@
   "name": "fallback",
   "private": true,
   "version": "0.1.0",
+  "license": "MIT",
   "description": "Fallback: independently retrievable static release recovery on X Layer / TapeOut DeWEB",
   "type": "module",
   "workspaces": [
@@ -19,7 +20,7 @@
     "typecheck": "tsc -p packages/core/tsconfig.json --noEmit && tsc -p packages/chain/tsconfig.json --noEmit && tsc -p packages/ui/tsconfig.json --noEmit && npm run typecheck -w @fallback/operator && npm run typecheck -w @fallback/recovery",
     "lint": "eslint \"packages/*/{src,test}/**/*.{ts,tsx}\" \"apps/*/src/**/*.{ts,tsx}\" \"tests/**/*.ts\" && prettier --check \"packages/*/{src,test}/**/*.{ts,tsx}\" \"apps/*/src/**/*.{ts,tsx}\" \"tests/**/*.ts\" \"*.ts\" \"*.mjs\" --log-level warn",
     "format": "prettier --write \"packages/*/{src,test}/**/*.{ts,tsx}\" \"apps/*/src/**/*.{ts,tsx}\" \"tests/**/*.ts\" \"*.ts\" \"*.mjs\"",
-    "test:unit": "vitest run packages",
+    "test:unit": "vitest run packages tests/unit",
     "test:integration": "vitest run tests/integration",
     "check": "npm run typecheck && npm run lint && npm run test:unit",
     "check:vendor": "node scripts/check-vendor.mjs",
@@ -38,7 +39,6 @@
     "@axe-core/playwright": "^4.14.0",
     "@eslint/js": "^9.39.5",
     "@playwright/test": "^1.65.1",
-    "@rolldown/binding-win32-x64-msvc": "^1.2.19",
     "@types/node": "24.0.0",
     "eslint": "^9.39.5",
     "eslint-plugin-jsx-a11y": "^6.10.2",
@@ -48,5 +48,8 @@
     "typescript-eslint": "^8.73.0",
     "viem": "2.58.4",
     "vitest": "^4.1.12"
+  },
+  "optionalDependencies": {
+    "@rolldown/binding-win32-x64-msvc": "^1.2.19"
   }
 }

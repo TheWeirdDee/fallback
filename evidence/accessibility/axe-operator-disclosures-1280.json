@@ -1,8 +1,8 @@
 {
   "label": "operator-disclosures-1280",
   "url": "http://operator.localhost:3000/disclosures",
-  "at": "2026-12-01T09:12:37.878Z",
+  "at": "2026-12-01T13:21:11.844Z",
   "violations": [],
   "passes": 23,
-  "incomplete": 0
+  "incomplete": 1
 }

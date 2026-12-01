@@ -17,9 +17,9 @@ const cfg = appConfig();
 globalThis.__fallbackDb = openDb(':memory:');
 globalThis.__fallbackDbPath = cfg.dbPath;
 const token = 'audit-public-test-token';
-getDb().prepare('INSERT INTO sessions (token_hash,address,created_at,expires_at,preview) VALUES (?,?,?,?,0)').run(
-  createHash('sha256').update(token).digest('hex'), cfg.operatorAddress, Date.now(), Date.now() + 60000,
-);
+getDb()
+  .prepare('INSERT INTO sessions (token_hash,address,created_at,expires_at,preview) VALUES (?,?,?,?,0)')
+  .run(createHash('sha256').update(token).digest('hex'), cfg.operatorAddress, Date.now(), Date.now() + 60000);
 process.env.FALLBACK_OPERATOR_ADDRESS = '0x0000000000000000000000000000000000000002';
 resetConfigForTests();
 const session = sessionInfoFromToken(token);
@@ -28,9 +28,15 @@ try {
   const require = createRequire(import.meta.url);
   const checks = require(join(dirname(process.execPath), 'node_modules/npm/node_modules/npm-install-checks/lib/index.js'));
   const pkg = JSON.parse(readFileSync(new URL('../node_modules/@rolldown/binding-win32-x64-msvc/package.json', import.meta.url), 'utf8'));
-  try { checks.checkPlatform(pkg, false, { os: 'linux', cpu: 'x64', libc: 'glibc' }); linuxPlatformCheck = 'accepted'; }
-  catch (e) { linuxPlatformCheck = e.code; }
-} catch { /* npm installations may have another layout; leave explicitly untested */ }
+  try {
+    checks.checkPlatform(pkg, false, { os: 'linux', cpu: 'x64', libc: 'glibc' });
+    linuxPlatformCheck = 'accepted';
+  } catch (e) {
+    linuxPlatformCheck = e.code;
+  }
+} catch {
+  /* npm installations may have another layout; leave explicitly untested */
+}
 const result = {
   environment: 'isolated local test; no chain operations',
   sameHostnameDifferentPortsAccepted: new URL(cfg.operatorOrigin).hostname === new URL(cfg.recoveryOrigin).hostname,

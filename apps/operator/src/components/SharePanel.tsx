@@ -1,10 +1,10 @@
 'use client';
 import * as React from 'react';
 import { Check, Copy, ExternalLink } from 'lucide-react';
-import { Button, Callout, Card, CardBody, CardHeader, CopyValue, Disclosure } from '@fallback/ui';
+import { Button, Callout, Card, CardBody, CardHeader, CopyValue, Disclosure, copyText } from '@fallback/ui';
 
 export function SharePanel({ url, publisher, version, superseded, environment }: { url: string; publisher: string; version: string; superseded: boolean; environment: 'mainnet' | 'fork' }) {
-  const [copied, setCopied] = React.useState(false);
+  const [copy, setCopy] = React.useState<'idle' | 'copied' | 'failed'>('idle');
   const note = [
     `Status update from ${publisher}`,
     '',
@@ -16,13 +16,10 @@ export function SharePanel({ url, publisher, version, superseded, environment }:
     'Open this link only from this announcement. Do not use links from search results, replies or direct messages.',
   ].join('\n');
   async function copyNote() {
-    try {
-      await navigator.clipboard.writeText(note);
-    } catch {
-      /* clipboard unavailable: the text is selectable below */
-    }
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    // Announce success only when the browser confirms it; otherwise say so and point at the selectable text.
+    const ok = await copyText(note);
+    setCopy(ok ? 'copied' : 'failed');
+    setTimeout(() => setCopy('idle'), ok ? 2000 : 8000);
   }
   return (
     <Card aria-labelledby="share-h">
@@ -34,7 +31,8 @@ export function SharePanel({ url, publisher, version, superseded, environment }:
       <CardBody className="space-y-5">
         {superseded ? (
           <Callout tone="warning" title="This is an older release">
-            A newer release has been approved. Visitors opening this link will see it labelled as an old release when it still matches.
+            A newer release has been approved, but this link cannot tell visitors that: it is self-contained, and the recovery page has no way to learn which release is current. Visitors are only told
+            that a recovery copy may be older than the publisher’s current release. Share the newer release’s link, and replace this one wherever you published it.
           </Callout>
         ) : null}
         {environment === 'fork' ? (
@@ -70,11 +68,11 @@ export function SharePanel({ url, publisher, version, superseded, environment }:
             </label>
             <textarea id="status-note" readOnly value={note} rows={9} className="w-full rounded-md border border-control bg-surface p-3 text-sm" />
             <Button variant="secondary" onClick={copyNote}>
-              {copied ? <Check aria-hidden className="size-4" /> : <Copy aria-hidden className="size-4" />}
-              {copied ? 'Copied' : 'Copy note'}
+              {copy === 'copied' ? <Check aria-hidden className="size-4" /> : <Copy aria-hidden className="size-4" />}
+              {copy === 'copied' ? 'Copied' : 'Copy note'}
             </Button>
-            <span role="status" className="sr-only">
-              {copied ? 'Status note copied' : ''}
+            <span role="status" className={copy === 'failed' ? 'block text-sm text-danger' : 'sr-only'}>
+              {copy === 'copied' ? 'Status note copied' : copy === 'failed' ? 'Your browser did not allow copying. Select the text above and copy it manually.' : ''}
             </span>
           </div>
         </Disclosure>

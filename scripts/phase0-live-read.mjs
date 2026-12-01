@@ -13,7 +13,11 @@ import { XLAYER_MAINNET, IMPL_SLOT } from '../packages/tapekit-kernel/src/config
 const NAME = process.argv[2] || '2.2.0.tape';
 const RPCS = ['https://rpc.xlayer.tech', 'https://xlayer.drpc.org'];
 const out = { schema: 'fallback.phase0.live-read/1', startedAt: new Date().toISOString(), name: NAME, environment: 'X Layer mainnet (live)', checks: {} };
-const fail = (m) => { out.error = m; console.error('FAIL:', m); finish(1); };
+const fail = (m) => {
+  out.error = m;
+  console.error('FAIL:', m);
+  finish(1);
+};
 function finish(code) {
   mkdirSync('evidence/chain', { recursive: true });
   out.finishedAt = new Date().toISOString();
@@ -77,9 +81,17 @@ for (const kf of files) {
   const bytes = Buffer.from(bytesHex.slice(2), 'hex');
   const nodeSha = '0x' + createHash('sha256').update(bytes).digest('hex');
   const rec = {
-    path: kf.path, onchainSize: Number(info[0]), onchainContentType: info[1], onchainSha256: info[2], updatedAt: Number(info[3]), chunkCount: Number(info[4]),
-    retrievedBytes: bytes.length, recomputedSha256: nodeSha,
-    sizeMatches: bytes.length === Number(info[0]), hashMatches: nodeSha === info[2].toLowerCase(), kernelAgrees: kf.sha256 === nodeSha,
+    path: kf.path,
+    onchainSize: Number(info[0]),
+    onchainContentType: info[1],
+    onchainSha256: info[2],
+    updatedAt: Number(info[3]),
+    chunkCount: Number(info[4]),
+    retrievedBytes: bytes.length,
+    recomputedSha256: nodeSha,
+    sizeMatches: bytes.length === Number(info[0]),
+    hashMatches: nodeSha === info[2].toLowerCase(),
+    kernelAgrees: kf.sha256 === nodeSha,
   };
   const rawName = `evidence/chain/raw/${NAME}-${kf.path.replace(/[^\w.-]/g, '_')}`;
   writeFileSync(rawName, bytes);

@@ -1,8 +1,21 @@
-# Operator dashboard. Build from the repository root: docker build -f Dockerfile.operator -t fallback-operator .
-# Needs a persistent volume for the SQLite file (FALLBACK_DB_PATH). Not built or run as part of this project's verification.
+# Operator app: the public homepage, the operator dashboard, its API and the SQLite store. Needs a long-running Node server
+# and a PERSISTENT volume for the database (FALLBACK_DB_PATH). Build from the repository root:
+#   docker build -f Dockerfile.operator \
+#     --build-arg FALLBACK_OPERATOR_ORIGIN=https://fallback.example \
+#     --build-arg FALLBACK_RECOVERY_ORIGIN=https://recover.fallback.example \
+#     --build-arg FALLBACK_OPERATOR_ADDRESS=0xYourOperatorWallet \
+#     -t fallback-operator .
+#   docker run -p 3000:3000 -v fallback-data:/data --env-file .env fallback-operator
+# The public pages are pre-rendered at build time and include the recovery portal's address, so the origins must be known when
+# building as well as when running. The runtime environment (.env) must use the same values. See RUNBOOK.md, "Deploy".
 FROM node:24-slim AS build
 WORKDIR /app
-COPY package.json package-lock.json* tsconfig.base.json ./
+ARG FALLBACK_CHAIN_ENV=mainnet
+ARG FALLBACK_OPERATOR_ORIGIN
+ARG FALLBACK_RECOVERY_ORIGIN
+ARG FALLBACK_OPERATOR_ADDRESS
+ENV FALLBACK_CHAIN_ENV=$FALLBACK_CHAIN_ENV FALLBACK_OPERATOR_ORIGIN=$FALLBACK_OPERATOR_ORIGIN FALLBACK_RECOVERY_ORIGIN=$FALLBACK_RECOVERY_ORIGIN FALLBACK_OPERATOR_ADDRESS=$FALLBACK_OPERATOR_ADDRESS
+COPY package.json package-lock.json tsconfig.base.json ./
 COPY apps ./apps
 COPY packages ./packages
 RUN npm ci --no-audit --no-fund
@@ -10,8 +23,10 @@ RUN npm run build -w @fallback/operator
 
 FROM node:24-slim
 WORKDIR /app
-ENV NODE_ENV=production
+ENV NODE_ENV=production PORT=3000 FALLBACK_DB_PATH=/data/fallback.db
 COPY --from=build /app /app
+RUN mkdir -p /data && chown node:node /data
 USER node
+VOLUME ["/data"]
 EXPOSE 3000
 CMD ["npm", "run", "start", "-w", "@fallback/operator"]

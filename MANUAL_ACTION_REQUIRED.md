@@ -1,6 +1,13 @@
-# MANUAL ACTION REQUIRED — real X Layer mainnet publication
+# MANUAL ACTION REQUIRED
 
-**Status: WAITING_FOR_HUMAN (only this one action; all other work continues).**
+Two actions need a human. Both block a strong hackathon submission (`docs/product/SUBMISSION.md`).
+
+1. **Real X Layer mainnet publication** (below).
+2. **Public access link.** The event requires an access link for websites and tools. Follow [docs/DEPLOY.md](docs/DEPLOY.md): the operator app (public homepage + dashboard) on a Node host with a persistent volume, the recovery portal as a static export on any static host, on two **different hostnames** (the app refuses one hostname with two ports). Needs a hosting account and DNS that the agent does not have. Put both URLs in `docs/product/SUBMISSION.md` section 3.
+
+# 1. Real X Layer mainnet publication
+
+**Status: WAITING_FOR_HUMAN (all other work continues).**
 
 ## What you must do
 Publish the demo release to X Layer **mainnet** from a wallet you control, using the Fallback operator app's *Publish* step. That wallet must (a) hold ≈ 0.1 OKB, and (b) own a TapeOut circuit NFT on an existing X Layer CPU whose container is opened and activated.

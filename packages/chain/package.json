@@ -1,6 +1,7 @@
 {
   "name": "@fallback/chain",
   "version": "0.1.0",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "exports": {
@@ -8,5 +9,9 @@
     "./browser": "./src/browser.ts",
     "./fault-proxy": "./src/fault-proxy.ts"
   },
-  "dependencies": { "@fallback/core": "*", "@tapekit/kernel": "*", "viem": "2.58.4" }
+  "dependencies": {
+    "@fallback/core": "*",
+    "@tapekit/kernel": "*",
+    "viem": "2.58.4"
+  }
 }

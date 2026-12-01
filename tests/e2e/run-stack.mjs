@@ -1,5 +1,5 @@
 // E2E stack orchestrator (TEST ENVIRONMENT). Starts: anvil fork of X Layer (chain 196) -> two fault-injection proxies
-// (distinct hostnames = two "operators") -> recovery portal (static build) -> operator dashboard. Writes the throwaway
+// (distinct hostnames = two "operators") -> recovery portal (static export, served by scripts/serve-static.mjs) -> operator dashboard. Writes the throwaway
 // wallet to .data/e2e/wallet.json so the Playwright process can sign with it. Nothing here touches mainnet state.
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -33,7 +33,7 @@ rmSync(join(DATA, 'fallback.db'), { force: true }); rmSync(join(DATA, 'fallback.
 if ((await chainId(FORK_URL)) !== 196) {
   const bin = process.env.ANVIL_BIN ?? join(homedir(), '.foundry', 'bin', process.platform === 'win32' ? 'anvil.exe' : 'anvil');
   log('starting anvil fork of', process.env.FORK_UPSTREAM ?? 'https://rpc.xlayer.tech');
-  run('anvil', bin, ['--fork-url', process.env.FORK_UPSTREAM ?? 'https://rpc.xlayer.tech', '--chain-id', '196', '--port', '8545', '--auto-impersonate', '--silent', '--block-time', '2', '--retries', '20', '--fork-retry-backoff', '1500', '--timeout', '60000'], {}, ROOT);
+  run('anvil', bin, ['--fork-url', process.env.FORK_UPSTREAM ?? 'https://rpc.xlayer.tech', '--fork-block-number', String(process.env.FORK_BLOCK ?? 77353000), '--chain-id', '196', '--port', '8545', '--auto-impersonate', '--silent', '--block-time', '2', '--retries', '20', '--fork-retry-backoff', '1500', '--timeout', '60000'], {}, ROOT);
   for (let i = 0; i < 90 && (await chainId(FORK_URL)) !== 196; i++) await new Promise((r) => setTimeout(r, 1000));
   if ((await chainId(FORK_URL)) !== 196) throw new Error('anvil fork failed to start');
 }
@@ -49,7 +49,8 @@ await fetch(FORK_URL, { method: 'POST', headers: { 'content-type': 'application/
 const RPCS = `http://127.0.0.1:${PORTS.proxyA},http://localhost:${PORTS.proxyB}`;
 const OP = `http://operator.localhost:${PORTS.operator}`;
 const REC = `http://recovery.localhost:${PORTS.recovery}`;
-run('recovery', 'npx', ['next', 'start', '-p', String(PORTS.recovery)], {}, join(ROOT, 'apps/recovery'));
+// the exported static site, exactly as it would be deployed (including its _headers file)
+run('recovery', 'node', [join(ROOT, 'scripts/serve-static.mjs'), join(ROOT, 'apps/recovery/out'), String(PORTS.recovery)], {}, ROOT);
 run('operator', 'npx', ['next', 'start', '-p', String(PORTS.operator)], {
   FALLBACK_CHAIN_ENV: 'fork', FALLBACK_RPC_URLS: RPCS, FALLBACK_OPERATOR_ADDRESS: account.address, FALLBACK_OPERATOR_ORIGIN: OP, FALLBACK_RECOVERY_ORIGIN: REC, FALLBACK_DB_PATH: join(DATA, 'fallback.db'), FALLBACK_DRILL_PROBE_BASE: `http://localhost:${PORTS.operator}`,
 }, join(ROOT, 'apps/operator'));

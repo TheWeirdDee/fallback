@@ -21,25 +21,35 @@ test.describe('public homepage', () => {
     await expect(page).toHaveURL(/operator\.localhost:3000\/$/); // not redirected to a sign-in
 
     // what it is, in plain words
-    await expect(page.getByRole('heading', { level: 1 })).toContainText(/a verified copy of your website/i);
-    await expect(page.getByRole('main')).toContainText(/publishes the version of your site you approved to a public blockchain/i);
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(/a second way in to your website, verified on x\s+layer/i);
+    await expect(page.getByRole('main')).toContainText(/puts the release you approved on X Layer through TapeOut DeWEB/i);
 
-    // the story, in order
+    // the story, in order (the problem statement's heading is visually rendered as an animated paragraph)
     for (const name of [
       /when a website fails, its backups often fail with it/i,
-      /four steps, done once per release/i,
+      /four steps\. once per release/i,
       /a plain answer, and a copy they can open/i,
-      /what .verified. means here/i,
-      /anyone responsible for keeping a website reachable/i,
+      /what .verified. means\. exactly/i,
+      /every byte lives on x layer, through tapeout/i,
+      /for teams whose users can.t be left at a dead link/i,
+      /open source\. paid when we run it for you/i,
       /what fallback can.t do/i,
       /what you need, and what you do/i,
     ]) {
-      await expect(page.getByRole('heading', { level: 2, name })).toBeVisible();
+      await expect(page.getByRole('heading', { level: 2, name })).toBeAttached();
     }
     // four named steps
     for (const step of ['Publish', 'Verify independently', 'Approve', 'Share the recovery link']) await expect(page.getByRole('heading', { name: step, exact: true })).toBeVisible();
-    // audiences
-    for (const who of [/site owners/i, /developers/i, /agencies/i, /continuity/i]) await expect(page.locator('#who')).toContainText(who);
+    // audiences and use cases
+    for (const who of [/web3 front-ends/i, /developers and release engineers/i, /agencies/i, /docs, status and marketing sites/i]) await expect(page.locator('#who')).toContainText(who);
+    await expect(page.locator('#use-cases')).toContainText(/hosting account suspended/i);
+    // the hackathon asks how TapeOut is used: name the exact pieces
+    for (const t of [/DeWEB SiteRegistry/, /TapeOut circuits and containers/, /TapeKit kernel/, /chain 196/, /37c617e/]) await expect(page.locator('#ecosystem')).toContainText(t);
+    // business model: what exists today vs planned, and no invented prices
+    await expect(page.locator('#pricing')).toContainText(/available now/i);
+    await expect(page.locator('#pricing')).toContainText(/planned/i);
+    await expect(page.locator('#pricing')).toContainText(/prices for the planned tiers will be set after pilot interviews/i);
+    expect(await page.locator('#pricing').innerText()).not.toMatch(/[$€£]\s?\d|\d+(\.\d+)?\s?(usd|usdt|okb)\b/i);
     // proves / does not prove
     await expect(page.locator('#verification')).toContainText(/a match shows/i);
     await expect(page.locator('#verification')).toContainText(/a match does not show/i);
@@ -55,7 +65,7 @@ test.describe('public homepage', () => {
     expect(text).not.toMatch(/trusted by|soc ?2|iso ?27001|as seen in|testimonial/i);
     expect(text).not.toMatch(/\bunaffected\b|guaranteed recovery|100% (safe|secure)/i);
 
-    // two real product screenshots are present and actually loaded
+    // two real product screenshots (recovery page outcome, operator dashboard) are present and actually loaded
     const imgs = page.locator('main img');
     expect(await imgs.count()).toBeGreaterThanOrEqual(2);
     for (const img of await imgs.all()) {
@@ -169,6 +179,7 @@ test.describe('public homepage', () => {
       const small = await page.evaluate(() => {
         const out: string[] = [];
         for (const el of document.querySelectorAll('main p, main li, main h1, main h2, main h3')) {
+          if (el.closest('[aria-hidden="true"]')) continue; // decorative illustrations; their content is also given as text
           const own = [...el.childNodes].some((n) => n.nodeType === 3 && (n.textContent ?? '').trim().length > 0);
           if (!own) continue;
           const px = parseFloat(getComputedStyle(el).fontSize);
@@ -260,5 +271,65 @@ test.describe('public homepage', () => {
     await expect(page).toHaveURL(/#how-it-works$/);
     await expect(page.locator('#how-it-works')).toBeInViewport();
     await context.setOffline(false);
+  });
+
+  test('the three real recovery outcomes can be explored with the keyboard', async ({ page }) => {
+    await page.goto('/#visitor');
+    const tabs = page.getByRole('tablist', { name: /recovery page outcomes/i });
+    const match = tabs.getByRole('tab', { name: /files match/i });
+    await expect(match).toHaveAttribute('aria-selected', 'true');
+    await expect(page.getByRole('tabpanel')).toContainText(/every file is the one you approved/i);
+    await match.focus();
+    await page.keyboard.press('ArrowRight');
+    const unavailable = tabs.getByRole('tab', { name: /can.t confirm/i });
+    await expect(unavailable).toBeFocused();
+    await expect(unavailable).toHaveAttribute('aria-selected', 'true');
+    await expect(page.getByRole('tabpanel')).toContainText(/never shown as a pass/i);
+    await expect(page.locator('#visitor img')).toHaveAttribute('alt', /verification unavailable/i);
+    await page.keyboard.press('End');
+    await expect(tabs.getByRole('tab', { name: /bad link/i })).toHaveAttribute('aria-selected', 'true');
+    await expect(page.locator('#visitor img')).toHaveAttribute('alt', /not a valid recovery link/i);
+  });
+
+  test('with motion allowed: smooth scrolling and scroll animations run, nothing stays hidden, no errors', async ({ browser }) => {
+    const ctx = await browser.newContext({ reducedMotion: 'no-preference', viewport: { width: 1440, height: 900 } });
+    const page = await ctx.newPage();
+    const problems = watchHealth(page);
+    await page.goto('/');
+    // the motion layer is on: Lenis smooth scrolling is driving the page and GSAP reported in
+    await expect.poll(() => page.evaluate(() => document.documentElement.getAttribute('data-motion'))).toBe('on');
+    await expect.poll(() => page.evaluate(() => document.documentElement.hasAttribute('data-motion-ready'))).toBe(true);
+    await expect.poll(() => page.evaluate(() => document.documentElement.classList.contains('lenis'))).toBe(true);
+    // below-the-fold content starts hidden and is revealed by scrolling
+    const before = await page.evaluate(() => getComputedStyle(document.querySelector('#limits [data-reveal]')!).opacity);
+    expect(Number(before)).toBeLessThan(1);
+    // an in-page link glides to its section and lands it in view
+    await page.getByRole('link', { name: /see how recovery works/i }).click();
+    await expect(page).toHaveURL(/#how-it-works$/);
+    await expect(page.locator('#how-it-works-h')).toBeInViewport({ timeout: 5000 });
+    // scroll the whole page like a reader; every animated element ends fully visible
+    await page.evaluate(async () => {
+      for (let y = 0; y < document.documentElement.scrollHeight; y += 350) {
+        window.scrollTo(0, y);
+        await new Promise((r) => setTimeout(r, 50));
+      }
+    });
+    await expect.poll(() => page.evaluate(() => [...document.querySelectorAll('[data-reveal]')].filter((el) => getComputedStyle(el).opacity !== '1').length), { timeout: 10_000 }).toBe(0);
+    await expect.poll(() => page.evaluate(() => [...document.querySelectorAll('[data-split]')].filter((el) => getComputedStyle(el).visibility !== 'visible').length)).toBe(0);
+    // the hero console is a decorative, aria-hidden animation that loops through fades; a scan can land mid-fade. Its resting
+    // frame is scanned in every reduced-motion homepage scan, so only this motion-on scan leaves the looping element out.
+    await expectNoSeriousA11y(page, 'homepage-motion-on-after-scroll', { exclude: ['[data-hero-console]'] });
+    expect(problems, problems.join('\n')).toEqual([]);
+    await ctx.close();
+  });
+
+  test('with reduced motion: no smooth scrolling and nothing is ever hidden', async ({ browser }) => {
+    const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 390, height: 844 } });
+    const page = await ctx.newPage();
+    await page.goto('/');
+    expect(await page.evaluate(() => document.documentElement.getAttribute('data-motion'))).toBeNull();
+    expect(await page.evaluate(() => document.documentElement.classList.contains('lenis'))).toBe(false);
+    expect(await page.evaluate(() => [...document.querySelectorAll('[data-reveal]')].filter((el) => getComputedStyle(el).opacity !== '1').length)).toBe(0);
+    await ctx.close();
   });
 });

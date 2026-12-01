@@ -1,7 +1,7 @@
 {
   "label": "operator-release-superseded-320",
-  "url": "http://operator.localhost:3000/app/releases/rel_772772ffd9424517845a",
-  "at": "2026-12-01T09:11:43.523Z",
+  "url": "http://operator.localhost:3000/app/releases/rel_21855c150d6a418d83df",
+  "at": "2026-12-01T13:20:21.116Z",
   "violations": [],
   "passes": 28,
   "incomplete": 1

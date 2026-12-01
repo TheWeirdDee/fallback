@@ -40,8 +40,19 @@
   --color-danger-night: #ffb4bd;
   --color-success-night: #8fe0ab;
 
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* Void: the public site's dark canvas. Text pairings are checked in test/contrast.test.ts; hairlines are decorative. */
+  --color-void: #05080c;
+  --color-void-2: #0a1017;
+  --color-void-3: #111a24;
+  --color-hair: #1b2733;
+  --color-hair-strong: #2c3d4d;
+  --color-dim: #7d8e9b;
+  --color-warn-night: #ffd27a;
+
+  /* Self-hosted variable fonts (fontsource, OFL). Display for headings, Instrument Sans for reading, JetBrains Mono for data. */
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --radius-sm: 6px;
   --radius-md: 8px;
@@ -87,6 +98,7 @@
     min-height: 100dvh;
   }
   h1, h2, h3 { text-wrap: balance; letter-spacing: -0.01em; }
+  h1, h2 { font-family: var(--font-display); letter-spacing: -0.025em; }
   p, li { text-wrap: pretty; }
   :focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; border-radius: 4px; }
   .on-night :focus-visible { outline-color: var(--color-focus-night); }
@@ -102,3 +114,19 @@
 }
 
 @utility min-target { min-height: 44px; min-width: 44px; }
+@utility font-display { font-family: var(--font-display); }
+
+@keyframes marquee { to { transform: translate3d(-50%, 0, 0); } }
+
+/* Motion. The inline script in the operator root layout sets html[data-motion="on"] only when the visitor has NOT asked for
+   reduced motion; without JavaScript or with reduced motion, everything below is simply visible. GSAP animates elements to
+   their final state and removes the hold. A watchdog in the same script clears data-motion if the animation code never loads. */
+@layer base {
+  html[data-motion="on"] [data-reveal] { opacity: 0; transform: translate3d(0, 28px, 0); }
+  html[data-motion="on"] [data-reveal="fade"] { transform: none; }
+  html[data-motion="on"] [data-split] { visibility: hidden; }
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+  .lenis.lenis-stopped { overflow: hidden; }
+}

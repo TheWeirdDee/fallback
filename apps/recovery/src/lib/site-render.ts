@@ -106,6 +106,36 @@ export function createRenderer(files: SiteFile[]) {
     return p && byPath.has(p) ? blobFor(p) : null;
   }
 
+  /**
+   * Finds the page a link means the way a static host would: an exact file, then the directory's index.html, then a .html
+   * sibling. "/" and "/guide/" therefore open index.html and guide/index.html (audit 2026-12-01, finding 12).
+   */
+  function pageFor(p: string): string | null {
+    for (const c of [p, p ? `${p}/index.html` : 'index.html', p ? `${p}.html` : null]) if (c !== null && byPath.has(c)) return c;
+    return null;
+  }
+
+  /** Rewrites every candidate of a srcset to the verified bytes; external candidates are dropped and reported as blocked. */
+  function rewriteSrcset(value: string, fromPath: string): string {
+    const out: string[] = [];
+    for (const part of value.split(/,(?=\s*[^\s,]+(?:\s+[\d.]+[wx])?\s*(?:,|$))/)) {
+      const m = /^\s*(\S+)(\s+.+)?\s*$/.exec(part);
+      if (!m) continue;
+      const [, url, descriptor = ''] = m;
+      if (/^(?:data:|blob:)/i.test(url!)) {
+        out.push(url! + descriptor);
+        continue;
+      }
+      if (isExternal(url!)) {
+        blocked.add(url!);
+        continue;
+      }
+      const p = resolvePath(fromPath, url!);
+      if (p && byPath.has(p)) out.push(blobFor(p) + descriptor);
+    }
+    return out.join(', ');
+  }
+
   function render(pagePath: string): { html: string } | null {
     const f = byPath.get(pagePath);
     if (!f) return null;
@@ -147,8 +177,9 @@ export function createRenderer(files: SiteFile[]) {
             blocked.add(href);
           } else if (/^javascript:/i.test(href)) el.setAttribute('href', '#');
           else if (!href.startsWith('#') && !/^mailto:/i.test(href)) {
-            const p = resolvePath(pagePath, href);
-            if (p && byPath.has(p)) el.setAttribute('data-fb-path', p);
+            const p = resolvePath(pagePath, href.startsWith('/') && href.split(/[?#]/)[0] === '/' ? '/index.html' : href);
+            const page = p === null ? null : pageFor(p);
+            if (page) el.setAttribute('data-fb-path', page);
             el.setAttribute('href', '#');
           }
         } else if (el.tagName === 'LINK') {
@@ -167,6 +198,12 @@ export function createRenderer(files: SiteFile[]) {
             } else el.setAttribute('href', blobFor(p));
           }
         }
+      }
+    });
+    doc.querySelectorAll('[srcset],[imagesrcset]').forEach((el) => {
+      for (const attr of ['srcset', 'imagesrcset']) {
+        const v = el.getAttribute(attr);
+        if (v != null) el.setAttribute(attr, rewriteSrcset(v, pagePath));
       }
     });
     doc.querySelectorAll('script:not([src])').forEach((el) => {

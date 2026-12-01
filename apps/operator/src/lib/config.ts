@@ -13,16 +13,29 @@ export interface AppConfig {
 
 let cached: AppConfig | null = null;
 
+/**
+ * The recovery portal must not be able to receive the dashboard's session cookie (PRD 5.6). Cookies are scoped by hostname, not
+ * port, so a different port is NOT enough: the hostnames must differ. Fails at startup, not silently (audit 2026-12-01,
+ * finding 3). A recovery host BELOW the operator host (recover.example.com under example.com) is fine because the session
+ * cookie is host-only (no Domain attribute, see cookieOptions in auth.ts), and host-only cookies are never sent to subdomains.
+ */
+export function assertSeparateOrigins(operatorOrigin: string, recoveryOrigin: string): void {
+  const op = new URL(operatorOrigin).hostname.toLowerCase();
+  const rec = new URL(recoveryOrigin).hostname.toLowerCase();
+  if (op === rec)
+    throw new Error(`FALLBACK_RECOVERY_ORIGIN must use a different hostname from FALLBACK_OPERATOR_ORIGIN (both are "${op}"). Different ports are not enough: browsers share cookies across ports.`);
+}
+
 export function appConfig(): AppConfig {
   if (cached) return cached;
   const env = process.env;
   const op = env.FALLBACK_OPERATOR_ADDRESS?.trim();
   if (op && !isAddress(op, { strict: false })) throw new Error('FALLBACK_OPERATOR_ADDRESS is not a valid address');
   const chain = chainConfigFromEnv(env);
-  const recoveryOrigin = (env.FALLBACK_RECOVERY_ORIGIN ?? 'http://localhost:3100').replace(/\/+$/, '');
+  // Local defaults use two different HOSTNAMES (localhost vs 127.0.0.1), not just two ports.
+  const recoveryOrigin = (env.FALLBACK_RECOVERY_ORIGIN ?? 'http://127.0.0.1:3100').replace(/\/+$/, '');
   const operatorOrigin = (env.FALLBACK_OPERATOR_ORIGIN ?? 'http://localhost:3000').replace(/\/+$/, '');
-  // The recovery viewer must be a different origin from the dashboard (PRD 5.6). Fail at startup, not silently.
-  if (new URL(recoveryOrigin).origin === new URL(operatorOrigin).origin) throw new Error('FALLBACK_RECOVERY_ORIGIN must differ from FALLBACK_OPERATOR_ORIGIN');
+  assertSeparateOrigins(operatorOrigin, recoveryOrigin);
   cached = {
     chain,
     operatorAddress: op ? getAddress(op) : null,

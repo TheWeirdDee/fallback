@@ -1,0 +1,59 @@
+# Fallback: X Layer × TapeOut Build X hackathon submission notes
+
+Prepared 1 December 2026 for the project owner. Read against the official event text ("How to participate" and "Judging criteria"), line by line. Every "met" below points at evidence in this repository. Nothing here is a claim of mainnet use, adoption or revenue.
+
+**Deadline:** 7 December 2026, 23:59 UTC, through the event's Google Form. Reconfirm on the official page before submitting.
+
+## 1. Eligibility, line by line
+
+| Event requirement | How Fallback meets it | Evidence | Status |
+|---|---|---|---|
+| Build within the TapeOut ecosystem and use TapeOut circuits, contracts or on-chain data on X Layer, or run on X Layer DeWEB | Releases are written into a TapeOut circuit's container through the DeWEB **SiteRegistry** on X Layer (chain 196), then read back with the vendored **TapeKit** kernel. The recovery page reads TapeOut on-chain data in the visitor's browser. | `evidence/PHASE0-GO-NO-GO.md` (live mainnet read of a real DeWEB site; full write cycle on a fork with the real contract bytecode); `tests/integration` (22/22 on a fork pinned at block 77,353,000, 1 Dec 2026); `packages/chain` | Met in code and on a fork. **A Fallback-initiated mainnet publication has not happened yet** (`MANUAL_ACTION_REQUIRED.md`). |
+| Eligible directions: apps, games, online services, developer tools… addressing real needs of Web2 and Web3 users | A developer tool and service for release continuity. Visitors need no wallet, so it serves Web2 sites as well as Web3 front-ends. | Homepage sections 06 and 07 | Met |
+| Description must explain the product or service | See section 3 (paste-ready text). | — | Draft ready |
+| …target users and how to reach them | Section 3, "Who it is for" and "How we reach them". | — | Draft ready (a plan, not traction) |
+| …the proposed revenue model | Section 3, "Revenue model"; homepage section 07. | `apps/operator/src/app/(site)/page.tsx` | Draft ready (planned tiers, no prices invented) |
+| …why users would pay and keep using it | Section 3, "Why teams keep paying". | — | Draft ready |
+| Websites, apps and tools must provide an **access link** | — | — | **Missing.** Nothing is deployed. The homepage and the recovery portal need public URLs on different hostnames. Human action: see `MANUAL_ACTION_REQUIRED.md`, action 2. |
+| …and explain which TapeOut ecosystem projects or features they use | DeWEB SiteRegistry (write and read), TapeOut circuits and containers (publish target, live fees), DomainBinding (activating the circuit's on-chain name during setup), TapeKit kernel @ `37c617e` (independent read-back), X Layer chain 196. Not used: FabX, TapeCode, TapeSend. | Homepage section 05 "Built on TapeOut" | Met (text ready) |
+| Existing projects must describe substantial new development | Not applicable: the project was started from zero during the event (handoff package and PRD dated 22 November 2026). | `TASKS.md`, `DECISIONS.md`, file dates | — |
+| Circuit projects must submit processor address and circuit ID | Not a circuit project. For a mainnet demo the owner will publish into a circuit they own; record its name (e.g. `27.2.2.tape`) and the recovery link here when it exists. | — | n/a |
+| Submit before the deadline; shortlisted teams attend Demo Day offline | Human action. | — | Open |
+
+## 2. Judging criteria, honestly
+
+| Criterion | What the build offers | What is weak or missing |
+|---|---|---|
+| User value and commercial potential | A clear failure mode (the host, domain or pipeline is what broke, and backups sit next to it) and a second route that does not share it. Free self-hosted use plus planned paid automation. | No interviews, pilots or customers yet (`docs/product/VALIDATION-PROTOCOLS.md`). |
+| Innovation | Uses DeWEB as a **continuity layer**, not as primary hosting: a signed, self-verifying recovery link, verified in the visitor's browser against a pinned block by two independent operators, with fail-closed results. | Static sites only. |
+| Ecosystem integration | DeWEB SiteRegistry + TapeOut circuits/containers + TapeKit kernel, with implementation pinning and live fee reads. | FabX, TapeCode and TapeSend are not used. A strong addition would be hosting the recovery portal itself on DeWEB (needs a real static export: audit finding 7). |
+| Product readiness and UX | Complete journey (upload, validate, publish, verify, approve, share, visitor check, sandboxed copy, drill), 48 browser tests on a fork, accessible public site with motion that respects reduced-motion settings. | Not deployed; not run on mainnet; publishing still needs a wallet that owns a TapeOut circuit, which is a real barrier for new users. Open audit findings listed in section 4. |
+| Demo video | Deferred by the owner. `docs/product/DEMO-SCRIPT.md` has a script. | Not recorded. |
+
+## 3. Paste-ready project description (edit before submitting)
+
+**Fallback: a second way in to your website, verified on X Layer.**
+
+*What it is.* Fallback keeps an independently retrievable copy of the static website release a team approved. The team uploads a build; Fallback validates it and writes a deterministic SHA-256 manifest; the team's own wallet publishes the files into a TapeOut container through DeWEB on X Layer; a separate reader fetches them back through at least two independent node operators at one pinned block and re-hashes every file; only after an exact match can the team approve, with a wallet signature bound to that release. Fallback then produces a recovery link to share in advance. When the normal site is down, or serving files the team did not release, a visitor opens the link: their browser re-reads the release from X Layer, checks it against the signed manifest, and only on a complete match opens a sandboxed static copy. Visitors need no wallet or account. Anything uncertain is reported as "cannot independently confirm", never as a pass.
+
+*Who it is for.* Teams running browser front-ends their users depend on: DeFi interfaces, wallets, DAO and governance tools, documentation and status sites, and agencies that run sites for clients. Web2 static sites benefit the same way.
+
+*How we reach them.* Start inside the X Layer and TapeOut builder community (DeWEB builders, this hackathon's teams, ecosystem channels), then teams that publish incident post-mortems about front-end or hosting failures, and agencies that maintain many client sites. The self-hosted version is the entry point; design-partner pilots come next. There is no traction to report yet.
+
+*Revenue model.* Fallback is open source (MIT) and free to self-host; users pay only X Layer network fees, which the app reads live from the chain. Planned paid tiers: **Team** (per protected site, monthly): publish and verify from CI on every release, scheduled recovery drills, alerts when the live site stops matching, a hosted recovery page. **Agency and enterprise** (annual): several approvers, client hand-over reports, compliance-friendly evidence export, support. Prices will be set after pilot interviews.
+
+*Why teams keep paying.* The work recurs: every release has to be published, verified and approved again, and a failover plan is only worth something if it is rehearsed and monitored.
+
+*TapeOut and X Layer features used.* DeWEB SiteRegistry (`0xd6ef…adb6`, chain 196) for files and the on-chain release manifest; TapeOut circuits and containers as the publication target, with opening fees read live; the TapeKit kernel, vendored unmodified and hash-pinned at commit `37c617e`, for independent read-back; ERC-1967 implementation pinning so an unreviewed contract upgrade stops verification instead of passing it.
+
+*Built during the event.* Everything: the operator dashboard and API, the recovery portal and sandboxed viewer, the verifier, the publication planner, the public site, and the test suites.
+
+*Access link.* (Add the public homepage URL and the recovery portal URL once deployed.)
+
+## 4. What still stands between this build and a strong submission
+
+1. **Access link**: deploy the homepage/dashboard and the recovery portal on two different hostnames (human action, step by step in `docs/DEPLOY.md`).
+2. **Mainnet proof**: one real publication and a recovery link that verifies on X Layer mainnet (`MANUAL_ACTION_REQUIRED.md`, action 1).
+3. ~~License~~: done. MIT (`LICENSE`), so the site says "open source".
+4. ~~Open audit findings~~: done. All twelve findings from `evidence/AUDIT-2026-12-01.md` were addressed on 1 December (`DECISIONS.md` D-022, D-024, D-026).
+5. **Demo video** (deferred by the owner).

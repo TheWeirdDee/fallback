@@ -18,7 +18,8 @@ import { Button, Callout, ConfirmDialog, CopyValue, Disclosure, KeyValue, LiveRe
 import { KNOWN_APPROVERS, RPC_URLS } from '@/lib/config';
 import { createRenderer, SANDBOX, FRAME_CSP, type SiteFile } from '@/lib/site-render';
 
-type Outcome = { payload: RecoveryPayload | null; status: StatusView; evidence: VerificationEvidence | null; approver: string | null; checkedAt: string };
+/** `approver` is set only after the approval signature has been verified; `recognized` only when a configured allow-list contains it. */
+type Outcome = { payload: RecoveryPayload | null; status: StatusView; evidence: VerificationEvidence | null; approver: string | null; recognized: boolean; checkedAt: string };
 type Frame = { kind: 'doc'; html: string; path: string } | { kind: 'url'; url: string; path: string };
 
 const fmt = (iso: string) => iso.replace('T', ' ').replace(/\.\d+Z$/, ' UTC');
@@ -54,13 +55,15 @@ export function RecoveryClient() {
     try {
       const token = window.location.hash.replace(/^#/, '');
       const dec = decodeRecoveryPayload(token);
-      if (!dec.ok) return done({ payload: null, evidence: null, approver: null, status: statusFor('INCONCLUSIVE', ['LINK_INVALID']) });
+      if (!dec.ok) return done({ payload: null, evidence: null, approver: null, recognized: false, status: statusFor('INCONCLUSIVE', ['LINK_INVALID']) });
       const p = dec.payload;
-      const fail = (reason: Reason) => done({ payload: p, evidence: null, approver: p.approver, status: statusFor('INCONCLUSIVE', [reason]) });
+      // Before the signature is verified, nothing about the approver may be asserted: the address is just text in the link.
+      const fail = (reason: Reason, signer: string | null = null) => done({ payload: p, evidence: null, approver: signer, recognized: false, status: statusFor('INCONCLUSIVE', [reason]) });
       if (p.env !== (process.env.NEXT_PUBLIC_FALLBACK_ENV === 'fork' ? 'fork' : 'mainnet')) return fail('ENVIRONMENT_MISMATCH');
       const sig = await verifyApproval(claimFromPayload(p), p.signature as `0x${string}`, p.approver);
       if (!sig.ok) return fail('APPROVAL_INVALID');
-      if (KNOWN_APPROVERS && !KNOWN_APPROVERS.includes(p.approver.toLowerCase())) return fail('PUBLISHER_NOT_RECOGNIZED');
+      const recognized = !!KNOWN_APPROVERS && KNOWN_APPROVERS.includes(sig.signer.toLowerCase());
+      if (KNOWN_APPROVERS && !recognized) return fail('PUBLISHER_NOT_RECOGNIZED', sig.signer);
 
       const files: SiteFile[] = [];
       const ev = await verifyRelease(
@@ -69,9 +72,9 @@ export function RecoveryClient() {
       );
       if (runId.current !== id) return;
       filesRef.current = ev.verdict === 'MATCH' ? files : [];
-      done({ payload: p, evidence: ev, approver: sig.signer, status: statusFor(ev.verdict as OverallResult, ev.reasons as Reason[]), checkedAt: ev.completedAt });
+      done({ payload: p, evidence: ev, approver: sig.signer, recognized, status: statusFor(ev.verdict as OverallResult, ev.reasons as Reason[]), checkedAt: ev.completedAt });
     } catch {
-      done({ payload: null, evidence: null, approver: null, status: statusFor('INCONCLUSIVE', ['UNKNOWN']) });
+      done({ payload: null, evidence: null, approver: null, recognized: false, status: statusFor('INCONCLUSIVE', ['UNKNOWN']) });
     } finally {
       clearTimeout(slowTimer);
     }
@@ -281,15 +284,18 @@ export function RecoveryClient() {
           </time>
           . This is the state at that moment, not a permanent guarantee.
         </p>
-        {p && out.approver && status.key !== 'approval_invalid' ? (
+        {p && out.approver ? (
           <p className="text-sm" data-testid="approval-line">
-            <strong className="font-semibold">Release approved by configured publisher</strong>{' '}
+            <strong className="font-semibold">{out.recognized ? 'Signed by a publisher this page recognises' : 'Approval signature is valid'}</strong>{' '}
             <span className="text-muted">
               · signed by{' '}
               <span className="mono" title={out.approver}>
                 {short(out.approver)}
               </span>
-              . This page cannot confirm who controls that address: check it matches the address the publisher announced.
+              .{' '}
+              {out.recognized
+                ? 'That address is on the list of publishers this recovery page was configured with.'
+                : 'This page cannot confirm who controls that address: check it matches the address the publisher announced.'}
             </span>
           </p>
         ) : null}
@@ -314,19 +320,21 @@ export function RecoveryClient() {
         </div>
       </section>
 
-      <section aria-labelledby="mean-h" className="space-y-3">
-        <h2 id="mean-h" className="text-lg font-semibold">
-          What this means
-        </h2>
-        <ul className="max-w-prose list-disc space-y-2 pl-5 text-base">
-          {LIMITATIONS.map((l) => (
-            <li key={l}>{l}</li>
-          ))}
-        </ul>
-        <Callout tone="warning" icon="alert-triangle" title="Partial functionality">
-          <p>If the original site relies on servers, accounts or APIs, those parts will be unavailable in the recovery copy. The page will say so when you open it.</p>
-        </Callout>
-      </section>
+      {p ? (
+        <section aria-labelledby="mean-h" className="space-y-3">
+          <h2 id="mean-h" className="text-lg font-semibold">
+            What this means
+          </h2>
+          <ul className="max-w-prose list-disc space-y-2 pl-5 text-base">
+            {LIMITATIONS.map((l) => (
+              <li key={l}>{l}</li>
+            ))}
+          </ul>
+          <Callout tone="warning" icon="alert-triangle" title="Partial functionality">
+            <p>If the original site relies on servers, accounts or APIs, those parts will be unavailable in the recovery copy. The page will say so when you open it.</p>
+          </Callout>
+        </section>
+      ) : null}
 
       {p ? (
         <Disclosure summary="Technical details and evidence">

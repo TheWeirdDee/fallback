@@ -1,8 +1,8 @@
 {
   "label": "homepage-390",
   "url": "http://operator.localhost:3000/",
-  "at": "2026-12-01T08:51:35.642Z",
+  "at": "2026-12-01T13:01:23.063Z",
   "violations": [],
-  "passes": 28,
-  "incomplete": 0
+  "passes": 30,
+  "incomplete": 1
 }

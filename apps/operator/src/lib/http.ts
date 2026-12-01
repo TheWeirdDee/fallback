@@ -67,11 +67,41 @@ export function authed<C = unknown>(fn: (req: NextRequest, ctx: C, operator: `0x
   });
 }
 
+/**
+ * Reads a request body with a hard byte limit enforced WHILE streaming: a declared Content-Length is only an early hint, and a
+ * missing or false one cannot get a larger body buffered (audit 2026-12-01, finding 5). Stops reading and throws 413 as soon as
+ * the limit is passed.
+ */
+export async function readBodyLimited(req: Request, max: number): Promise<Uint8Array> {
+  const declared = Number(req.headers.get('content-length') ?? NaN);
+  if (Number.isFinite(declared) && declared > max) throw new ServiceError(413, 'TOO_LARGE', 'Request body is too large.');
+  if (!req.body) return new Uint8Array(0);
+  const reader = req.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > max) {
+      await reader.cancel().catch(() => {});
+      throw new ServiceError(413, 'TOO_LARGE', 'Request body is too large.');
+    }
+    chunks.push(value);
+  }
+  const out = new Uint8Array(total);
+  let o = 0;
+  for (const c of chunks) {
+    out.set(c, o);
+    o += c.byteLength;
+  }
+  return out;
+}
+
 export async function bodyJson<T>(req: NextRequest, max = 64 * 1024): Promise<T> {
-  const len = Number(req.headers.get('content-length') ?? 0);
-  if (len > max) throw new ServiceError(413, 'TOO_LARGE', 'Request body is too large.');
+  const bytes = await readBodyLimited(req, max);
   try {
-    return (await req.json()) as T;
+    return JSON.parse(new TextDecoder().decode(bytes)) as T;
   } catch {
     throw new ServiceError(400, 'BAD_JSON', 'Request body must be valid JSON.');
   }

@@ -146,6 +146,8 @@ test.describe('bad, forged or mismatched links', () => {
     await openLink(page, linkFor({ ...p, version: '9.9.9' }));
     await expect(status(page)).toHaveAttribute('data-status', 'approval_invalid');
     await expect(status(page)).toContainText('Publisher identity not recognized');
+    // the signature failed, so nothing may be asserted about who approved it
+    await expect(page.getByTestId('approval-line')).toHaveCount(0);
     await noOpen(page);
   });
 
@@ -153,6 +155,8 @@ test.describe('bad, forged or mismatched links', () => {
     const p = await payloadOf(readState().recoveryUrl!);
     await openLink(page, linkFor({ ...p, env: 'mainnet' }));
     await expect(status(page)).toHaveAttribute('data-status', 'environment_mismatch');
+    // refused before the signature was checked: no approval claim of any kind (audit 2026-12-01, finding 6)
+    await expect(page.getByTestId('approval-line')).toHaveCount(0);
     await noOpen(page);
   });
 

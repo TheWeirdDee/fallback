@@ -1,8 +1,13 @@
 import type { Metadata, Viewport } from 'next';
-import { GeistSans } from 'geist/font/sans';
-import { GeistMono } from 'geist/font/mono';
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource-variable/instrument-sans';
+import '@fontsource-variable/jetbrains-mono';
 import { EnvironmentBanner, Logo } from '@fallback/ui';
 import { PRODUCT_URL, RECOVERY_ENV } from '@/lib/config';
+import { contentSecurityPolicy } from '../../security-headers.mjs';
+
+// In the static export the host may not send headers, so the page carries its CSP too (frame-ancestors is header-only).
+const META_CSP = process.env.FALLBACK_STATIC_EXPORT === '1' ? contentSecurityPolicy({ meta: true }) : null;
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -16,7 +21,12 @@ export const viewport: Viewport = { width: 'device-width', initialScale: 1, them
 /** Visitor layout: no navigation, no account, no operator controls, no wallet prompt. */
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
+    <html lang="en">
+      {META_CSP ? (
+        <head>
+          <meta httpEquiv="Content-Security-Policy" content={META_CSP} />
+        </head>
+      ) : null}
       <body>
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-surface focus:px-4 focus:py-3 focus:shadow-pop">
           Skip to main content

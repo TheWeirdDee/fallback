@@ -5,8 +5,13 @@ const list = readFileSync('evidence/chain/tapekit-kernel-vendored.sha256', 'utf8
 let bad = 0;
 for (const line of list) {
   const [hash, file] = line.split(/\s+\*?/);
-  const actual = createHash('sha256').update(readFileSync('packages/tapekit-kernel/' + file)).digest('hex');
-  if (actual !== hash) { console.error('MODIFIED', file); bad++; }
+  const actual = createHash('sha256')
+    .update(readFileSync('packages/tapekit-kernel/' + file))
+    .digest('hex');
+  if (actual !== hash) {
+    console.error('MODIFIED', file);
+    bad++;
+  }
 }
 console.log(bad ? `FAIL: ${bad} vendored file(s) differ` : `OK: ${list.length} vendored files match the recorded hashes`);
 process.exit(bad ? 1 : 0);

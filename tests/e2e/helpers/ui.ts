@@ -46,8 +46,10 @@ export async function uploadZip(page: Page, buffer: Buffer, opts: { version: str
 }
 
 /** axe scan with WCAG 2.2 AA rule tags. Fails on any violation of serious or critical impact; reports the rest. */
-export async function expectNoSeriousA11y(page: Page, label: string) {
-  const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+export async function expectNoSeriousA11y(page: Page, label: string, opts: { exclude?: string[] } = {}) {
+  let builder = new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']);
+  for (const sel of opts.exclude ?? []) builder = builder.exclude(sel);
+  const r = await builder.analyze();
   const serious = r.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
   const out = join(process.cwd(), 'evidence', 'accessibility');
   mkdirSync(out, { recursive: true });

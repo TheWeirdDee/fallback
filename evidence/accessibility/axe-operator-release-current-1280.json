@@ -1,7 +1,7 @@
 {
   "label": "operator-release-current-1280",
-  "url": "http://operator.localhost:3000/app/releases/rel_908dd05b12dd4d4dbcf6",
-  "at": "2026-12-01T09:12:32.868Z",
+  "url": "http://operator.localhost:3000/app/releases/rel_80ba7b30401742089a1e",
+  "at": "2026-12-01T13:21:06.828Z",
   "violations": [],
   "passes": 27,
   "incomplete": 1

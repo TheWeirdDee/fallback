@@ -1,8 +1,8 @@
 {
   "label": "public-privacy",
   "url": "http://operator.localhost:3000/privacy",
-  "at": "2026-12-01T08:51:23.490Z",
+  "at": "2026-12-01T13:01:07.157Z",
   "violations": [],
   "passes": 23,
-  "incomplete": 0
+  "incomplete": 1
 }

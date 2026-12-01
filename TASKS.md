@@ -40,22 +40,25 @@ A task is DONE only with a linked artefact. Updated 2026-11-22. **Version contro
 | Customer interviews (≥3) | WAITING_FOR_HUMAN | same |
 | Signed-mirror comparison | WAITING_FOR_HUMAN | same |
 
-## Quality gates (recorded in `evidence/verification/final-run.log`, 2026-11-23)
+## Quality gates (latest run 2026-12-01, after the public-site redesign; earlier records kept alongside)
 | Gate | Status | Result |
 |---|---|---|
 | Vendored kernel integrity | DONE | 15/15 files match the recorded hashes |
 | Typecheck (core, chain, ui, operator, recovery) | DONE | clean (re-run after the UX correction) |
 | Lint (ESLint + jsx-a11y + react-hooks) and Prettier | DONE | clean |
-| Unit tests | DONE | 157/157 (UI contrast tests extended for the night surface; run 2026-11-23 after the UX correction) |
-| Integration tests (real contract bytecode on an anvil fork) | DONE | 22/22, re-run after the UX correction (`integration-ux-correction.log`; earlier record `integration-results.json`) |
-| Playwright E2E (public homepage + operator + visitor, fork stack) | DONE | 48/48, 0 flaky, 0 skipped (`e2e-results.json`, `final-run-e2e-ux-correction.log`, 2026-11-23 after the UX correction). The pre-correction 40/40 record is kept as `e2e-results-before-ux-correction.json`. Two intermediate runs failed because the fork lost DNS to its upstream (see D-020) and are not counted. |
-| axe (WCAG 2.2 A/AA tags) on all main routes | DONE | 64 scan files, 0 violations of any impact, including the homepage at 320/390/768/1280, the public pages and the recovery landing (`evidence/accessibility/`) |
-| Viewports 320/360/390/768/1024/1280/1440, no horizontal overflow, screenshots | DONE | 133 screenshots (`evidence/frontend/`) |
+| Unit tests | DONE | 184/184 (2026-12-01; includes `tests/unit/operator-hardening.test.ts` for audit findings 3, 4, 5) |
+| Integration tests (real contract bytecode on an anvil fork) | DONE | 22/22 on a fork pinned at block 77,353,000 (`integration-2026-12-01.log`, D-025). The audit's 240 s setup timeout was upstream latency, now budgeted |
+| Playwright E2E (public homepage + operator + visitor, fork stack) | DONE | 51/51, 0 flaky, 0 skipped, after the audit fixes, with the recovery portal served from its static export (`e2e-results.json`, `e2e-hardening-2026-12-01.txt`). Two earlier attempts the same afternoon are kept: one invalid (CPU contention from a parallel Linux build), one that exposed two test-harness issues (fixed) |
+| axe (WCAG 2.2 A/AA tags) on all main routes | DONE | 65 scan files, 0 violations of any impact, including the homepage with animations on after a full scroll (`evidence/accessibility/`) |
+| Viewports 320/360/390/768/1024/1280/1440, no horizontal overflow, screenshots | DONE | 142 screenshots (`evidence/frontend/`) |
 | Production builds of both apps | DONE | both build |
 | Clean install in a scratch copy (plain `npm install`, no flags) | DONE | install, vendor check, typecheck, lint, 145 unit, both builds pass (`cleanroom.log`). The first attempt found a real ESLint peer-dependency conflict, fixed by pinning ESLint 9 (`cleanroom-attempt1-eslint-peer-conflict.log`) |
 | Public homepage / recovery landing / sign-in reviewed by eye at 390 and 1440 px (full-page captures in `evidence/frontend/home-full-*`, `recovery-landing-*`, `operator-login-*`) | DONE | by the build agent, not by an uncoached user; the "stranger can follow it" test is still a human task |
 | Manual QA with a real screen reader, Firefox/Safari, devices | NOT PERFORMED | `evidence/accessibility/MANUAL-REVIEW.md` |
-| Deployment | NOT DEPLOYED | Dockerfiles and `.env.example` prepared, unbuilt |
+| Linux install + CI `check` job | DONE locally | `npm ci`, vendor 15/15, typecheck, lint, 184 unit, mainnet static export served and probed, operator build, on WSL Ubuntu 24.04 (`evidence/verification/linux-ci-and-static-export-2026-12-01.txt`); not yet re-run on GitHub |
+| Audit findings (evidence/AUDIT-2026-12-01.md) | DONE | all 12 addressed (D-022, D-024, D-026); viewer fix confirmed by the audit's own probe (`evidence/viewer-probe-after-fix-2026-12-01.json`) |
+| License | DONE | MIT (`LICENSE`) |
+| Deployment / public access link | NOT DEPLOYED | required by the hackathon; step by step in `docs/DEPLOY.md` |
 | Demo recording | NOT PRODUCED | `docs/product/DEMO-SCRIPT.md` |
 | Competition rules / deadline reconfirmation | NOT DONE | needs the official page; PRD: 7 Dec 2026 23:59 UTC (provisional) |
 

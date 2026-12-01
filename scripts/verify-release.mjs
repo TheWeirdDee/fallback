@@ -7,16 +7,31 @@ import { claimFromPayload, decodeRecoveryPayload, statusFor, verifyApproval } fr
 import { chainConfig, verifyRelease, viemCrossCheck } from '../packages/chain/src/index.ts';
 
 const args = process.argv.slice(2);
-const flag = (n) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : undefined; };
+const flag = (n) => {
+  const i = args.indexOf(n);
+  return i >= 0 ? args[i + 1] : undefined;
+};
 const input = args.find((a) => !a.startsWith('--') && a !== flag('--env') && a !== flag('--rpc'));
-if (!input) { console.error('usage: node scripts/verify-release.mjs "<recovery url>" [--env mainnet|fork] [--rpc a,b]'); process.exit(2); }
+if (!input) {
+  console.error('usage: node scripts/verify-release.mjs "<recovery url>" [--env mainnet|fork] [--rpc a,b]');
+  process.exit(2);
+}
 const token = input.includes('#') ? input.slice(input.indexOf('#') + 1) : input;
 const dec = decodeRecoveryPayload(token);
-if (!dec.ok) { console.error('NOT A VALID RECOVERY LINK:', dec.reason); process.exit(2); }
+if (!dec.ok) {
+  console.error('NOT A VALID RECOVERY LINK:', dec.reason);
+  process.exit(2);
+}
 const p = dec.payload;
 const env = flag('--env') ?? p.env;
-if (env !== p.env) { console.error(`REFUSED: link is for "${p.env}" but --env is "${env}"`); process.exit(2); }
-const rpcs = flag('--rpc')?.split(',').map((s) => s.trim()).filter(Boolean);
+if (env !== p.env) {
+  console.error(`REFUSED: link is for "${p.env}" but --env is "${env}"`);
+  process.exit(2);
+}
+const rpcs = flag('--rpc')
+  ?.split(',')
+  .map((s) => s.trim())
+  .filter(Boolean);
 const cfg = chainConfig(env, rpcs);
 
 const sig = await verifyApproval(claimFromPayload(p), p.signature, p.approver);
@@ -37,6 +52,9 @@ for (const m of ev.messages) console.log('note        :', m);
 const dir = join('evidence', 'chain', env);
 mkdirSync(dir, { recursive: true });
 const file = join(dir, `verify-${p.releaseId}-${ev.completedAt.replace(/[:.]/g, '-')}.json`);
-writeFileSync(file, JSON.stringify({ link: { ...p }, evidence: ev }, (_, v) => (typeof v === 'bigint' ? v.toString() : v), 2));
+writeFileSync(
+  file,
+  JSON.stringify({ link: { ...p }, evidence: ev }, (_, v) => (typeof v === 'bigint' ? v.toString() : v), 2),
+);
 console.log('evidence    :', file);
 process.exit(ev.verdict === 'MATCH' ? 0 : 1);

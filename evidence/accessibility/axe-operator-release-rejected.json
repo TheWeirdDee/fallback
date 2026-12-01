@@ -1,7 +1,7 @@
 {
   "label": "operator-release-rejected",
-  "url": "http://operator.localhost:3000/app/releases/rel_c9da977642774aba85d9",
-  "at": "2026-12-01T08:51:58.906Z",
+  "url": "http://operator.localhost:3000/app/releases/rel_e331c1ce242b47beb643",
+  "at": "2026-12-01T13:02:04.013Z",
   "violations": [],
   "passes": 27,
   "incomplete": 1

@@ -1,6 +1,6 @@
 name: ci
-# Written for a repository host; this project is intentionally not under version control by the owner's rule, so this
-# workflow has never run. It documents the intended pipeline.
+# The `check` job failed on GitHub (PR #1, 2026-12-01) with EBADPLATFORM from a Windows-only dependency. Fixed by making it
+# optional (DECISIONS D-022) and verified with `npm ci` + check + builds on Linux (WSL Ubuntu 24.04); not yet re-run on GitHub.
 on: [push, pull_request]
 jobs:
   check:

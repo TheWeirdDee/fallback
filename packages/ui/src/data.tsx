@@ -4,8 +4,35 @@ import { Check, Copy } from 'lucide-react';
 import { cn } from './cn.ts';
 
 /** Long hashes/addresses: wraps (never overflows), shows the full value, copies reliably, announces the copy. */
+/**
+ * Copies text. Resolves true only when the browser confirmed the copy: the async Clipboard API resolved, or the legacy
+ * execCommand fallback returned true. Callers must not announce success on false.
+ */
+export async function copyText(value: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(value);
+    return true;
+  } catch {
+    const ta = document.createElement('textarea');
+    ta.value = value;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      return document.execCommand('copy');
+    } catch {
+      return false;
+    } finally {
+      document.body.removeChild(ta);
+    }
+  }
+}
+
+/** Long hashes/addresses: wraps (never overflows), shows the full value, copies when the browser allows it, announces the real outcome. */
 export function CopyValue({ value, label, className, short = false }: { value: string; label: string; className?: string; short?: boolean }) {
-  const [copied, setCopied] = React.useState(false);
+  const [state, setState] = React.useState<'idle' | 'copied' | 'failed'>('idle');
   const timer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
   React.useEffect(
     () => () => {
@@ -14,25 +41,10 @@ export function CopyValue({ value, label, className, short = false }: { value: s
     [],
   );
   async function copy() {
-    try {
-      await navigator.clipboard.writeText(value);
-    } catch {
-      const ta = document.createElement('textarea');
-      ta.value = value;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-      } finally {
-        document.body.removeChild(ta);
-      }
-    }
-    setCopied(true);
+    const ok = await copyText(value);
+    setState(ok ? 'copied' : 'failed');
     if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(() => setCopied(false), 2000);
+    timer.current = setTimeout(() => setState('idle'), ok ? 2000 : 6000);
   }
   const display = short && value.length > 22 ? `${value.slice(0, 10)}…${value.slice(-8)}` : value;
   return (
@@ -46,10 +58,10 @@ export function CopyValue({ value, label, className, short = false }: { value: s
         className="inline-flex min-h-8 min-w-8 shrink-0 items-center justify-center rounded-md border border-transparent text-link hover:bg-raised"
         aria-label={`Copy ${label}`}
       >
-        {copied ? <Check aria-hidden className="size-4" /> : <Copy aria-hidden className="size-4" />}
+        {state === 'copied' ? <Check aria-hidden className="size-4" /> : <Copy aria-hidden className="size-4" />}
       </button>
-      <span role="status" className="sr-only">
-        {copied ? `${label} copied` : ''}
+      <span role="status" className={state === 'failed' ? 'text-xs text-danger' : 'sr-only'}>
+        {state === 'copied' ? `${label} copied` : state === 'failed' ? 'Could not copy. Select the text and copy it manually.' : ''}
       </span>
     </span>
   );

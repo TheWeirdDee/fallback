@@ -145,10 +145,10 @@ export default function HowItWorksPage() {
           <li>Open the dashboard, sign in with your wallet, and follow the steps: new release, publish, verify, approve, share.</li>
         </ol>
         <div className="mt-6 flex flex-wrap gap-3">
-          <Button asChild size="lg">
+          <Button asChild size="lg" variant="night" className="rounded-full !text-void">
             <Link href="/login">Operator sign-in</Link>
           </Button>
-          <Button asChild size="lg" variant="secondary">
+          <Button asChild size="lg" variant="night-outline" className="rounded-full">
             <a href={cfg.recoveryOrigin}>Have a recovery link?</a>
           </Button>
         </div>

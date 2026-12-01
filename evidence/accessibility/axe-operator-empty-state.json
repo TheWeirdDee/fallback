@@ -1,7 +1,7 @@
 {
   "label": "operator-empty-state",
   "url": "http://operator.localhost:3000/app",
-  "at": "2026-12-01T08:51:51.877Z",
+  "at": "2026-12-01T13:01:56.873Z",
   "violations": [],
   "passes": 24,
   "incomplete": 1

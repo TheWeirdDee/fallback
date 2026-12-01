@@ -26,6 +26,12 @@ import { relative, resolve, sep } from 'node:path';
 export const FORK_PORT = Number(process.env.FORK_PORT ?? 8545);
 export const FORK_URL = `http://127.0.0.1:${FORK_PORT}`;
 const UPSTREAM = process.env.FORK_UPSTREAM ?? 'https://rpc.xlayer.tech';
+/**
+ * Forks start from a RECORDED X Layer block, not "latest", so a passing run is a reproducible snapshot (audit 2026-12-01).
+ * rpc.xlayer.tech serves historical state (checked 1,000,000 blocks back on 2026-12-01). Override with FORK_BLOCK.
+ * Keep in step with tests/e2e/run-stack.mjs.
+ */
+export const FORK_BLOCK = Number(process.env.FORK_BLOCK ?? 77_353_000);
 
 const chain = defineChain({ id: 196, name: 'X Layer (local fork)', nativeCurrency: { name: 'OKB', symbol: 'OKB', decimals: 18 }, rpcUrls: { default: { http: [FORK_URL] } } });
 
@@ -44,16 +50,43 @@ async function chainIdOf(url: string): Promise<number | null> {
 }
 
 let spawned: ChildProcess | null = null;
+/** Opt-in setup timings (DEBUG_FORK=1): shows which step is slow when the fork's upstream is slow or unreachable. */
+const t0 = Date.now();
+const trace = (step: string) => {
+  if (process.env.DEBUG_FORK) console.log(`[fork +${((Date.now() - t0) / 1000).toFixed(1)}s] ${step}`);
+};
 /** Reuse a running fork on FORK_PORT, otherwise start anvil. Returns a stop function (no-op when reused). */
 export async function ensureFork(): Promise<() => Promise<void>> {
   if ((await chainIdOf(FORK_URL)) === 196) return async () => {};
   const bin = process.env.ANVIL_BIN ?? join(homedir(), '.foundry', 'bin', process.platform === 'win32' ? 'anvil.exe' : 'anvil');
-  spawned = spawn(bin, ['--fork-url', UPSTREAM, '--chain-id', '196', '--port', String(FORK_PORT), '--auto-impersonate', '--silent'], { stdio: 'ignore' });
+  spawned = spawn(
+    bin,
+    [
+      '--fork-url',
+      UPSTREAM,
+      '--fork-block-number',
+      String(FORK_BLOCK),
+      '--chain-id',
+      '196',
+      '--port',
+      String(FORK_PORT),
+      '--auto-impersonate',
+      '--silent',
+      '--retries',
+      '20',
+      '--fork-retry-backoff',
+      '1500',
+      '--timeout',
+      '60000',
+    ],
+    { stdio: 'ignore' },
+  );
   for (let i = 0; i < 90; i++) {
     if ((await chainIdOf(FORK_URL)) === 196) break;
     await new Promise((r) => setTimeout(r, 1000));
   }
   if ((await chainIdOf(FORK_URL)) !== 196) throw new Error('anvil fork did not start (is Foundry installed? set ANVIL_BIN)');
+  trace('anvil fork answering');
   return async () => {
     spawned?.kill();
   };
@@ -113,6 +146,7 @@ export async function provisionContainer(): Promise<Provisioned> {
       pub.readContract({ address: transistors, abi: transistorsAbi, functionName: 'supplyCap' }),
       pub.readContract({ address: transistors, abi: transistorsAbi, functionName: 'minted' }),
     ])) as [bigint, bigint];
+    trace(`cpu ${cpu}: minted ${minted}/${cap}`);
     if (minted < cap) break;
     if (cpu > 60n) throw new Error('no CPU with capacity');
   }
@@ -122,14 +156,18 @@ export async function provisionContainer(): Promise<Provisioned> {
     pub.readContract({ address: circuits, abi: circuitsAbi, functionName: 'TAPEOUT_FEE' }),
     pub.readContract({ address: cfg.opener, abi: openerAbi, functionName: 'FEE' }),
   ])) as [bigint, bigint, bigint, bigint];
+  trace('fees read');
   await send({ address: transistors, abi: transistorsAbi, functionName: 'mint', args: [0n, 1n], value: mp + pf } as never);
+  trace('minted');
   const r = await send({ address: circuits, abi: circuitsAbi, functionName: 'tapeout', args: ['0x00000002000003', 2, 1], value: tf } as never);
   const tokenId = parseEventLogs({ abi: circuitsAbi, logs: r.logs, eventName: 'TapedOut' })[0]!.args.circuitId;
+  trace('taped out');
   await send({ address: cfg.opener, abi: openerAbi, functionName: 'open', args: [circuits, tokenId], value: of } as never);
   const container = (await pub.readContract({ address: cfg.opener, abi: openerAbi, functionName: 'accountOf', args: [circuits, tokenId] })) as Address;
   const name = `${tokenId}.2.${cpu}.tape`;
   const fee = (await pub.readContract({ address: cfg.binding, abi: bindingAbi, functionName: 'monthlyFee' })) as bigint;
   await send({ address: cfg.binding, abi: bindingAbi, functionName: 'bind', args: [name, container, 1n], value: fee } as never);
+  trace('opened and bound');
   return { cfg, pub, wallet, account, name, container, circuits, tokenId, cpuNumber: cpu };
 }
 

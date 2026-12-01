@@ -22,7 +22,9 @@ test('9. a visitor opens the separate recovery URL with no login, wallet or acco
   await expect(result).toHaveAttribute('data-status', 'match', { timeout: 120_000 });
   await expect(result).toContainText('Files match the recorded manifest');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Harbor Ledger (demo)');
-  await expect(page.getByTestId('approval-line')).toContainText('Release approved by configured publisher');
+  // no allow-list is configured in this build, so the page must not claim the publisher is recognised or 'configured'
+  await expect(page.getByTestId('approval-line')).toContainText('Approval signature is valid');
+  await expect(page.getByTestId('approval-line')).not.toContainText(/configured publisher|recognises/i);
   await expect(page.getByTestId('approval-line')).toContainText(/cannot confirm who controls that address/i);
   await expect(page.getByText(/checked/i).first()).toBeVisible();
   await expect(page.getByText(/partial functionality/i).first()).toBeVisible();

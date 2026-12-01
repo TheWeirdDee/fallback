@@ -1,8 +1,8 @@
 {
   "label": "public-how-it-works",
   "url": "http://operator.localhost:3000/how-it-works",
-  "at": "2026-12-01T08:51:21.010Z",
+  "at": "2026-12-01T13:01:04.775Z",
   "violations": [],
   "passes": 23,
-  "incomplete": 0
+  "incomplete": 1
 }

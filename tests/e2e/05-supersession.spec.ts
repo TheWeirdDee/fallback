@@ -12,6 +12,12 @@ test('12. a new approved release supersedes the old one; history is kept and lab
   const first = readState();
   // v1.1.0 goes into its OWN container so the earlier release stays independently retrievable
   const id2 = await uploadZip(page, validZipV2(), { version: '1.1.0', commit: 'def5678' });
+  // publishing into the container that holds the CURRENT approved release is refused before any plan or transaction exists:
+  // it would change the files that release's recovery link checks (audit 2026-12-01, finding 2)
+  const reuse = await nodeApi(page.context(), `/api/releases/${id2}/prepare`, { method: 'POST', body: { circuit: first.circuitName } });
+  expect(reuse.status).toBe(409);
+  expect(reuse.json.error.code).toBe('CONTAINER_IN_USE');
+  expect(reuse.json.error.message).toMatch(/current approved release \(version 1\.0\.0\)/);
   const c2 = await acquireCircuit();
   await publishViaUi(page, c2.name);
   await verifyViaUi(page);
