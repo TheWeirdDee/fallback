@@ -2,7 +2,7 @@
 
 A second way in to your website, verified on X Layer.
 
-**Live:** [Homepage and dashboard](https://operator-production-23820637.up.railway.app) · [Recovery portal](https://recovery-production-488d1484.up.railway.app) · **Built on:** TapeOut DeWEB, X Layer (chain 196) · **Event:** X Layer × TapeOut Build X, December 2026 · **License:** MIT
+**Live:** [Homepage and dashboard](https://operator-production-23820637.up.railway.app) · [Recovery portal](https://fallback-recovery.vercel.app) (Vercel, a different provider from the dashboard on Railway) · **Built on:** TapeOut DeWEB, X Layer (chain 196) · **Event:** X Layer × TapeOut Build X, December 2026 · **License:** MIT
 
 <table>
   <tr>
@@ -18,7 +18,7 @@ A second way in to your website, verified on X Layer.
 - **The problem.** When a website goes down, its backups usually go down with it. They live on the same host, the same cloud account and the same deploy pipeline as the site.
 - **What Fallback does.** It keeps the release you approved on X Layer through TapeOut DeWEB, re-reads it independently, and gives you a recovery link to share before anything breaks. Visitors open the link; their own browser checks every file against the chain; only an exact match opens the copy.
 - **Why X Layer and TapeOut.** Storage that your host, your registrar and Fallback itself cannot take down or quietly change, readable by anyone's browser with no account or wallet.
-- **Try it.** Open the [recovery portal](https://recovery-production-488d1484.up.railway.app). No wallet needed. Or run the [read-only mainnet check](#verify-it-yourself) in one command.
+- **Try it.** Open the [recovery portal](https://fallback-recovery.vercel.app). No wallet needed. Or run the [read-only mainnet check](#verify-it-yourself) in one command.
 - **What works today.** The whole journey runs end to end on a local fork of X Layer and is covered by 51 browser tests. The deployed portal reads X Layer mainnet live. The first release published to mainnet by Fallback is still to come ([what that needs](#what-is-not-done-yet)).
 
 * * *
@@ -102,7 +102,7 @@ The **TapeKit kernel** is vendored unmodified at commit `37c617e` and hash-check
 No wallet, no install:
 
 1. Open the [homepage](https://operator-production-23820637.up.railway.app) for the product tour.
-2. Open the [recovery portal](https://recovery-production-488d1484.up.railway.app). This is what a visitor sees before pasting a link.
+2. Open the [recovery portal](https://fallback-recovery.vercel.app). This is what a visitor sees before pasting a link.
 3. Run the read-only mainnet check below.
 
 ### Verify it yourself
@@ -121,7 +121,7 @@ To run the same checks against the deployed apps from a real browser:
 
 ```bash
 PROD_OPERATOR_URL=https://operator-production-23820637.up.railway.app \
-PROD_RECOVERY_URL=https://recovery-production-488d1484.up.railway.app \
+PROD_RECOVERY_URL=https://fallback-recovery.vercel.app \
 npx playwright test -c tests/prod/playwright.config.ts
 ```
 
@@ -166,7 +166,7 @@ Deployment (two hostnames: a Node service with a persistent volume, and a static
 | Built in the TapeOut ecosystem, using TapeOut contracts or on-chain data on X Layer | Publishes through and reads from the DeWEB SiteRegistry and TapeOut circuits on X Layer; the deployed portal reads mainnet data live |
 | Explain the product, target users and how to reach them | This README, the homepage, and [`docs/product/SUBMISSION.md`](docs/product/SUBMISSION.md) |
 | Revenue model, and why users would pay and keep using it | Open source and free to self-host. Planned paid tiers: CI publishing on every release, scheduled recovery drills, alerts when the live site stops matching, hosted recovery pages, multi-approver workflows. The work recurs with every release, which is why teams keep paying. Prices will be set after pilot interviews |
-| Access link | [Homepage and dashboard](https://operator-production-23820637.up.railway.app) · [Recovery portal](https://recovery-production-488d1484.up.railway.app) |
+| Access link | [Homepage and dashboard](https://operator-production-23820637.up.railway.app) · [Recovery portal](https://fallback-recovery.vercel.app) |
 | Which TapeOut projects or features are used | DeWEB SiteRegistry, TapeOut circuits and containers, DomainBinding, TapeKit kernel ([above](#built-on-tapeout-and-x-layer)) |
 | New work during the event | Built from zero during the event (first files 22 November 2026) |
 

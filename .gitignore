@@ -9,3 +9,4 @@ playwright-report
 apps/recovery/out
 *.tsbuildinfo
 FALLBACK_AGENT_HANDOFF_PACKAGE.zip
+.vercel

@@ -58,7 +58,7 @@ A task is DONE only with a linked artefact. Updated 2026-11-22. **Version contro
 | Linux install + CI `check` job | DONE locally | `npm ci`, vendor 15/15, typecheck, lint, 184 unit, mainnet static export served and probed, operator build, on WSL Ubuntu 24.04 (`evidence/verification/linux-ci-and-static-export-2026-12-01.txt`); not yet re-run on GitHub |
 | Audit findings (evidence/AUDIT-2026-12-01.md) | DONE | all 12 addressed (D-022, D-024, D-026); viewer fix confirmed by the audit's own probe (`evidence/viewer-probe-after-fix-2026-12-01.json`) |
 | License | DONE | MIT (`LICENSE`) |
-| Deployment / public access link | DONE | Railway: https://operator-production-23820637.up.railway.app and https://recovery-production-488d1484.up.railway.app (mainnet settings, two hostnames). Production smoke tests 3/3 incl. a live X Layer mainnet read from a real browser (`evidence/verification/prod-smoke-2026-12-01.txt`, `prod-live-mainnet-read.json`) |
+| Deployment / public access link | DONE | Railway: https://operator-production-23820637.up.railway.app and https://fallback-recovery.vercel.app (mainnet settings, two hostnames). Production smoke tests 3/3 incl. a live X Layer mainnet read from a real browser (`evidence/verification/prod-smoke-2026-12-01.txt`, `prod-live-mainnet-read.json`) |
 | GitHub CI | DONE | `check` and `integration-and-e2e` jobs green on GitHub (run 46657659618) |
 | Demo recording | NOT PRODUCED | `docs/product/DEMO-SCRIPT.md` |
 | Competition rules / deadline reconfirmation | NOT DONE | needs the official page; PRD: 7 Dec 2026 23:59 UTC (provisional) |

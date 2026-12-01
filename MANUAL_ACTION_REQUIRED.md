@@ -3,7 +3,7 @@
 Actions that need a human (`docs/product/SUBMISSION.md`).
 
 1. **Real X Layer mainnet publication** (below).
-2. ~~**Public access link.**~~ Done on 1 December 2026: https://operator-production-23820637.up.railway.app (homepage and dashboard) and https://recovery-production-488d1484.up.railway.app (recovery portal) on Railway. Remaining human step for it: set `FALLBACK_OPERATOR_ADDRESS` to your wallet address (send it to the agent, or set it in Railway, service `operator`, Variables).
+2. ~~**Public access link.**~~ Done on 1 December 2026: https://operator-production-23820637.up.railway.app (homepage and dashboard) and https://fallback-recovery.vercel.app (recovery portal) on Railway. Remaining human step for it: set `FALLBACK_OPERATOR_ADDRESS` to your wallet address (send it to the agent, or set it in Railway, service `operator`, Variables).
 
 # 1. Real X Layer mainnet publication
 
