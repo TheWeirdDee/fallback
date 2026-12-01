@@ -7,8 +7,9 @@
 
 /** Chain node origins the browser may read from. Defaults are the X Layer mainnet nodes pinned in @fallback/chain. */
 export function rpcOrigins(env = process.env) {
-  const chainEnv = env.NEXT_PUBLIC_FALLBACK_ENV ?? 'mainnet';
-  const raw = env.NEXT_PUBLIC_RPC_URLS ?? (chainEnv === 'mainnet' ? 'https://rpc.xlayer.tech,https://xlayer.drpc.org' : 'http://127.0.0.1:8545,http://localhost:8545');
+  // Empty counts as unset: Docker build args and CI often pass declared-but-empty variables.
+  const chainEnv = env.NEXT_PUBLIC_FALLBACK_ENV || 'mainnet';
+  const raw = env.NEXT_PUBLIC_RPC_URLS?.trim() || (chainEnv === 'mainnet' ? 'https://rpc.xlayer.tech,https://xlayer.drpc.org' : 'http://127.0.0.1:8545,http://localhost:8545');
   return raw
     .split(',')
     .map((s) => s.trim())
