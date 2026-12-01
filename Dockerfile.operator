@@ -27,6 +27,6 @@ ENV NODE_ENV=production PORT=3000 FALLBACK_DB_PATH=/data/fallback.db
 COPY --from=build /app /app
 RUN mkdir -p /data && chown node:node /data
 USER node
-VOLUME ["/data"]
+# Mount a persistent volume at /data (docker run -v ... or a Railway volume). No VOLUME instruction: Railway rejects it.
 EXPOSE 3000
 CMD ["npm", "run", "start", "-w", "@fallback/operator"]
