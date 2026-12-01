@@ -36,11 +36,12 @@ function ogHtml({ kicker, title, accent, sub }) {
 
 const browser = await chromium.launch({ channel: process.env.PW_CHANNEL || 'chrome' });
 const page = await browser.newPage();
-async function shot(html, w, h, file) {
+async function shot(html, w, h, file, transparent = false) {
   await page.setViewportSize({ width: w, height: h });
   await page.setContent(html, { waitUntil: 'load' });
   await page.evaluate(() => document.fonts.ready);
-  const buf = await page.screenshot({ type: 'png', omitBackground: false });
+  // transparent shots are RGBA, which ICO containers require
+  const buf = await page.screenshot({ type: 'png', omitBackground: transparent });
   writeFileSync(file, buf);
   return buf;
 }
@@ -49,11 +50,11 @@ const iconPage = (size) => `<!doctype html><html><body style="margin:0;backgroun
 for (const app of ['operator', 'recovery']) {
   const dir = join(root, 'apps', app, 'src', 'app');
   writeFileSync(join(dir, 'icon.svg'), ICON_SVG);
-  await shot(iconPage(180), 180, 180, join(dir, 'apple-icon.png'));
+  await shot(iconPage(180), 180, 180, join(dir, 'apple-icon.png'), true);
   // favicon.ico: PNG-compressed ICO holding 16, 32 and 48 px images
   const sizes = [16, 32, 48];
   const pngs = [];
-  for (const s of sizes) pngs.push(await shot(iconPage(s), s, s, join(root, '.data', `fav-${s}.png`)));
+  for (const s of sizes) pngs.push(await shot(iconPage(s), s, s, join(root, '.data', `fav-${s}.png`), true));
   const header = Buffer.alloc(6 + 16 * sizes.length);
   header.writeUInt16LE(0, 0);
   header.writeUInt16LE(1, 2);
