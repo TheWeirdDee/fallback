@@ -40,6 +40,33 @@
   --color-danger-night: #ffb4bd;
   --color-success-night: #8fe0ab;
 
+  /* Dark theme for the operator workspace, sign-in and recovery results: the same semantic roles as above, swapped in by
+     .theme-dark (below). Every text pairing is re-checked in test/contrast.test.ts. */
+  --color-d-canvas: #05080c;
+  --color-d-surface: #0b121a;
+  --color-d-raised: #131d28;
+  --color-d-ink: #f1f5f4;
+  --color-d-muted: #a3b3bf;
+  --color-d-line: #223140;
+  --color-d-control: #5f7891;
+  --color-d-primary: #7fd6ce;
+  --color-d-primary-hover: #a3e4de;
+  --color-d-link: #7fd6ce;
+  --color-d-focus: #8ab4ff;
+  --color-d-success: #8fe0ab;
+  --color-d-success-bg: #0e2619;
+  --color-d-success-line: #3c8a58;
+  --color-d-warning: #ffd27a;
+  --color-d-warning-bg: #2a1f0c;
+  --color-d-warning-line: #a07a2e;
+  --color-d-danger: #ffb4bd;
+  --color-d-danger-bg: #2c1117;
+  --color-d-danger-line: #b4475a;
+  --color-d-danger-solid: #ff8a98;
+  --color-d-info: #9cc3ff;
+  --color-d-info-bg: #0e1b30;
+  --color-d-info-line: #4a74b4;
+
   /* Void: the public site's dark canvas. Text pairings are checked in test/contrast.test.ts; hairlines are decorative. */
   --color-void: #05080c;
   --color-void-2: #0a1017;
@@ -130,3 +157,33 @@
   .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
   .lenis.lenis-stopped { overflow: hidden; }
 }
+
+/* Swap the semantic tokens for their dark values. Applied to <html> in both apps. */
+.theme-dark {
+  color-scheme: dark;
+  --color-canvas: var(--color-d-canvas);
+  --color-surface: var(--color-d-surface);
+  --color-raised: var(--color-d-raised);
+  --color-ink: var(--color-d-ink);
+  --color-muted: var(--color-d-muted);
+  --color-line: var(--color-d-line);
+  --color-control: var(--color-d-control);
+  --color-primary: var(--color-d-primary);
+  --color-primary-hover: var(--color-d-primary-hover);
+  --color-link: var(--color-d-link);
+  --color-focus: var(--color-d-focus);
+  --color-success: var(--color-d-success);
+  --color-success-bg: var(--color-d-success-bg);
+  --color-success-line: var(--color-d-success-line);
+  --color-warning: var(--color-d-warning);
+  --color-warning-bg: var(--color-d-warning-bg);
+  --color-warning-line: var(--color-d-warning-line);
+  --color-danger: var(--color-d-danger);
+  --color-danger-bg: var(--color-d-danger-bg);
+  --color-danger-line: var(--color-d-danger-line);
+  --color-danger-solid: var(--color-d-danger-solid);
+  --color-info: var(--color-d-info);
+  --color-info-bg: var(--color-d-info-bg);
+  --color-info-line: var(--color-d-info-line);
+}
+.theme-dark ::selection { background: #1f4f4b; }

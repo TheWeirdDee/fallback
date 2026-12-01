@@ -1,7 +1,7 @@
 {
   "label": "operator-404",
   "url": "http://operator.localhost:3000/app/releases/rel_doesnotexist",
-  "at": "2026-12-01T15:22:06.991Z",
+  "at": "2026-12-01T15:40:53.537Z",
   "violations": [],
   "passes": 23,
   "incomplete": 1

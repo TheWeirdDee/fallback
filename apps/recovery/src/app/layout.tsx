@@ -29,7 +29,7 @@ export const viewport: Viewport = { width: 'device-width', initialScale: 1, them
 /** Visitor layout: no navigation, no account, no operator controls, no wallet prompt. */
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className="theme-dark">
       {META_CSP ? (
         <head>
           <meta httpEquiv="Content-Security-Policy" content={META_CSP} />

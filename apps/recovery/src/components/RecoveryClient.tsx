@@ -211,7 +211,7 @@ export function RecoveryClient() {
           allow=""
           {...(frame.kind === 'doc' ? { srcDoc: frame.html } : { src: frame.url })}
           {...({ csp: FRAME_CSP } as Record<string, string>)}
-          className="block h-[70dvh] w-full border-0 bg-surface"
+          className="block h-[70dvh] w-full border-0 bg-white"
           data-testid="viewer-frame"
         />
         <ConfirmDialog

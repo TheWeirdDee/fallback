@@ -26,7 +26,7 @@ const MOTION_BOOT = `(function(){try{var d=document.documentElement;if(!window.m
 /** Root: fonts, the motion boot flag and the skip link only. Each area (public site, sign-in, operator app) supplies its own chrome. */
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="theme-dark" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: MOTION_BOOT }} />
       </head>

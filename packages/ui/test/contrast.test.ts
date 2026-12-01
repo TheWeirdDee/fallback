@@ -80,7 +80,14 @@ const NON_TEXT: Array<[string, string, number]> = [
   ['primary', 'canvas', 3],
 ];
 
+// The dark theme must satisfy every pairing the light theme does, using its d-* tokens.
+const dark = (pairs: Array<[string, string, number]>) => pairs.filter(([a, b]) => !/night|void|dim|hair/.test(a + b)).map(([a, b, min]) => ['d-' + a, 'd-' + b, min] as [string, string, number]);
+const DARK_TEXT = dark(TEXT);
+const DARK_NON_TEXT = dark(NON_TEXT);
+
 describe('WCAG 2.2 AA contrast of design tokens', () => {
   it.each(TEXT)('text %s on %s >= %f:1 (1.4.3)', (fg, bg, min) => expect(ratio(tok(fg), tok(bg))).toBeGreaterThanOrEqual(min));
   it.each(NON_TEXT)('component/graphic %s vs %s >= %f:1 (1.4.11)', (fg, bg, min) => expect(ratio(tok(fg), tok(bg))).toBeGreaterThanOrEqual(min));
+  it.each(DARK_TEXT)('dark theme: text %s on %s >= %f:1 (1.4.3)', (fg, bg, min) => expect(ratio(tok(fg), tok(bg))).toBeGreaterThanOrEqual(min));
+  it.each(DARK_NON_TEXT)('dark theme: component/graphic %s vs %s >= %f:1 (1.4.11)', (fg, bg, min) => expect(ratio(tok(fg), tok(bg))).toBeGreaterThanOrEqual(min));
 });
