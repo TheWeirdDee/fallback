@@ -1,16 +1,16 @@
 ﻿
 Running 3 tests using 1 worker
 
-node.exe : (node:3044) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+node.exe : (node:15664) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 At line:1 char:1
 + & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
 + ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: ((node:3044) War... env being set.:String) [], RemoteException
+    + CategoryInfo          : NotSpecified: ((node:15664) Wa... env being set.:String) [], RemoteException
     + FullyQualifiedErrorId : NativeCommandError
  
 (Use `node --trace-warnings ...` to show where the warning was created)
-  ok 1 tests\prod\smoke.spec.ts:28:1 › homepage: loads on mainnet config, motion runs, links to the recovery portal, no errors (11.1s)
-  ok 2 tests\prod\smoke.spec.ts:52:1 › operator: sign-in page, workspace requires a session, APIs refuse anonymous and cross-origin requests (7.7s)
-  ok 3 tests\prod\smoke.spec.ts:69:1 › recovery portal: landing, security headers, and a LIVE read of X Layer mainnet that is honestly not a match (28.9s)
+  ok 1 tests\prod\smoke.spec.ts:28:1 › homepage: loads on mainnet config, motion runs, links to the recovery portal, no errors (8.8s)
+  ok 2 tests\prod\smoke.spec.ts:52:1 › operator: sign-in page, workspace requires a session, APIs refuse anonymous and cross-origin requests (5.8s)
+  ok 3 tests\prod\smoke.spec.ts:69:1 › recovery portal: landing, security headers, and a LIVE read of X Layer mainnet that is honestly not a match (31.0s)
 
   3 passed (52.0s)

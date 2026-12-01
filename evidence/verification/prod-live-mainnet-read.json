@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-01T14:13:56.767Z",
-  "recoveryOrigin": "https://recovery-production-488d1484.up.railway.app",
+  "at": "2026-12-01T15:58:31.677Z",
+  "recoveryOrigin": "https://fallback-recovery.vercel.app",
   "site": "2.2.0.tape",
   "container": "0x25B20D3eA6b207506340eab2Eb0f45Edc800F6b3",
   "status": "manifest_unreadable",
