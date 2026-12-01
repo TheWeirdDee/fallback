@@ -347,10 +347,16 @@ export async function prepareRelease(id: string, circuitName: string, wallet: st
   const publishFiles: PublishFile[] = files.map((f) => ({ path: f.path, bytes: new Uint8Array(f.bytes), contentType: f.content_type, sha256: f.sha256 }));
   // What is already in the container decides which files get replaced or removed. If it cannot be read reliably, stop:
   // guessing "empty" would plan without the deletions and spend fees on a release that cannot verify (audit finding 8).
-  let onChain: Awaited<ReturnType<typeof readChainPaths>>;
-  try {
-    onChain = await readChainPaths(q.state.container);
-  } catch {
+  // Transient node errors and timeouts are retried (3 attempts, with backoff) before giving up.
+  let onChain: Awaited<ReturnType<typeof readChainPaths>> | null = null;
+  for (let attempt = 0; attempt < 3 && !onChain; attempt++) {
+    try {
+      onChain = await readChainPaths(q.state.container);
+    } catch {
+      if (attempt < 2) await new Promise((r) => setTimeout(r, 1500 * (attempt + 1)));
+    }
+  }
+  if (!onChain) {
     throw new ServiceError(
       503,
       'CHAIN_READ_FAILED',
