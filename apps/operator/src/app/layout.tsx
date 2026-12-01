@@ -3,11 +3,16 @@ import '@fontsource-variable/bricolage-grotesque';
 import '@fontsource-variable/instrument-sans';
 import '@fontsource-variable/jetbrains-mono';
 import './globals.css';
+import { SITE_URL } from '@/lib/seo';
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  applicationName: 'Fallback',
   title: { default: 'Fallback: a second way in for your website, verified on X Layer', template: '%s · Fallback' },
   description:
     'Fallback publishes the release of your static website you approved to X Layer through TapeOut DeWEB, re-reads it independently, and gives you a recovery link to share before anything breaks.',
+  openGraph: { type: 'website', siteName: 'Fallback', locale: 'en' },
+  twitter: { card: 'summary_large_image' },
 };
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#05080c' };
 

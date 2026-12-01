@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import Link from 'next/link';
 import { ProsePage } from '@/components/site/ProsePage';
 
-export const metadata: Metadata = { title: 'Privacy', description: 'What Fallback stores and what it does not collect.' };
+export const metadata: Metadata = pageMeta({ title: 'Privacy', description: 'What Fallback stores and what it does not collect.', path: '/privacy' });
 
 export default function PrivacyPage() {
   return (

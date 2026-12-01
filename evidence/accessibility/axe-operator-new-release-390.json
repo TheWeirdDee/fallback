@@ -1,7 +1,7 @@
 {
   "label": "operator-new-release-390",
   "url": "http://operator.localhost:3000/app/releases/new",
-  "at": "2026-12-01T14:49:25.090Z",
+  "at": "2026-12-01T15:13:30.151Z",
   "violations": [],
   "passes": 27,
   "incomplete": 0

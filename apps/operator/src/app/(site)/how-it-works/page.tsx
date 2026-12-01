@@ -1,10 +1,15 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import Link from 'next/link';
 import { Button } from '@fallback/ui';
 import { ProsePage } from '@/components/site/ProsePage';
 import { publicConfig } from '@/lib/server-session';
 
-export const metadata: Metadata = { title: 'How Fallback works', description: 'The path of a release, what a visitor sees, what a matching result proves and does not prove, and how to get started.' };
+export const metadata: Metadata = pageMeta({
+  title: 'How Fallback works',
+  description: 'The path of a release, what a visitor sees, what a matching result proves and does not prove, and how to get started.',
+  path: '/how-it-works',
+});
 
 const TOC = [
   { id: 'path', label: 'The path of a release' },
@@ -157,8 +162,9 @@ export default function HowItWorksPage() {
       <section id="status" aria-labelledby="status-h">
         <h2 id="status-h">Where this stands today</h2>
         <p>
-          Fallback is pre-release software. It has been tested end to end on a local copy of X Layer, including the failure cases above. It has not yet been run on X Layer mainnet, has not been
-          independently audited, and has no customers or case studies. See <Link href="/disclosures">limits and disclosures</Link>.
+          Fallback is pre-release software. The deployed recovery portal reads X Layer mainnet live. Publishing has been tested end to end on a local copy of X Layer with the real TapeOut contracts,
+          including the failure cases above; the first release published to mainnet is still pending. It has not been independently audited, and has no customers or case studies. See{' '}
+          <Link href="/disclosures">limits and disclosures</Link>.
         </p>
       </section>
     </ProsePage>

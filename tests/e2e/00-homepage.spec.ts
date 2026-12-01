@@ -58,7 +58,7 @@ test.describe('public homepage', () => {
     await expect(page.locator('#limits')).toContainText(/database|backend|api/i);
     // honest status, no invented proof
     await expect(page.locator('#limits')).toContainText(/pre-release/i);
-    await expect(page.locator('#limits')).toContainText(/not .*run on x layer mainnet|no mainnet run|not yet run on x layer mainnet/i);
+    await expect(page.locator('#limits')).toContainText(/first release published to mainnet is still pending/i);
     const text = await page.locator('body').innerText();
     expect(text).not.toMatch(/\b\d[\d,.]*\+?\s*(customers|users|sites|teams|companies|downloads)\b/i);
     expect(text).not.toMatch(/\b99(\.\d+)?\s?%/);

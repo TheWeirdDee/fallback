@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import Link from 'next/link';
 import { ProsePage } from '@/components/site/ProsePage';
 
-export const metadata: Metadata = { title: 'Limits and disclosures', description: 'What Fallback does not promise, who it depends on, and the status of the project.' };
+export const metadata: Metadata = pageMeta({ title: 'Limits and disclosures', description: 'What Fallback does not promise, who it depends on, and the status of the project.', path: '/disclosures' });
 
 export default function DisclosuresPage() {
   return (
@@ -13,7 +14,10 @@ export default function DisclosuresPage() {
       <section aria-labelledby="d1">
         <h2 id="d1">Status</h2>
         <ul>
-          <li>Pre-release software. Tested end to end on a local copy of X Layer; not yet run on X Layer mainnet.</li>
+          <li>
+            Pre-release software. The deployed recovery portal reads X Layer mainnet live; publishing is tested end to end on a local copy of X Layer; the first release published to mainnet is
+            pending.
+          </li>
           <li>Not independently audited or penetration-tested.</li>
           <li>No customers, adoption figures, uptime figures or testimonials exist, and none are claimed.</li>
           <li>Accessibility was checked with automated tools only; no screen-reader, Firefox, Safari or physical-device testing has been done.</li>
@@ -22,7 +26,10 @@ export default function DisclosuresPage() {
       <section aria-labelledby="d2">
         <h2 id="d2">What Fallback does not promise</h2>
         <ul>
-          <li>It does not guarantee recovery. A recovery copy can be unavailable if the blockchain nodes are unreachable or the contracts change.</li>
+          <li>
+            It does not guarantee recovery. A recovery copy can be unavailable if the blockchain nodes are unreachable, the contracts change, or the host serving the recovery portal is down. Host the
+            portal separately from your main site (ideally on a different domain and provider).
+          </li>
           <li>It does not guarantee that approved code is safe. A matching result means the bytes equal the approved release, nothing more.</li>
           <li>It does not restore backends, databases, accounts or APIs.</li>
           <li>It does not make a website immutable. The container’s owner can change or remove files; Fallback reports that as a mismatch.</li>

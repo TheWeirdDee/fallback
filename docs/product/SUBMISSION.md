@@ -1,6 +1,6 @@
 # Fallback: X Layer × TapeOut Build X hackathon submission notes
 
-Prepared 1 December 2026 for the project owner. Read against the official event text ("How to participate" and "Judging criteria"), line by line. Every "met" below points at evidence in this repository. Nothing here is a claim of mainnet use, adoption or revenue.
+Prepared 1 December 2026 for the project owner. **Status, everywhere:** live X Layer mainnet read path (deployed); publication proven on a local fork with the real TapeOut contracts; first Fallback publication to mainnet pending. Read against the official event text ("How to participate" and "Judging criteria"), line by line. Every "met" below points at evidence in this repository. Nothing here is a claim of mainnet use, adoption or revenue.
 
 **Deadline:** 7 December 2026, 23:59 UTC, through the event's Google Form. Reconfirm on the official page before submitting.
 
@@ -27,7 +27,7 @@ Prepared 1 December 2026 for the project owner. Read against the official event 
 | User value and commercial potential | A clear failure mode (the host, domain or pipeline is what broke, and backups sit next to it) and a second route that does not share it. Free self-hosted use plus planned paid automation. | No interviews, pilots or customers yet (`docs/product/VALIDATION-PROTOCOLS.md`). |
 | Innovation | Uses DeWEB as a **continuity layer**, not as primary hosting: a signed, self-verifying recovery link, verified in the visitor's browser against a pinned block by two independent operators, with fail-closed results. | Static sites only. |
 | Ecosystem integration | DeWEB SiteRegistry + TapeOut circuits/containers + TapeKit kernel, with implementation pinning and live fee reads. | FabX, TapeCode and TapeSend are not used. A strong addition would be hosting the recovery portal itself on DeWEB (needs a real static export: audit finding 7). |
-| Product readiness and UX | Complete journey (upload, validate, publish, verify, approve, share, visitor check, sandboxed copy, drill), 48 browser tests on a fork, accessible public site with motion that respects reduced-motion settings. | Not deployed; not run on mainnet; publishing still needs a wallet that owns a TapeOut circuit, which is a real barrier for new users. Open audit findings listed in section 4. |
+| Product readiness and UX | Complete journey (upload, validate, publish, verify, approve, share, visitor check, sandboxed copy, drill), 51 browser tests on a local fork, accessible public site with motion that respects reduced-motion settings; deployed on Railway with live mainnet reads. | First mainnet publication pending; operator wallet not yet configured on the deployment; publishing still needs a wallet that owns a TapeOut circuit, which is a real barrier for new users. Open audit findings listed in section 4. |
 | Demo video | Deferred by the owner. `docs/product/DEMO-SCRIPT.md` has a script. | Not recorded. |
 
 ## 3. Paste-ready project description (edit before submitting)

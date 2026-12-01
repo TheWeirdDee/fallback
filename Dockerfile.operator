@@ -29,4 +29,7 @@ RUN mkdir -p /data && chown node:node /data
 USER node
 # Mount a persistent volume at /data (docker run -v ... or a Railway volume). No VOLUME instruction: Railway rejects it.
 EXPOSE 3000
-CMD ["npm", "run", "start", "-w", "@fallback/operator"]
+# Start Next directly (not through npm): it receives SIGTERM itself and shuts down cleanly when the platform replaces the
+# container, instead of npm logging the stop as "Lifecycle script failed".
+WORKDIR /app/apps/operator
+CMD ["node", "/app/node_modules/next/dist/bin/next", "start"]

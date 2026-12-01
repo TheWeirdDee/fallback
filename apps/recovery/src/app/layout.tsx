@@ -10,8 +10,16 @@ import { contentSecurityPolicy } from '../../security-headers.mjs';
 const META_CSP = process.env.FALLBACK_STATIC_EXPORT === '1' ? contentSecurityPolicy({ meta: true }) : null;
 import './globals.css';
 
+// Public origin of this portal, for absolute share-preview URLs. Optional: without it, previews fall back to relative paths.
+const RECOVERY_URL = process.env.NEXT_PUBLIC_RECOVERY_URL?.trim() || null;
+
 export const metadata: Metadata = {
-  title: { default: 'Recovery page — Fallback', template: '%s · Fallback recovery' },
+  ...(RECOVERY_URL ? { metadataBase: new URL(RECOVERY_URL) } : {}),
+  applicationName: 'Fallback recovery portal',
+  title: { default: 'Recovery portal · Fallback', template: '%s · Fallback recovery' },
+  // Generic on purpose: a recovery link's release details live in the URL fragment, which no unfurler sees.
+  openGraph: { type: 'website', siteName: 'Fallback', title: 'Fallback recovery portal', description: 'Open a recovery link. Your browser checks every file against X Layer before showing it.' },
+  twitter: { card: 'summary_large_image', title: 'Fallback recovery portal', description: 'Open a recovery link. Your browser checks every file against X Layer before showing it.' },
   description: 'Open a separately retrievable copy of a website release and see exactly what was checked.',
   robots: { index: false, follow: false },
   referrer: 'no-referrer',

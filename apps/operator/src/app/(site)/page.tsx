@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import { ArrowRight, ArrowUpRight, Check, X } from 'lucide-react';
 import { EcosystemFlow } from '@/components/site/EcosystemFlow';
 import { HeroConsole } from '@/components/site/HeroConsole';
@@ -8,11 +9,13 @@ import { OutcomeTabs } from '@/components/site/OutcomeTabs';
 import { StepsScroller } from '@/components/site/StepsScroller';
 import { publicConfig } from '@/lib/server-session';
 
-export const metadata: Metadata = {
-  title: { absolute: 'Fallback: a second way in for your website, verified on X Layer' },
+export const metadata: Metadata = pageMeta({
+  title: 'Fallback: a second way in for your website, verified on X Layer',
+  absoluteTitle: true,
   description:
     'Fallback puts the release of your static website you approved on X Layer through TapeOut DeWEB, reads it back independently, and gives you a recovery link to share before anything breaks.',
-};
+  path: '/',
+});
 
 /* ---------------------------------------------------------------- shared bits */
 const wrap = 'mx-auto w-full max-w-7xl px-5 sm:px-8';
@@ -271,7 +274,8 @@ export default function HomePage() {
       <section id="ecosystem" aria-labelledby="ecosystem-h" className="scroll-mt-12 lg:mt-14 border-t border-hair bg-void-2/60 py-16 sm:py-20 lg:py-24">
         <div className={wrap}>
           <SectionHead id="ecosystem" n="05" label="Built on TapeOut" title="Every byte lives on X Layer, through TapeOut.">
-            Fallback is a TapeOut DeWEB application. Your release is published into a TapeOut container you own, and read back with the TapeKit kernel, so recovery never depends on Fallback being up.
+            Fallback is a TapeOut DeWEB application. Your release is published into a TapeOut container you own and read back with the TapeKit kernel, so the recovery portal can verify it without your
+            original site or the Fallback dashboard.
           </SectionHead>
           <div className="mt-12 lg:mt-14">
             <EcosystemFlow />
@@ -402,8 +406,8 @@ export default function HomePage() {
           <div className="mt-12 flex flex-col gap-3 rounded-2xl border border-warn-night/40 bg-warn-night/[0.06] p-6 sm:flex-row sm:items-start sm:gap-6 sm:p-8" data-reveal>
             <p className="shrink-0 font-mono text-[0.875rem] uppercase tracking-[0.18em] text-warn-night">Where this stands today</p>
             <p className="text-[1.0625rem] leading-relaxed text-on-night">
-              Fallback is pre-release. It has been tested end to end on a local copy of X Layer. It has not yet been run on X Layer mainnet, has not been independently audited, and has no customers or
-              case studies to point to.
+              Fallback is pre-release. The deployed recovery portal reads X Layer mainnet live. Publishing has been tested end to end on a local copy of X Layer with the real TapeOut contracts; the
+              first release published to mainnet is still pending. It has not been independently audited, and has no customers or case studies to point to.
             </p>
           </div>
         </div>

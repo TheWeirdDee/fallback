@@ -1,7 +1,7 @@
 {
   "label": "public-404",
   "url": "http://operator.localhost:3000/this-page-does-not-exist",
-  "at": "2026-12-01T14:52:46.150Z",
+  "at": "2026-12-01T15:21:45.783Z",
   "violations": [],
   "passes": 19,
   "incomplete": 0

@@ -108,7 +108,8 @@ test('recovery portal: landing, security headers, and a LIVE read of X Layer mai
   await expect(result).not.toHaveAttribute('data-status', 'checking', { timeout: 120_000 });
   const status = await result.getAttribute('data-status');
   // must have reached the chain (not blocked by CSP or unreachable) and must NOT be a match or an openable copy
-  expect(['match', 'rpc_unavailable', 'link_invalid', 'environment_mismatch', 'approval_invalid']).not.toContain(status);
+  // 2.2.0.tape is a real DeWEB site but not a Fallback release: the only correct verdict is that its manifest cannot be read.
+  expect(status).toBe('manifest_unreadable');
   await expect(page.getByTestId('open-copy')).toHaveCount(0);
   await page.getByText(/technical details and evidence/i).click();
   const nodes = await page
@@ -133,7 +134,9 @@ test('recovery portal: landing, security headers, and a LIVE read of X Layer mai
       2,
     ),
   );
-  expect(nodes).toMatch(/responded/);
+  // both independent operators must have answered (not just one)
+  expect(nodes).toMatch(/rpc\.xlayer\.tech \(responded\)/);
+  expect(nodes).toMatch(/xlayer\.drpc\.org \(responded\)/);
   // Public RPCs throttle bursts with HTTP 429; the kernel retries with backoff and the verdict above is what matters.
   // Chrome logs each throttled request as a console error, so those are counted (annotation), not treated as failures.
   test.info().annotations.push({ type: 'rpc-429-retried', description: String(problems.filter((x) => /status of 429/.test(x)).length) });
