@@ -1,9 +1,9 @@
 # MANUAL ACTION REQUIRED
 
-Two actions need a human. Both block a strong hackathon submission (`docs/product/SUBMISSION.md`).
+Actions that need a human (`docs/product/SUBMISSION.md`).
 
 1. **Real X Layer mainnet publication** (below).
-2. **Public access link.** The event requires an access link for websites and tools. Follow [docs/DEPLOY.md](docs/DEPLOY.md): the operator app (public homepage + dashboard) on a Node host with a persistent volume, the recovery portal as a static export on any static host, on two **different hostnames** (the app refuses one hostname with two ports). Needs a hosting account and DNS that the agent does not have. Put both URLs in `docs/product/SUBMISSION.md` section 3.
+2. ~~**Public access link.**~~ Done on 1 December 2026: https://operator-production-23820637.up.railway.app (homepage and dashboard) and https://recovery-production-488d1484.up.railway.app (recovery portal) on Railway. Remaining human step for it: set `FALLBACK_OPERATOR_ADDRESS` to your wallet address (send it to the agent, or set it in Railway, service `operator`, Variables).
 
 # 1. Real X Layer mainnet publication
 

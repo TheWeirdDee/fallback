@@ -8,6 +8,8 @@ No wallet or account for visitors. No dependency on your site, your host, or Fal
 
 Built for the X Layer × TapeOut hackathon (Build X, December 2026). Open source under the [MIT license](LICENSE).
 
+**Live:** [operator-production-23820637.up.railway.app](https://operator-production-23820637.up.railway.app) (homepage and dashboard) · [recovery-production-488d1484.up.railway.app](https://recovery-production-488d1484.up.railway.app) (recovery portal, on its own hostname). Both run on X Layer mainnet settings.
+
 ---
 
 ## How it works
@@ -24,13 +26,13 @@ A visitor sees one of three plain outcomes: **files match** (the static copy ope
 
 ## Built on TapeOut and X Layer
 
-| Piece | How Fallback uses it |
-|---|---|
-| **TapeOut DeWEB SiteRegistry** (X Layer, chain 196) | Stores each file, its chunks and the on-chain release manifest in your container |
-| **TapeOut circuits and containers** | The publication target your wallet owns; opening fees are read live from the chain before you sign |
-| **DomainBinding** | Activates the circuit's on-chain name during setup |
-| **TapeKit kernel** | Vendored unmodified, hash-pinned at `37c617e`, used for independent read-back |
-| **X Layer** | Block-pinned reads; contract implementations pinned (ERC-1967) so an unreviewed upgrade stops verification instead of passing it |
+| Piece                                               | How Fallback uses it                                                                                                             |
+| --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| **TapeOut DeWEB SiteRegistry** (X Layer, chain 196) | Stores each file, its chunks and the on-chain release manifest in your container                                                 |
+| **TapeOut circuits and containers**                 | The publication target your wallet owns; opening fees are read live from the chain before you sign                               |
+| **DomainBinding**                                   | Activates the circuit's on-chain name during setup                                                                               |
+| **TapeKit kernel**                                  | Vendored unmodified, hash-pinned at `37c617e`, used for independent read-back                                                    |
+| **X Layer**                                         | Block-pinned reads; contract implementations pinned (ERC-1967) so an unreviewed upgrade stops verification instead of passing it |
 
 ## Who it is for
 
@@ -74,15 +76,15 @@ Anything produced on the test fork is labelled "Fork test environment · not X L
 
 ## Repository
 
-| Path | Contents |
-|---|---|
-| `apps/operator` | Public homepage, operator dashboard, API, SQLite store |
-| `apps/recovery` | Visitor recovery portal and sandboxed viewer (static; no database, cookies or wallet code) |
-| `packages/core` | Validation, canonical manifest, release identity, state machine, approvals, status copy |
-| `packages/chain` | X Layer config, independent verifier, publication planner, transaction lifecycle |
-| `packages/tapekit-kernel` | Vendored TapeKit kernel (MIT), hash-checked |
-| `packages/ui` | Design tokens and accessible components |
-| `docs/` | Deployment, product, architecture, security and design docs |
-| `evidence/` | Chain reads, fork runs, test reports, screenshots, accessibility scans |
+| Path                      | Contents                                                                                   |
+| ------------------------- | ------------------------------------------------------------------------------------------ |
+| `apps/operator`           | Public homepage, operator dashboard, API, SQLite store                                     |
+| `apps/recovery`           | Visitor recovery portal and sandboxed viewer (static; no database, cookies or wallet code) |
+| `packages/core`           | Validation, canonical manifest, release identity, state machine, approvals, status copy    |
+| `packages/chain`          | X Layer config, independent verifier, publication planner, transaction lifecycle           |
+| `packages/tapekit-kernel` | Vendored TapeKit kernel (MIT), hash-checked                                                |
+| `packages/ui`             | Design tokens and accessible components                                                    |
+| `docs/`                   | Deployment, product, architecture, security and design docs                                |
+| `evidence/`               | Chain reads, fork runs, test reports, screenshots, accessibility scans                     |
 
 More: [RUNBOOK.md](RUNBOOK.md) (operations) · [docs/DEPLOY.md](docs/DEPLOY.md) (deployment) · [docs/product/SUBMISSION.md](docs/product/SUBMISSION.md) (hackathon submission notes) · [DECISIONS.md](DECISIONS.md) · [AGENTS.md](AGENTS.md) (rules for coding agents)

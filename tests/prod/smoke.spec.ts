@@ -134,8 +134,11 @@ test('recovery portal: landing, security headers, and a LIVE read of X Layer mai
     ),
   );
   expect(nodes).toMatch(/responded/);
+  // Public RPCs throttle bursts with HTTP 429; the kernel retries with backoff and the verdict above is what matters.
+  // Chrome logs each throttled request as a console error, so those are counted (annotation), not treated as failures.
+  test.info().annotations.push({ type: 'rpc-429-retried', description: String(problems.filter((x) => /status of 429/.test(x)).length) });
   expect(
-    problems.filter((x) => !/favicon/.test(x)),
+    problems.filter((x) => !/favicon|status of 429/.test(x)),
     problems.join('\n'),
   ).toEqual([]);
 });

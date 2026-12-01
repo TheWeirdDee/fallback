@@ -14,7 +14,7 @@ Prepared 1 December 2026 for the project owner. Read against the official event 
 | …target users and how to reach them | Section 3, "Who it is for" and "How we reach them". | — | Draft ready (a plan, not traction) |
 | …the proposed revenue model | Section 3, "Revenue model"; homepage section 07. | `apps/operator/src/app/(site)/page.tsx` | Draft ready (planned tiers, no prices invented) |
 | …why users would pay and keep using it | Section 3, "Why teams keep paying". | — | Draft ready |
-| Websites, apps and tools must provide an **access link** | — | — | **Missing.** Nothing is deployed. The homepage and the recovery portal need public URLs on different hostnames. Human action: see `MANUAL_ACTION_REQUIRED.md`, action 2. |
+| Websites, apps and tools must provide an **access link** | https://operator-production-23820637.up.railway.app (homepage + dashboard) and https://recovery-production-488d1484.up.railway.app (recovery portal), deployed on Railway on 1 December 2026 | `tests/prod/smoke.spec.ts`, `evidence/verification/prod-live-mainnet-read.json` | Met |
 | …and explain which TapeOut ecosystem projects or features they use | DeWEB SiteRegistry (write and read), TapeOut circuits and containers (publish target, live fees), DomainBinding (activating the circuit's on-chain name during setup), TapeKit kernel @ `37c617e` (independent read-back), X Layer chain 196. Not used: FabX, TapeCode, TapeSend. | Homepage section 05 "Built on TapeOut" | Met (text ready) |
 | Existing projects must describe substantial new development | Not applicable: the project was started from zero during the event (handoff package and PRD dated 22 November 2026). | `TASKS.md`, `DECISIONS.md`, file dates | — |
 | Circuit projects must submit processor address and circuit ID | Not a circuit project. For a mainnet demo the owner will publish into a circuit they own; record its name (e.g. `27.2.2.tape`) and the recovery link here when it exists. | — | n/a |
@@ -48,11 +48,11 @@ Prepared 1 December 2026 for the project owner. Read against the official event 
 
 *Built during the event.* Everything: the operator dashboard and API, the recovery portal and sandboxed viewer, the verifier, the publication planner, the public site, and the test suites.
 
-*Access link.* (Add the public homepage URL and the recovery portal URL once deployed.)
+*Access link.* Homepage and dashboard: https://operator-production-23820637.up.railway.app · Recovery portal: https://recovery-production-488d1484.up.railway.app (X Layer mainnet settings).
 
 ## 4. What still stands between this build and a strong submission
 
-1. **Access link**: deploy the homepage/dashboard and the recovery portal on two different hostnames (human action, step by step in `docs/DEPLOY.md`).
+1. ~~Access link~~: done (Railway, see section 3).
 2. **Mainnet proof**: one real publication and a recovery link that verifies on X Layer mainnet (`MANUAL_ACTION_REQUIRED.md`, action 1).
 3. ~~License~~: done. MIT (`LICENSE`), so the site says "open source".
 4. ~~Open audit findings~~: done. All twelve findings from `evidence/AUDIT-2026-12-01.md` were addressed on 1 December (`DECISIONS.md` D-022, D-024, D-026).

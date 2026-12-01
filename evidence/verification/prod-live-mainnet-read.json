@@ -1,0 +1,9 @@
+{
+  "at": "2026-12-01T14:13:56.767Z",
+  "recoveryOrigin": "https://recovery-production-488d1484.up.railway.app",
+  "site": "2.2.0.tape",
+  "container": "0x25B20D3eA6b207506340eab2Eb0f45Edc800F6b3",
+  "status": "manifest_unreadable",
+  "nodes": "https://rpc.xlayer.tech (responded)\nhttps://xlayer.drpc.org (responded)",
+  "note": "read-only; throwaway offchain signature; not a Fallback release, so a non-match is the correct result"
+}
