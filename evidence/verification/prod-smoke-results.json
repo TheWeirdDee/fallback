@@ -1,0 +1,308 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\DELL\\Desktop\\fallback\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "-c",
+      "tests/prod/playwright.config.ts"
+    ],
+    "configFile": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\prod\\playwright.config.ts",
+    "rootDir": "C:/Users/DELL/Desktop/fallback/tests/prod",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/DELL/Desktop/fallback/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/DELL/Desktop/fallback/tests/prod",
+        "testIgnore": [],
+        "testMatch": [
+          "/.*\\.spec\\.ts/"
+        ],
+        "timeout": 180000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\DELL\\Desktop\\fallback\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\prod",
+        "snapshotDir": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\prod",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 180000,
+        "use": {
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "channel": "chrome"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "../../evidence/verification/prod-smoke-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "smoke.spec.ts",
+      "file": "smoke.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "homepage: loads on mainnet config, motion runs, links to the recovery portal, no errors",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 46626,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 30000ms exceeded while waiting on the predicate",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 30000ms exceeded while waiting on the predicate\n    at C:\\Users\\DELL\\Desktop\\fallback\\tests\\prod\\smoke.spec.ts:35:108",
+                    "location": {
+                      "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\prod\\smoke.spec.ts",
+                      "column": 108,
+                      "line": 35
+                    },
+                    "snippet": " \u001b[90m 33 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByTestId(\u001b[32m'footer-env'\u001b[39m))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m \u001b[90m// production: no test-chain note\u001b[39m\n \u001b[90m 34 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'a[href=\"'\u001b[39m \u001b[33m+\u001b[39m \u001b[33mREC\u001b[39m \u001b[33m+\u001b[39m \u001b[32m'\"]'\u001b[39m)\u001b[33m.\u001b[39mfirst())\u001b[33m.\u001b[39mtoBeAttached()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 35 |\u001b[39m   \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(() \u001b[33m=>\u001b[39m page\u001b[33m.\u001b[39mevaluate(() \u001b[33m=>\u001b[39m document\u001b[33m.\u001b[39mdocumentElement\u001b[33m.\u001b[39mhasAttribute(\u001b[32m'data-motion-ready'\u001b[39m)))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 36 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(\u001b[36masync\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 37 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mlet\u001b[39m y \u001b[33m=\u001b[39m \u001b[35m0\u001b[39m\u001b[33m;\u001b[39m y \u001b[33m<\u001b[39m document\u001b[33m.\u001b[39mdocumentElement\u001b[33m.\u001b[39mscrollHeight\u001b[33m;\u001b[39m y \u001b[33m+=\u001b[39m \u001b[35m400\u001b[39m) {\n \u001b[90m 38 |\u001b[39m       window\u001b[33m.\u001b[39mscrollTo(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m y)\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\prod\\smoke.spec.ts",
+                        "column": 108,
+                        "line": 35
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 30000ms exceeded while waiting on the predicate\n\n  33 |   await expect(page.getByTestId('footer-env')).toHaveCount(0); // production: no test-chain note\n  34 |   await expect(page.locator('a[href=\"' + REC + '\"]').first()).toBeAttached();\n> 35 |   await expect.poll(() => page.evaluate(() => document.documentElement.hasAttribute('data-motion-ready'))).toBe(true);\n     |                                                                                                            ^\n  36 |   await page.evaluate(async () => {\n  37 |     for (let y = 0; y < document.documentElement.scrollHeight; y += 400) {\n  38 |       window.scrollTo(0, y);\n    at C:\\Users\\DELL\\Desktop\\fallback\\tests\\prod\\smoke.spec.ts:35:108"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T14:00:39.500Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\smoke-homepage-loads-on-ma-eeaba-e-recovery-portal-no-errors\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\smoke-homepage-loads-on-ma-eeaba-e-recovery-portal-no-errors\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\smoke-homepage-loads-on-ma-eeaba-e-recovery-portal-no-errors\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\prod\\smoke.spec.ts",
+                    "column": 108,
+                    "line": 35
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4219922fea2e2bd3c691-9142a5fe16c58005a031",
+          "file": "smoke.spec.ts",
+          "line": 28,
+          "column": 1
+        },
+        {
+          "title": "operator: sign-in page, workspace requires a session, APIs refuse anonymous and cross-origin requests",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 33703,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T14:01:30.949Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4219922fea2e2bd3c691-94c7bd81e7a03216d197",
+          "file": "smoke.spec.ts",
+          "line": 48,
+          "column": 1
+        },
+        {
+          "title": "recovery portal: landing, security headers, and a LIVE read of X Layer mainnet that is honestly not a match",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 23254,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected value: not \u001b[32m\"rpc_unavailable\"\u001b[39m\nReceived array:     \u001b[31m[\"match\", \u001b[7m\"rpc_unavailable\"\u001b[27m, \"link_invalid\", \"environment_mismatch\", \"approval_invalid\"]\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected value: not \u001b[32m\"rpc_unavailable\"\u001b[39m\nReceived array:     \u001b[31m[\"match\", \u001b[7m\"rpc_unavailable\"\u001b[27m, \"link_invalid\", \"environment_mismatch\", \"approval_invalid\"]\u001b[39m\n    at C:\\Users\\DELL\\Desktop\\fallback\\tests\\prod\\smoke.spec.ts:107:104",
+                    "location": {
+                      "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\prod\\smoke.spec.ts",
+                      "column": 104,
+                      "line": 107
+                    },
+                    "snippet": " \u001b[90m 105 |\u001b[39m   \u001b[36mconst\u001b[39m status \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m result\u001b[33m.\u001b[39mgetAttribute(\u001b[32m'data-status'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 106 |\u001b[39m   \u001b[90m// must have reached the chain (not blocked by CSP or unreachable) and must NOT be a match or an openable copy\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 107 |\u001b[39m   expect([\u001b[32m'match'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'rpc_unavailable'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'link_invalid'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'environment_mismatch'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'approval_invalid'\u001b[39m])\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoContain(status)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 108 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByTestId(\u001b[32m'open-copy'\u001b[39m))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 109 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByText(\u001b[35m/technical details and evidence/i\u001b[39m)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m 110 |\u001b[39m   \u001b[36mconst\u001b[39m nodes \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'dd'\u001b[39m)\u001b[33m.\u001b[39mfilter({ hasText\u001b[33m:\u001b[39m \u001b[35m/rpc\\.xlayer\\.tech|xlayer\\.drpc\\.org/\u001b[39m })\u001b[33m.\u001b[39mfirst()\u001b[33m.\u001b[39minnerText()\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\prod\\smoke.spec.ts",
+                        "column": 104,
+                        "line": 107
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected value: not \u001b[32m\"rpc_unavailable\"\u001b[39m\nReceived array:     \u001b[31m[\"match\", \u001b[7m\"rpc_unavailable\"\u001b[27m, \"link_invalid\", \"environment_mismatch\", \"approval_invalid\"]\u001b[39m\n\n  105 |   const status = await result.getAttribute('data-status');\n  106 |   // must have reached the chain (not blocked by CSP or unreachable) and must NOT be a match or an openable copy\n> 107 |   expect(['match', 'rpc_unavailable', 'link_invalid', 'environment_mismatch', 'approval_invalid']).not.toContain(status);\n      |                                                                                                        ^\n  108 |   await expect(page.getByTestId('open-copy')).toHaveCount(0);\n  109 |   await page.getByText(/technical details and evidence/i).click();\n  110 |   const nodes = await page.locator('dd').filter({ hasText: /rpc\\.xlayer\\.tech|xlayer\\.drpc\\.org/ }).first().innerText();\n    at C:\\Users\\DELL\\Desktop\\fallback\\tests\\prod\\smoke.spec.ts:107:104"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T14:02:05.050Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\smoke-recovery-portal-land-d5d59-hat-is-honestly-not-a-match\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\smoke-recovery-portal-land-d5d59-hat-is-honestly-not-a-match\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\smoke-recovery-portal-land-d5d59-hat-is-honestly-not-a-match\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\prod\\smoke.spec.ts",
+                    "column": 104,
+                    "line": 107
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4219922fea2e2bd3c691-d4eed2cc7a8e47ca6f12",
+          "file": "smoke.spec.ts",
+          "line": 65,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-01T14:00:34.709Z",
+    "duration": 114337.547,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

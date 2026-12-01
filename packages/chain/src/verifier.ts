@@ -201,7 +201,12 @@ export async function verifyRelease(expected: ExpectedRelease, opts: VerifyOptio
 
   // 2. fresh kernel (own cache) over the surviving nodes
   const urls = good.map((n) => n.url);
-  const rpcLimits = Object.fromEntries(good.map((n) => [n.url, { maxBatch: 10, operator: n.operator }]));
+  // Per-node batch size: the kernel's registered limit for known public nodes (its X Layer config records dRPC's free tier at
+  // 3), 3 for any other dRPC host, 10 otherwise. dRPC answers a larger batch with HTTP 400, which counts as the node failing,
+  // so overstating the limit silently drops an operator and every verification ends "cannot confirm" (found live, 2026-12-01).
+  const registered = (cfg.kernelNetwork as { rpcLimits?: Record<string, { maxBatch?: number }> }).rpcLimits ?? {};
+  const maxBatchFor = (url: string) => registered[url]?.maxBatch ?? (/(^|\.)drpc\.org$/i.test(hostOf(url)) ? 3 : 10);
+  const rpcLimits = Object.fromEntries(good.map((n) => [n.url, { maxBatch: maxBatchFor(n.url), operator: n.operator }]));
   const kernel = createChainKernel({
     network: { ...cfg.kernelNetwork, rpcs: urls, rpcLimits, maxPinLagBlocks: 300 },
     rpcUrls: urls,
