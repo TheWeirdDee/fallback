@@ -1,0 +1,36 @@
+
+> fallback@0.1.0 test:integration
+> vitest run tests/integration
+
+
+ RUN  v4.1.12 C:/Users/DELL/Desktop/fallback
+
+ ❯ tests/integration/verify.test.ts (22 tests | 22 skipped) 240035ms
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/verify.test.ts [ tests/integration/verify.test.ts ]
+Error: Hook timed out in 240000ms.
+If this is a long-running hook, pass a timeout value as the last argument or configure it globally with "hookTimeout".
+ ❯ tests/integration/verify.test.ts:40:1
+     38| };
+     39|
+     40| beforeAll(async () => {
+       | ^
+     41|   stop = await ensureFork();
+     42|   p = await provisionContainer();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  22 skipped (22)
+   Start at  09:43:49
+   Duration  248.82s (transform 1.48s, setup 0ms, import 7.46s, tests 240.04s, environment 0ms)
+

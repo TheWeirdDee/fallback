@@ -1,0 +1,199 @@
+{
+  "schema": "fallback.phase0.fork-cycle/1",
+  "environment": "LOCAL ANVIL FORK of X Layer mainnet (NOT mainnet, NOT a real publication)",
+  "rpc": "http://127.0.0.1:8545",
+  "startedAt": "2026-11-22T17:25:09.606Z",
+  "account": "0x043d680f8c672CA499Dd9cC5D3Ba88Bf537ad75D",
+  "steps": [
+    {
+      "name": "fund throwaway key (anvil_setBalance, fork only)",
+      "at": "2026-11-22T17:25:12.206Z",
+      "chainId": 196,
+      "balanceOKB": "1"
+    },
+    {
+      "name": "selected existing CPU with mint capacity",
+      "at": "2026-11-22T17:25:29.223Z",
+      "cpuNumber": "2",
+      "circuits": "0xE0EF4FffD869cBD24b2F83E6d2d83109937E05ff",
+      "transistors": "0xe9a171b6CB5bCE21A9E433A255533d33d82e977f",
+      "supplyCap": "100000",
+      "minted": "182"
+    },
+    {
+      "name": "transistors.mint(NAND x1)",
+      "at": "2026-11-22T17:25:43.294Z",
+      "tx": "0x7f1715baaa5a6e899bb9e431b325305ba1dd4b67237d025e867e746cccc722f0",
+      "block": "76599174",
+      "gasUsed": "86399"
+    },
+    {
+      "name": "circuits.tapeout(1 NAND)",
+      "at": "2026-11-22T17:25:57.405Z",
+      "tx": "0xb7f010e5ed256f8d277c4724c1de988cd398ece0ed09a55c093048db77cc75d4",
+      "block": "76599180",
+      "gasUsed": "221915"
+    },
+    {
+      "name": "opener.open",
+      "at": "2026-11-22T17:26:13.328Z",
+      "tx": "0x4693b64cdf706c95af962cf429cb9851055cea5530628e0362d52062f00e0dc3",
+      "block": "76599187",
+      "gasUsed": "167256"
+    },
+    {
+      "name": "binding.bind (activate name x1 month)",
+      "at": "2026-11-22T17:26:51.574Z",
+      "tx": "0x48c0ed5d61db8d130efb489ba7b37055415d95dcfe388eeee5c31f93ff26cd61",
+      "block": "76599197",
+      "gasUsed": "185126"
+    },
+    {
+      "name": "registry.putFile assets/app.js (290 B, 1 chunk)",
+      "at": "2026-11-22T17:27:03.656Z",
+      "tx": "0x96f72d63eea70bb29dcab9ecf4ba441aafcd44f61a22a22cb861f5d8e2216696",
+      "block": "76599202",
+      "gasUsed": "369643"
+    },
+    {
+      "name": "registry.putFile assets/mark.png (105 B, 1 chunk)",
+      "at": "2026-11-22T17:27:15.270Z",
+      "tx": "0x383bea8029536f0e5139fa3b8ec4dcf9f2f3f79737c27d66f75a2cf32cb2199c",
+      "block": "76599208",
+      "gasUsed": "311958"
+    },
+    {
+      "name": "registry.putFile assets/styles.css (379 B, 1 chunk)",
+      "at": "2026-11-22T17:27:26.719Z",
+      "tx": "0xa20eed3fb78d3c3f7ccb3933d0124c035f7e2dc513af488147e762bf103e890a",
+      "block": "76599213",
+      "gasUsed": "371677"
+    },
+    {
+      "name": "registry.putFile data/changelog.txt (60133 B, 3 chunks)",
+      "at": "2026-11-22T17:27:38.147Z",
+      "tx": "0xbeca54a7b2ea4ab12a14c524abecfa21484838307103b448512dda86f5e830e0",
+      "block": "76599218",
+      "gasUsed": "5491980"
+    },
+    {
+      "name": "registry.appendChunk data/changelog.txt #1",
+      "at": "2026-11-22T17:27:47.523Z",
+      "tx": "0x6ea8f2f1aff9003835790da157d531a1bfe6861032bb54b867b38b516bc1ecf4",
+      "block": "76599224",
+      "gasUsed": "5366567"
+    },
+    {
+      "name": "registry.appendChunk data/changelog.txt #2",
+      "at": "2026-11-22T17:27:56.886Z",
+      "tx": "0xec6b0eb180e23d3ab3ce18056b67764ab6f8fbed62ec1d5d069d937143ce1bf6",
+      "block": "76599230",
+      "gasUsed": "2793499"
+    },
+    {
+      "name": "registry.putFile index.html (843 B, 1 chunk)",
+      "at": "2026-11-22T17:28:10.210Z",
+      "tx": "0x056dcf599af0444d4e2f1158f1328db025026f096cc26bfec17b9e9a05decb82",
+      "block": "76599235",
+      "gasUsed": "472192"
+    },
+    {
+      "name": "registry.setFallback(index.html)",
+      "at": "2026-11-22T17:28:19.330Z",
+      "tx": "0x0036fab769abcd820fbb61634dda7591a51fdb22de5c727ee2097562107638e5",
+      "block": "76599241",
+      "gasUsed": "114238"
+    },
+    {
+      "name": "kernel.resolve",
+      "at": "2026-11-22T17:28:23.154Z",
+      "status": "ok",
+      "block": "0x490cfca",
+      "container": "0x7783992d51e8b7588683633ac463a5591bf51208",
+      "paidVia": "name"
+    }
+  ],
+  "identity": {
+    "name": "27.2.2.tape",
+    "chainId": 196,
+    "cpuNumber": "2",
+    "circuits": "0xE0EF4FffD869cBD24b2F83E6d2d83109937E05ff",
+    "transistors": "0xe9a171b6CB5bCE21A9E433A255533d33d82e977f",
+    "tokenId": "27",
+    "container": "0x7783992D51E8b7588683633AC463a5591BF51208",
+    "registry": "0xd6efb7adcc9c83dc4924ad56f6a8e4e969b9adb6",
+    "binding": "0x68809fd2fb343aa57d0aeb7f33defe477c9666f9"
+  },
+  "fees": {
+    "mintPriceOKB": "0.01",
+    "protocolFeeOKB": "0.00066",
+    "tapeoutFeeOKB": "0.0013",
+    "openFeeOKB": "0.08",
+    "monthlyFeeOKB": "0",
+    "note": "read live from the forked contracts"
+  },
+  "publish": {
+    "fileCount": 5,
+    "totalBytes": 61750,
+    "putFileAndAppendGas": "15177516"
+  },
+  "verification": {
+    "pinnedBlock": "0x490cfca",
+    "manifestPaths": [
+      "assets/app.js",
+      "assets/mark.png",
+      "assets/styles.css",
+      "data/changelog.txt",
+      "index.html"
+    ],
+    "files": [
+      {
+        "path": "assets/app.js",
+        "size": 290,
+        "retrievedSize": 290,
+        "onchainSha256": "0x30170957b6ec76e060a1dc067caacc6638c736c38ca7a43cebd455f9a7d8cf85",
+        "recomputed": "0x30170957b6ec76e060a1dc067caacc6638c736c38ca7a43cebd455f9a7d8cf85",
+        "localSha256": "0x30170957b6ec76e060a1dc067caacc6638c736c38ca7a43cebd455f9a7d8cf85",
+        "match": true
+      },
+      {
+        "path": "assets/mark.png",
+        "size": 105,
+        "retrievedSize": 105,
+        "onchainSha256": "0x706a380669494dbde1ca9dc782879302739d7882ac684e59b85bf427a9f09e6c",
+        "recomputed": "0x706a380669494dbde1ca9dc782879302739d7882ac684e59b85bf427a9f09e6c",
+        "localSha256": "0x706a380669494dbde1ca9dc782879302739d7882ac684e59b85bf427a9f09e6c",
+        "match": true
+      },
+      {
+        "path": "assets/styles.css",
+        "size": 379,
+        "retrievedSize": 379,
+        "onchainSha256": "0xac80c7651c15cd0b982a4d12559c51954d18c67823b4dd04c7a3938cb6d7a4b5",
+        "recomputed": "0xac80c7651c15cd0b982a4d12559c51954d18c67823b4dd04c7a3938cb6d7a4b5",
+        "localSha256": "0xac80c7651c15cd0b982a4d12559c51954d18c67823b4dd04c7a3938cb6d7a4b5",
+        "match": true
+      },
+      {
+        "path": "data/changelog.txt",
+        "size": 60133,
+        "retrievedSize": 60133,
+        "onchainSha256": "0x39fd02ffa210e8965a280edecf5fda0e4d76360a4d1a14579537fafa59994782",
+        "recomputed": "0x39fd02ffa210e8965a280edecf5fda0e4d76360a4d1a14579537fafa59994782",
+        "localSha256": "0x39fd02ffa210e8965a280edecf5fda0e4d76360a4d1a14579537fafa59994782",
+        "match": true
+      },
+      {
+        "path": "index.html",
+        "size": 843,
+        "retrievedSize": 843,
+        "onchainSha256": "0xd05bf3397d6453ffbd3eb3397a4ec6d8018f42fc94951e3ea6babade98b8292e",
+        "recomputed": "0xd05bf3397d6453ffbd3eb3397a4ec6d8018f42fc94951e3ea6babade98b8292e",
+        "localSha256": "0xd05bf3397d6453ffbd3eb3397a4ec6d8018f42fc94951e3ea6babade98b8292e",
+        "match": true
+      }
+    ],
+    "allMatch": true
+  },
+  "finishedAt": "2026-11-22T17:28:23.264Z"
+}

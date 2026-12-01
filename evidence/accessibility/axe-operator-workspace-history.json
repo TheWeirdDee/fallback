@@ -1,0 +1,8 @@
+{
+  "label": "operator-workspace-history",
+  "url": "http://operator.localhost:3000/app",
+  "at": "2026-12-01T09:11:30.537Z",
+  "violations": [],
+  "passes": 26,
+  "incomplete": 1
+}

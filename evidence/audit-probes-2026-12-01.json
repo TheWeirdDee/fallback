@@ -1,0 +1,7 @@
+{
+  "environment": "isolated local test; no chain operations",
+  "sameHostnameDifferentPortsAccepted": true,
+  "staleOperatorSessionAcceptedAfterRotation": true,
+  "requiredWindowsBindingOnLinux": "EBADPLATFORM",
+  "note": "Rotation probe resets config to simulate a restart while retaining the database, as the production persistent database would."
+}

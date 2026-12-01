@@ -1,0 +1,162 @@
+
+> fallback@0.1.0 test:e2e
+> npm run build:e2e && playwright test
+
+
+> fallback@0.1.0 build:e2e
+> node scripts/build-e2e.mjs
+
+▲ Next.js 16.4.6 (Turbopack)
+✓ Running next.config.ts took 49ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 2.6s
+  Running TypeScript ...
+  Finished TypeScript in 6.8s ...
+  Collecting page data using 6 workers ...
+  Generating static pages using 6 workers (0/5) ...
+  Generating static pages using 6 workers (1/5) 
+  Generating static pages using 6 workers (2/5) 
+  Generating static pages using 6 workers (3/5) 
+✓ Generating static pages using 6 workers (5/5) in 2.3s
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /icon.svg
+└ ○ /r
+
+
+○  (Static)  prerendered as static content
+
+▲ Next.js 16.4.6 (Turbopack)
+✓ Running next.config.ts took 51ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 3.3s
+  Running TypeScript ...
+  Finished TypeScript in 7.3s ...
+  Collecting page data using 7 workers ...
+node.exe : (node:15248) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:15248) Ex...nge at any time:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:18080) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:18524) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1488) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:18116) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:22184) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:20268) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  Generating static pages using 7 workers (0/7) ...
+  Generating static pages using 7 workers (1/7) 
+  Generating static pages using 7 workers (3/7) 
+  Generating static pages using 7 workers (5/7) 
+✓ Generating static pages using 7 workers (7/7) in 754ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /api/auth/dev-login
+├ ƒ /api/auth/login
+├ ƒ /api/auth/logout
+├ ƒ /api/auth/nonce
+├ ƒ /api/auth/session
+├ ƒ /api/drill
+├ ƒ /api/public/releases/[id]
+├ ƒ /api/public/releases/[id]/proof
+├ ƒ /api/releases/[id]/approval/approve
+├ ƒ /api/releases/[id]/approval/challenge
+├ ƒ /api/releases/[id]/check-circuit
+├ ƒ /api/releases/[id]/evidence
+├ ƒ /api/releases/[id]/plan
+├ ƒ /api/releases/[id]/prepare
+├ ƒ /api/releases/[id]/publication
+├ ƒ /api/releases/[id]/recovery-link
+├ ƒ /api/releases/[id]/transactions
+├ ƒ /api/releases/[id]/verify
+├ ƒ /api/uploads
+├ ƒ /app
+├ ƒ /app/drill
+├ ƒ /app/releases/[id]
+├ ƒ /app/releases/[id]/evidence
+├ ƒ /app/releases/new
+├ ƒ /app/settings
+├ ○ /disclosures
+├ ƒ /drill-fixture/[releaseId]/[...path]
+├ ○ /how-it-works
+├ ○ /icon.svg
+├ ƒ /login
+└ ○ /privacy
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+(node:17600) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security 
+vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[WebServer] (node:12624) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] [stack] fault proxies http://127.0.0.1:8551 http://127.0.0.1:8552
+[WebServer] (node:12624) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead 
+to security vulnerabilities, as the arguments are not escaped, only concatenated.
+[WebServer] [recovery] (node:22204) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] [operator] (node:20476) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] [operator] (node:11180) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] [recovery] (node:4800) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] [operator] ▲ Next.js 16.4.6
+[WebServer] - Local:         http://localhost:3000
+[WebServer] [operator] - Network:       http://192.168.0.109:3000
+[WebServer] ✓ Ready in 487ms
+[WebServer] [recovery] ▲ Next.js 16.4.6
+[WebServer] [recovery] - Local:         http://localhost:3100
+[WebServer] - Network:       http://192.168.0.109:3100
+[WebServer] [recovery] ✓ Ready in 496ms
+[WebServer] [recovery] ✓ Running next.config.ts took 74ms
+[WebServer] [operator] ✓ Running next.config.ts took 79ms
+[WebServer] [operator] (node:11180) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[WebServer] [stack] READY operator http://operator.localhost:3000 recovery http://recovery.localhost:3100 wallet 0x9c23E545b79867Fad4C5c65F83c37788CFeCD53E
+
+Running 48 tests using 1 worker
+
+(node:18024) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [chromium] › tests\e2e\00-homepage.spec.ts:17:3 › public homepage › a first-time visitor learns what Fallback is, why it matters and what to do next (4.2s)
+  ok  2 [chromium] › tests\e2e\00-homepage.spec.ts:75:3 › public homepage › every header, body and footer link goes somewhere real (6.4s)
+  ok  3 [chromium] › tests\e2e\00-homepage.spec.ts:109:3 › public homepage › homepage → operator sign-in, and the sign-in page leads back to the product (2.3s)
+  ok  4 [chromium] › tests\e2e\00-homepage.spec.ts:131:3 › public homepage › homepage → recovery explanation, which stands on its own without any link (3.3s)
+  ok  5 [chromium] › tests\e2e\00-homepage.spec.ts:162:3 › public homepage › the homepage works at every viewport: no overflow, readable type, usable navigation, full-page screenshots (19.3s)
+  ok  6 [chromium] › tests\e2e\00-homepage.spec.ts:218:3 › public homepage › keyboard users reach the main content and every control shows focus (1.5s)
+  ok  7 [chromium] › tests\e2e\00-homepage.spec.ts:239:3 › public homepage › the local-preview sign-in cannot exist in a production build, and the server refuses it (874ms)
+  ok  8 [chromium] › tests\e2e\00-homepage.spec.ts:250:3 › public homepage › error and offline behaviour on public pages is explained, not blank (2.5s)
+  ok  9 [chromium] › tests\e2e\01-auth-and-empty.spec.ts:7:3 › operator access and first use › 1. a fresh operator sees an honest empty state, with no fabricated data (3.7s)
+  ok 10 [chromium] › tests\e2e\01-auth-and-empty.spec.ts:25:3 › operator access and first use › sign-in refuses a wallet that is not the configured operator (897ms)
+  ok 11 [chromium] › tests\e2e\01-auth-and-empty.spec.ts:33:3 › operator access and first use › declining the signature in the wallet leaves the user signed out with a clear message (884ms)
+  ok 12 [chromium] › tests\e2e\01-auth-and-empty.spec.ts:41:3 › operator access and first use › mutating API calls need a session and a same-origin request (84ms)
+  ok 13 [chromium] › tests\e2e\01-auth-and-empty.spec.ts:52:3 › operator access and first use › unknown pages show a helpful 404 (3.3s)
+  ok 14 [chromium] › tests\e2e\02-journey.spec.ts:25:1 › 3. an invalid bundle is rejected with actionable reasons and nothing can be published (3.1s)
+  ok 15 [chromium] › tests\e2e\02-journey.spec.ts:40:1 › 2. a valid static bundle is accepted and shows its inventory and manifest identity (2.4s)
+  x  16 [chromium] › tests\e2e\02-journey.spec.ts:56:1 › 4. setup and publication go through the wallet, pending is shown until the chain confirms (1.3s)
+  -  17 [chromium] › tests\e2e\02-journey.spec.ts:92:1 › 5. approval is locked before independent verification
+  -  18 [chromium] › tests\e2e\02-journey.spec.ts:102:1 › 7. a hash mismatch on chain fails verification and can never be approved
+  -  19 [chromium] › tests\e2e\02-journey.spec.ts:128:1 › 6. independent verification succeeds only after actual retrieval; then the operator explicitly approves
+  -  20 [chromium] › tests\e2e\02-journey.spec.ts:150:1 › share: a separate recovery URL is generated and distribution guidance is shown
+  -  21 [chromium] › tests\e2e\02-journey.spec.ts:165:1 › evidence view separates supplied, computed and observed facts and exports JSON
+(node:15436) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)

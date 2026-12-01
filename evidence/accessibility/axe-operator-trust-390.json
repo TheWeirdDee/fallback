@@ -1,0 +1,8 @@
+{
+  "label": "operator-trust-390",
+  "url": "http://operator.localhost:3000/trust",
+  "at": "2026-11-23T08:57:54.818Z",
+  "violations": [],
+  "passes": 24,
+  "incomplete": 0
+}

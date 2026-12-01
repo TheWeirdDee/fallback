@@ -1,0 +1,22 @@
+# Recovery portal (no database, no cookies, no secrets). Build-time public config via --build-arg.
+# docker build -f Dockerfile.recovery --build-arg NEXT_PUBLIC_FALLBACK_ENV=mainnet -t fallback-recovery .
+# Not built or run as part of this project's verification.
+FROM node:24-slim AS build
+WORKDIR /app
+ARG NEXT_PUBLIC_FALLBACK_ENV=mainnet
+ARG NEXT_PUBLIC_RPC_URLS=
+ARG NEXT_PUBLIC_TRUSTED_APPROVERS=
+ENV NEXT_PUBLIC_FALLBACK_ENV=$NEXT_PUBLIC_FALLBACK_ENV NEXT_PUBLIC_RPC_URLS=$NEXT_PUBLIC_RPC_URLS NEXT_PUBLIC_TRUSTED_APPROVERS=$NEXT_PUBLIC_TRUSTED_APPROVERS
+COPY package.json package-lock.json* tsconfig.base.json ./
+COPY apps ./apps
+COPY packages ./packages
+RUN npm ci --no-audit --no-fund
+RUN npm run build -w @fallback/recovery
+
+FROM node:24-slim
+WORKDIR /app
+ENV NODE_ENV=production
+COPY --from=build /app /app
+USER node
+EXPOSE 3100
+CMD ["npm", "run", "start", "-w", "@fallback/recovery"]

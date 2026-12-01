@@ -1,0 +1,8 @@
+{
+  "label": "operator-release-superseded-390",
+  "url": "http://operator.localhost:3000/app/releases/rel_772772ffd9424517845a",
+  "at": "2026-12-01T09:12:07.568Z",
+  "violations": [],
+  "passes": 28,
+  "incomplete": 1
+}

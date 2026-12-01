@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TapeCode NFT Test</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: #fff;
+    color: #111;
+    font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+  main { width: 100%; max-width: 400px; padding: 72px 24px 40px; }
+  h1 { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: .02em; }
+  .sub { margin: 8px 0 0; font-size: 13px; color: #6b6b6b; }
+  .count { margin-top: 56px; display: flex; align-items: baseline; gap: 8px; }
+  .count b { font-size: 60px; font-weight: 600; letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .count span { font-size: 13px; color: #6b6b6b; }
+  .bar { margin-top: 20px; height: 2px; background: #ececec; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0%; background: #111; transition: width .4s ease; }
+  button {
+    margin-top: 40px; width: 100%; height: 52px; border-radius: 10px;
+    border: 1px solid #111; background: #111; color: #fff;
+    font-size: 16px; font-weight: 500; font-family: inherit; cursor: pointer;
+    transition: opacity .2s ease;
+  }
+  button:active:not(:disabled) { opacity: .8; }
+  button:disabled { background: #fff; border-color: #e4e4e4; color: #9a9a9a; cursor: default; }
+  .msg { margin: 14px 0 0; min-height: 20px; font-size: 13px; color: #6b6b6b; }
+  .hint { margin: 12px 0 0; font-size: 12px; color: #b0b0b0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  footer { margin-top: 56px; font-size: 12px; color: #b0b0b0; }
+  footer .row { display: flex; align-items: center; gap: 8px; }
+  footer code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-all; }
+  footer a { color: #b0b0b0; text-decoration: none; font-size: 12px; }
+  footer a:hover { color: #111; }
+  footer button.copy {
+    margin: 0; width: auto; height: 24px; padding: 0 8px; flex: none;
+    border: 1px solid #e4e4e4; background: #fff; color: #b0b0b0;
+    border-radius: 6px; font-size: 11px;
+  }
+</style>
+<!-- tapecode:contracts -->
+<script>window.APP_CONFIG={"chainId":196,"contracts":{"FreeNFT":{"address":"0x5CE4b334bE831CEa7A27E44874fbb08F3806A173","abi":[{"inputs":[{"internalType":"address","name":"owner_","type":"address"}],"stateMutability":"nonpayable","type":"constructor"},{"inputs":[],"name":"AlreadyClaimed","type":"error"},{"inputs":[],"name":"ClaimClosed","type":"error"},{"inputs":[],"name":"InvalidToken","type":"error"},{"inputs":[],"name":"NotAuthorized","type":"error"},{"inputs":[],"name":"NotOwner","type":"error"},{"inputs":[],"name":"NotTokenOwner","type":"error"},{"inputs":[],"name":"ReceiverRejected","type":"error"},{"inputs":[],"name":"SoldOut","type":"error"},{"inputs":[],"name":"ZeroAddress","type":"error"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"from","type":"address"},{"indexed":true,"internalType":"address","name":"spender","type":"address"},{"indexed":true,"internalType":"uint256","name":"tokenId","type":"uint256"}],"name":"Approval","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"from","type":"address"},{"indexed":true,"internalType":"address","name":"operator","type":"address"},{"indexed":false,"internalType":"bool","name":"approved","type":"bool"}],"name":"ApprovalForAll","type":"event"},{"anonymous":false,"inputs":[{"indexed":false,"internalType":"bool","name":"open","type":"bool"}],"name":"ClaimOpenChanged","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"to","type":"address"},{"indexed":true,"internalType":"uint256","name":"tokenId","type":"uint256"}],"name":"Claimed","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"from","type":"address"},{"indexed":true,"internalType":"address","name":"to","type":"address"},{"indexed":true,"internalType":"uint256","name":"tokenId","type":"uint256"}],"name":"Transfer","type":"event"},{"inputs":[{"internalType":"address","name":"spender","type":"address"},{"internalType":"uint256","name":"tokenId","type":"uint256"}],"name":"approve","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"address","name":"account","type":"address"}],"name":"balanceOf","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"baseURIFrozen","outputs":[{"internalType":"bool","name":"","type":"bool"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"account","type":"address"}],"name":"canClaim","outputs":[{"internalType":"bool","name":"","type":"bool"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"claim","outputs":[{"internalType":"uint256","name":"tokenId","type":"uint256"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[],"name":"claimOpen","outputs":[{"internalType":"bool","name":"","type":"bool"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"","type":"address"}],"name":"claimed","outputs":[{"internalType":"bool","name":"","type":"bool"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"uint256","name":"tokenId","type":"uint256"}],"name":"getApproved","outputs":[{"internalType":"address","name":"","type":"address"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"account","type":"address"},{"internalType":"address","name":"operator","type":"address"}],"name":"isApprovedForAll","outputs":[{"internalType":"bool","name":"","type":"bool"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"maxSupply","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"name","outputs":[{"internalType":"string","name":"","type":"string"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"owner","outputs":[{"internalType":"address","name":"","type":"address"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"uint256","name":"tokenId","type":"uint256"}],"name":"ownerOf","outputs":[{"internalType":"address","name":"","type":"address"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"remaining","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"from","type":"address"},{"internalType":"address","name":"to","type":"address"},{"internalType":"uint256","name":"tokenId","type":"uint256"}],"name":"safeTransferFrom","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"address","name":"from","type":"address"},{"internalType":"address","name":"to","type":"address"},{"internalType":"uint256","name":"tokenId","type":"uint256"},{"internalType":"bytes","name":"data","type":"bytes"}],"name":"safeTransferFrom","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"address","name":"operator","type":"address"},{"internalType":"bool","name":"approved","type":"bool"}],"name":"setApprovalForAll","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bool","name":"open","type":"bool"}],"name":"setClaimOpen","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes4","name":"interfaceId","type":"bytes4"}],"name":"supportsInterface","outputs":[{"internalType":"bool","name":"","type":"bool"}],"stateMutability":"pure","type":"function"},{"inputs":[],"name":"symbol","outputs":[{"internalType":"string","name":"","type":"string"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"uint256","name":"tokenId","type":"uint256"}],"name":"tokenURI","outputs":[{"internalType":"string","name":"","type":"string"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"totalSupply","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"from","type":"address"},{"internalType":"address","name":"to","type":"address"},{"internalType":"uint256","name":"tokenId","type":"uint256"}],"name":"transferFrom","outputs":[],"stateMutability":"nonpayable","type":"function"}]}}};</script>
+<!-- /tapecode:contracts -->
+</head>
+<body>
+<main>
+  <h1>TapeCode NFT Test 领取</h1>
+  <p class="sub">每人 1 张 共 <span id="cap">100</span> 张</p>
+
+  <div class="count"><b id="left">—</b><span>剩余</span></div>
+  <div class="bar"><i id="fill"></i></div>
+
+  <button id="act" disabled>加载中</button>
+  <p class="hint" id="hint" hidden>claim() · 0 ETH</p>
+  <p class="msg" id="msg"></p>
+  <footer>
+    <div class="row">
+      <code id="addr"></code>
+      <button type="button" class="copy" id="copy" hidden>复制</button>
+      <a id="scan" target="_blank" rel="noopener" hidden>↗</a>
+    </div>
+  </footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------------------------- keccak256 (BigInt) --------------------------- */
+  var MASK = (1n << 64n) - 1n;
+  var RC = [
+    0x0000000000000001n, 0x0000000000008082n, 0x800000000000808an, 0x8000000080008000n,
+    0x000000000000808bn, 0x0000000080000001n, 0x8000000080008081n, 0x8000000000008009n,
+    0x000000000000008an, 0x0000000000000088n, 0x0000000080008009n, 0x000000008000000an,
+    0x000000008000808bn, 0x800000000000008bn, 0x8000000000008089n, 0x8000000000008003n,
+    0x8000000000008002n, 0x8000000000000080n, 0x000000000000800an, 0x800000008000000an,
+    0x8000000080008081n, 0x8000000000008080n, 0x0000000080000001n, 0x8000000080008008n
+  ];
+  var ROT = [0, 1, 62, 28, 27, 36, 44, 6, 55, 20, 3, 10, 43, 25, 39, 41, 45, 15, 21, 8, 18, 2, 61, 56, 14];
+
+  function rol(x, n) {
+    if (n === 0) return x & MASK;
+    return ((x << BigInt(n)) | (x >> BigInt(64 - n))) & MASK;
+  }
+
+  function keccakF(A) {
+    for (var round = 0; round < 24; round++) {
+      var C = [], D = [], x, y;
+      for (x = 0; x < 5; x++) C[x] = A[x] ^ A[x + 5] ^ A[x + 10] ^ A[x + 15] ^ A[x + 20];
+      for (x = 0; x < 5; x++) D[x] = C[(x + 4) % 5] ^ rol(C[(x + 1) % 5], 1);
+      for (x = 0; x < 5; x++) for (y = 0; y < 5; y++) A[x + 5 * y] ^= D[x];
+
+      var B = new Array(25).fill(0n);
+      for (x = 0; x < 5; x++) for (y = 0; y < 5; y++) {
+        B[y + 5 * ((2 * x + 3 * y) % 5)] = rol(A[x + 5 * y], ROT[x + 5 * y]);
+      }
+      for (x = 0; x < 5; x++) for (y = 0; y < 5; y++) {
+        A[x + 5 * y] = B[x + 5 * y] ^ ((~B[((x + 1) % 5) + 5 * y] & MASK) & B[((x + 2) % 5) + 5 * y]);
+      }
+      A[0] ^= RC[round];
+    }
+  }
+
+  function keccak256(bytes) {
+    var rate = 136, A = new Array(25).fill(0n), i, k, off;
+    var padLen = rate - (bytes.length % rate);
+    var padded = new Uint8Array(bytes.length + padLen);
+    padded.set(bytes);
+    padded[bytes.length] = 0x01;
+    padded[padded.length - 1] |= 0x80;
+
+    for (off = 0; off < padded.length; off += rate) {
+      for (i = 0; i < 17; i++) {
+        var v = 0n;
+        for (k = 0; k < 8; k++) v |= BigInt(padded[off + i * 8 + k]) << BigInt(8 * k);
+        A[i] ^= v;
+      }
+      keccakF(A);
+    }
+    var out = new Uint8Array(32);
+    for (i = 0; i < 4; i++) {
+      var lane = A[i];
+      for (k = 0; k < 8; k++) { out[i * 8 + k] = Number(lane & 0xffn); lane >>= 8n; }
+    }
+    return out;
+  }
+
+  function toHex(bytes) {
+    var s = "";
+    for (var i = 0; i < bytes.length; i++) s += ("0" + bytes[i].toString(16)).slice(-2);
+    return s;
+  }
+
+  function selector(sig) {
+    return "0x" + toHex(keccak256(new TextEncoder().encode(sig))).slice(0, 8);
+  }
+
+  function pad32(hexNoPrefix) {
+    return hexNoPrefix.padStart(64, "0");
+  }
+
+  var ZERO_TOPIC = "0x" + pad32("");
+
+  /* --------------------------------- config -------------------------------- */
+  var cfg = window.APP_CONFIG;
+  var entry = cfg && cfg.contracts ? cfg.contracts.FreeNFT : null;
+  var ADDRESS = entry && entry.address ? String(entry.address).toLowerCase() : null;
+  var cfgError = null;
+
+  if (!cfg) {
+    cfgError = "未加载 window.APP_CONFIG，请确认合约已部署";
+  } else if (!entry || !entry.address) {
+    cfgError = "配置里没有 FreeNFT 地址，请先部署合约";
+  } else if (!/^0x[0-9a-f]{40}$/.test(ADDRESS)) {
+    ADDRESS = null;
+    cfgError = "合约地址格式不正确";
+  }
+
+  var CHAIN_ID = null;
+  if (cfg && cfg.chainId !== undefined && cfg.chainId !== null && cfg.chainId !== "") {
+    var parsed = Number(cfg.chainId);
+    if (isFinite(parsed) && parsed > 0) CHAIN_ID = parsed;
+  }
+
+  var SEL = {
+    totalSupply: selector("totalSupply()"),
+    maxSupply: selector("maxSupply()"),
+    claimOpen: selector("claimOpen()"),
+    claimed: selector("claimed(address)"),
+    claim: selector("claim()")
+  };
+  // 合约写死的总量，用作接口指纹
+  var EXPECTED_SUPPLY = 100n;
+  var ERR = {};
+  ERR[selector("AlreadyClaimed()")] = "你已经领过了";
+  ERR[selector("SoldOut()")] = "已经领完了";
+  ERR[selector("ClaimClosed()")] = "领取已关闭";
+
+  var TRANSFER = "0x" + toHex(keccak256(new TextEncoder().encode("Transfer(address,address,uint256)")));
+
+  // 区块浏览器（按 chainId），用于展示完整合约地址
+  var SCAN = {
+    1: "https://etherscan.io",
+    10: "https://optimistic.etherscan.io",
+    56: "https://bscscan.com",
+    97: "https://testnet.bscscan.com",
+    137: "https://polygonscan.com",
+    8453: "https://basescan.org",
+    42161: "https://arbiscan.io",
+    11155111: "https://sepolia.etherscan.io"
+  };
+
+
+  /* ---------------------------------- dom ---------------------------------- */
+  var $left = document.getElementById("left");
+  var $cap = document.getElementById("cap");
+  var $fill = document.getElementById("fill");
+  var $act = document.getElementById("act");
+  var $msg = document.getElementById("msg");
+  var $hint = document.getElementById("hint");
+  var $addr = document.getElementById("addr");
+  var $copy = document.getElementById("copy");
+  var $scan = document.getElementById("scan");
+
+  var account = null;
+  var state = { total: null, cap: null, open: false, mine: false, tokenId: null };
+  var chainOk = false;
+  var codeOk = null;
+  var interfaceOk = null;
+  var busy = false;
+  var notice = null;
+  var pending = false;
+  var lastTx = null;
+  var action = "connect";
+  var flashTimer = null;
+
+  if (ADDRESS) {
+    $addr.textContent = ADDRESS;
+    $copy.hidden = false;
+    if (SCAN[CHAIN_ID]) {
+      $scan.href = SCAN[CHAIN_ID] + "/address/" + ADDRESS;
+      $scan.hidden = false;
+    }
+  } else if (cfgError) {
+    $addr.textContent = cfgError;
+  }
+
+  /* --------------------------------- rpc ----------------------------------- */
+  function ethCall(data) {
+    return window.ethereum.request({
+      method: "eth_call",
+      params: [{ to: ADDRESS, data: data }, "latest"]
+    });
+  }
+
+  function asBig(hex) {
+    if (!hex || hex === "0x") return 0n;
+    return BigInt(hex);
+  }
+
+  function readUint(sel, arg) {
+    return ethCall(sel + (arg || "")).then(function (r) { return asBig(r); });
+  }
+
+  function readBool(sel, arg) {
+    return ethCall(sel + (arg || "")).then(function (r) { return asBig(r) !== 0n; });
+  }
+
+  function checkChain() {
+    chainOk = false;
+    if (!window.ethereum || CHAIN_ID === null) return Promise.resolve();
+    return window.ethereum.request({ method: "eth_chainId" }).then(function (cur) {
+      var id = Number(cur);
+      chainOk = isFinite(id) && id === CHAIN_ID;
+    }).catch(function () { chainOk = false; });
+  }
+
+  function checkCode() {
+    codeOk = null;
+    if (!window.ethereum || !ADDRESS || !chainOk) return Promise.resolve();
+    return window.ethereum.request({ method: "eth_getCode", params: [ADDRESS, "latest"] })
+      .then(function (code) { codeOk = typeof code === "string" && code.length > 2; })
+      .catch(function () { codeOk = null; });
+  }
+
+  /// @dev 读取链上 maxSupply 作为接口指纹，确认该地址确实是预期合约
+  function checkContract() {
+    if (!window.ethereum || !ADDRESS || !chainOk || codeOk !== true) return Promise.resolve();
+    return window.ethereum.request({
+      method: "eth_call",
+      params: [{ to: ADDRESS, data: SEL.maxSupply }, "latest"]
+    }).then(function (r) {
+      interfaceOk = asBig(r) === EXPECTED_SUPPLY;
+    }).catch(function () { interfaceOk = false; });
+  }
+
+  function refresh() {
+    if (!window.ethereum || !ADDRESS || !chainOk) { render(); return Promise.resolve(); }
+    if (interfaceOk === false) { render(); return Promise.resolve(); }
+    var tasks = [readUint(SEL.totalSupply), readUint(SEL.maxSupply), readBool(SEL.claimOpen)];
+    if (account) tasks.push(readBool(SEL.claimed, pad32(account.slice(2).toLowerCase())));
+    return Promise.all(tasks).then(function (r) {
+      state.total = r[0];
+      state.cap = r[1];
+      state.open = r[2];
+      if (r.length > 3) state.mine = r[3];
+      render();
+    }).catch(function () { render(); });
+  }
+
+  function sync() {
+    return checkChain().then(checkCode).then(checkContract).then(refresh).then(function () { render(); });
+  }
+
+  /* -------------------------------- rendering ------------------------------ */
+  function percent(total, cap) {
+    if (!cap || cap === 0n) return 0;
+    var bp = (total * 10000n) / cap;
+    if (bp > 10000n) bp = 10000n;
+    return Number(bp) / 100;
+  }
+
+  function setAction(text, disabled, name) {
+    $act.textContent = text;
+    $act.disabled = !!disabled;
+    action = name;
+    $hint.hidden = !(name === "claim" || busy);
+  }
+
+  function render() {
+    if (state.cap !== null) $cap.textContent = state.cap.toString();
+
+    // 提示文案：error/notice 优先，其次默认文案
+    function msg(text) { $msg.textContent = notice === null ? text : notice; }
+
+    if (cfgError) {
+      $left.textContent = "—";
+      $fill.style.width = "0%";
+      msg(cfgError);
+      setAction("暂未开放", true, "none");
+      return;
+    }
+
+    if (!window.ethereum) {
+      $left.textContent = "—";
+      $fill.style.width = "0%";
+      msg("请用带钱包的浏览器打开");
+      setAction("连接钱包", false, "connect");
+      return;
+    }
+
+    if (CHAIN_ID === null) {
+      $left.textContent = "—";
+      $fill.style.width = "0%";
+      msg("未配置网络，暂不可领取");
+      setAction("暂不可用", true, "none");
+      return;
+    }
+
+    if (!chainOk) {
+      msg("网络不一致，请切换网络");
+      setAction("切换网络", false, "switch");
+      return;
+    }
+
+    if (codeOk !== true) {
+      msg("合约不可用或未部署");
+      setAction("合约不可用", true, "none");
+      return;
+    }
+
+    if (interfaceOk === false) {
+      msg("合约校验未通过，已禁用领取");
+      setAction("合约不可用", true, "none");
+      return;
+    }
+
+    if (state.cap !== null && state.total !== null) {
+      $left.textContent = (state.cap > state.total ? state.cap - state.total : 0n).toString();
+      $fill.style.width = percent(state.total, state.cap) + "%";
+    } else {
+      $left.textContent = "—";
+    }
+
+    if (busy) { $msg.textContent = "确认中"; return; }
+
+    if (pending) {
+      $msg.textContent = "交易已提交，无需重复领取";
+      setAction(SCAN[CHAIN_ID] && lastTx ? "查看交易" : "复制交易号", false, "viewtx");
+      return;
+    }
+
+    if (!account) { msg(""); setAction("连接钱包", false, "connect"); return; }
+
+    var soldOut = state.cap !== null && state.total !== null && state.total >= state.cap;
+
+    if (state.mine) {
+      msg(state.tokenId !== null ? "编号 #" + state.tokenId.toString() : "");
+      setAction("已领取", true, "none");
+    } else if (soldOut) {
+      msg("");
+      setAction("已领完", true, "none");
+    } else if (!state.open) {
+      msg("");
+      setAction("领取已关闭", true, "none");
+    } else {
+      msg("");
+      setAction("免费领取", false, "claim");
+    }
+  }
+
+  /* --------------------------------- wallet -------------------------------- */
+  function ensureChain() {
+    if (!window.ethereum || CHAIN_ID === null) return Promise.resolve();
+    var hex = "0x" + CHAIN_ID.toString(16);
+    return window.ethereum.request({ method: "eth_chainId" }).then(function (cur) {
+      if (Number(cur) === CHAIN_ID) { chainOk = true; return; }
+      return window.ethereum.request({
+        method: "wallet_switchEthereumChain",
+        params: [{ chainId: hex }]
+      }).then(function () {
+        return window.ethereum.request({ method: "eth_chainId" });
+      }).then(function (now) { chainOk = Number(now) === CHAIN_ID; });
+    });
+  }
+
+  function connect() {
+    if (!window.ethereum) { notice = "请用带钱包的浏览器打开"; render(); return Promise.resolve(); }
+    notice = null;
+    return window.ethereum.request({ method: "eth_requestAccounts" })
+      .then(function (accs) {
+        account = accs && accs[0] ? accs[0] : null;
+        return ensureChain();
+      })
+      .then(sync)
+      .catch(function () { notice = "连接失败"; render(); });
+  }
+
+  function claim() {
+    busy = true;
+    notice = null;
+    render();
+    var from = String(account || "").toLowerCase();
+    var abortedChain = { name: "chain" };
+    var abortedAccount = { name: "account" };
+
+    ensureChain()
+      .then(function () {
+        if (!chainOk || CHAIN_ID === null) throw abortedChain;
+        return window.ethereum.request({ method: "eth_chainId" });
+      })
+      .then(function (cur) {
+        if (Number(cur) !== CHAIN_ID) { chainOk = false; throw abortedChain; }
+        return window.ethereum.request({ method: "eth_accounts" });
+      })
+      .then(function (accs) {
+        var now = accs && accs[0] ? String(accs[0]) : null;
+        if (!now || now.toLowerCase() !== from) {
+          account = now;
+          state.mine = false;
+          state.tokenId = null;
+          throw abortedAccount;
+        }
+        account = now;
+        // to / data / value 同时展示在页面上（见页脚地址与 claim() · 0 ETH 提示）
+        return window.ethereum.request({
+          method: "eth_sendTransaction",
+          params: [{ from: now, to: ADDRESS, value: "0x0", data: SEL.claim }]
+        });
+      })
+      .then(function (tx) { return waitReceipt(tx, from); })
+      .catch(function (err) {
+        busy = false;
+        if (err === abortedChain) {
+          notice = "网络不一致，请切换网络";
+          render();
+          return;
+        }
+        if (err === abortedAccount) {
+          notice = "账户已切换，请重新连接";
+          render();
+          sync();
+          return;
+        }
+        notice = reason(err);
+        render();
+        sync();
+      });
+  }
+
+  function waitReceipt(tx, from) {
+    var tries = 0;
+    var errors = 0;
+    var me = String(from).toLowerCase();
+    lastTx = tx;
+    pending = true;
+
+    function poll() {
+      tries++;
+      window.ethereum.request({ method: "eth_getTransactionReceipt", params: [tx] })
+        .then(function (rc) {
+          if (!rc) {
+            // 超时后转后台慢速轮询，按钮不再让用户重复发起
+            if (tries === 60) { busy = false; render(); }
+            if (tries > 200) return;
+            setTimeout(poll, tries > 60 ? 6000 : 1500);
+            return;
+          }
+          busy = false;
+          pending = false;
+          lastTx = null;
+          var ok = rc.status === undefined || rc.status === null || Number(rc.status) === 1;
+          if (!ok) { notice = "领取失败，可再试一次"; render(); sync(); return; }
+
+          state.mine = true;
+          if (rc.logs) {
+            for (var i = 0; i < rc.logs.length; i++) {
+              var lg = rc.logs[i];
+              if (!lg.topics || lg.topics.length !== 4) continue;
+              if (!lg.address || String(lg.address).toLowerCase() !== ADDRESS) continue;
+              if (String(lg.topics[0]).toLowerCase() !== TRANSFER.toLowerCase()) continue;
+              if (String(lg.topics[1]).toLowerCase() !== ZERO_TOPIC) continue;
+              if (String(lg.topics[2]).toLowerCase() !== "0x" + pad32(me.slice(2))) continue;
+              state.tokenId = asBig(lg.topics[3]);
+            }
+          }
+          render();
+          sync();
+        })
+        .catch(function () {
+          errors++;
+          if (errors > 5) { busy = false; pending = false; lastTx = null; notice = "读取交易结果失败，请到浏览器核对"; render(); return; }
+          setTimeout(poll, 3000);
+        });
+    }
+    poll();
+  }
+
+  function reason(err) {
+    if (err && (err.code === 4001 || (err.message || "").indexOf("rejected") >= 0)) return "已取消";
+    var data = err && (err.data || (err.error && err.error.data));
+    if (data && typeof data === "object") data = data.data || (data.originalError && data.originalError.data);
+    if (typeof data === "string" && data.length >= 10) {
+      var sel = data.slice(0, 10).toLowerCase();
+      if (ERR[sel]) return ERR[sel];
+    }
+    return "领取失败，可再试一次";
+  }
+
+  /* --------------------------------- events -------------------------------- */
+  $copy.addEventListener("click", function () {
+    if (!ADDRESS) return;
+    var done = function () {
+      $copy.textContent = "已复制";
+      clearTimeout(flashTimer);
+      flashTimer = setTimeout(function () { $copy.textContent = "复制"; }, 1500);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(ADDRESS).then(done, function () { $msg.textContent = "复制失败"; });
+    } else {
+      $msg.textContent = ADDRESS;
+    }
+  });
+
+
+  $act.addEventListener("click", function () {
+    if (busy) return;
+    if (action === "connect") connect();
+    else if (action === "switch") sync();
+    else if (action === "claim") claim();
+    else if (action === "viewtx") {
+      if (SCAN[CHAIN_ID] && lastTx) window.open(SCAN[CHAIN_ID] + "/tx/" + lastTx, "_blank", "noopener");
+      else if (lastTx) $msg.textContent = lastTx;
+    }
+    else if (pending && lastTx) $msg.textContent = lastTx;
+  });
+
+  if (window.ethereum && window.ethereum.on) {
+    window.ethereum.on("accountsChanged", function (accs) {
+      account = accs && accs[0] ? accs[0] : null;
+      state.mine = false;
+      state.tokenId = null;
+      sync();
+    });
+    window.ethereum.on("chainChanged", function () { sync(); });
+  }
+
+  render();
+  if (window.ethereum && ADDRESS && !cfgError) {
+    window.ethereum.request({ method: "eth_accounts" }).then(function (accs) {
+      account = accs && accs[0] ? accs[0] : null;
+      return sync();
+    }).catch(function () { sync(); });
+  }
+})();
+</script>
+</body>
+</html>

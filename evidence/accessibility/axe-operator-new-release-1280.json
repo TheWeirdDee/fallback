@@ -1,0 +1,8 @@
+{
+  "label": "operator-new-release-1280",
+  "url": "http://operator.localhost:3000/app/releases/new",
+  "at": "2026-12-01T09:12:29.132Z",
+  "violations": [],
+  "passes": 27,
+  "incomplete": 1
+}

@@ -1,0 +1,91 @@
+Fallback_Full_PRD_v2.md:4: trailing whitespace.
++**Product category:** release continuity / developer operations / independent recovery delivery.  
+Fallback_Full_PRD_v2.md:5: trailing whitespace.
++**Competition:** X Layer × TapeOut Accelerate, one overall prize competition; deadline **7 December 2026, 23:59 UTC (provisional on event page)**.  
+Fallback_Full_PRD_v2.md:6: trailing whitespace.
++**Status:** **REVISE — CONDITIONAL BUILD**, not an approved first-place concept. This document specifies a complete possible product, but no software, customer conversion, live DeWEB recovery result, benchmark, or judged submission is represented as already existing.  
+Fallback_Full_PRD_v2.md:246: trailing whitespace.
++**Public:** Landing; live guided demo; project recovery URL `/r/:projectSlug`; technical trust explainer; status; docs.  
+Fallback_Full_PRD_v2.md:263: trailing whitespace.
++Allowed: “The retrieved files match the listed onchain hashes at block X.” / “This is the operator-approved release under the key currently trusted for this project.”  
+Fallback_PRD_v3.0_Build_From_Zero_2026-11-22.md:803: trailing whitespace.
++                                      independently retrieve and 
+Fallback_PRD_v3.0_Build_From_Zero_2026-11-22.md:804: trailing whitespace.
++                                      hash-verify it; save       
+Fallback_PRD_v3.0_Build_From_Zero_2026-11-22.md:805: trailing whitespace.
++                                      evidence                   
+Fallback_PRD_v3.0_Build_From_Zero_2026-11-22.md:810: trailing whitespace.
++                                      deterministic manifest     
+Fallback_PRD_v3.0_Build_From_Zero_2026-11-22.md:814: trailing whitespace.
++                                      chain identity and         
+Fallback_PRD_v3.0_Build_From_Zero_2026-11-22.md:815: trailing whitespace.
++                                      evidence capture           
+Fallback_PRD_v3.0_Build_From_Zero_2026-11-22.md:820: trailing whitespace.
++                                      machine                    
+Fallback_PRD_v3.0_Build_From_Zero_2026-11-22.md:828: trailing whitespace.
++                                      incident fixture           
+Fallback_PRD_v3.0_Build_From_Zero_2026-11-22.md:833: trailing whitespace.
++                                      pass                       
+Fallback_PRD_v3.0_Build_From_Zero_2026-11-22.md:837: trailing whitespace.
++                                      and feedback               
+Fallback_PRD_v3.0_Build_From_Zero_2026-11-22.md:845: trailing whitespace.
++                                      links and submission       
+docs/product/Fallback_Full_PRD_v2.md:4: trailing whitespace.
++**Product category:** release continuity / developer operations / independent recovery delivery.  
+docs/product/Fallback_Full_PRD_v2.md:5: trailing whitespace.
++**Competition:** X Layer × TapeOut Accelerate, one overall prize competition; deadline **7 December 2026, 23:59 UTC (provisional on event page)**.  
+docs/product/Fallback_Full_PRD_v2.md:6: trailing whitespace.
++**Status:** **REVISE — CONDITIONAL BUILD**, not an approved first-place concept. This document specifies a complete possible product, but no software, customer conversion, live DeWEB recovery result, benchmark, or judged submission is represented as already existing.  
+docs/product/Fallback_Full_PRD_v2.md:246: trailing whitespace.
++**Public:** Landing; live guided demo; project recovery URL `/r/:projectSlug`; technical trust explainer; status; docs.  
+docs/product/Fallback_Full_PRD_v2.md:263: trailing whitespace.
++Allowed: “The retrieved files match the listed onchain hashes at block X.” / “This is the operator-approved release under the key currently trusted for this project.”  
+docs/product/Fallback_PRD_v3.0_Build_From_Zero_2026-11-22.md:803: trailing whitespace.
++                                      independently retrieve and 
+docs/product/Fallback_PRD_v3.0_Build_From_Zero_2026-11-22.md:804: trailing whitespace.
++                                      hash-verify it; save       
+docs/product/Fallback_PRD_v3.0_Build_From_Zero_2026-11-22.md:805: trailing whitespace.
++                                      evidence                   
+docs/product/Fallback_PRD_v3.0_Build_From_Zero_2026-11-22.md:810: trailing whitespace.
++                                      deterministic manifest     
+docs/product/Fallback_PRD_v3.0_Build_From_Zero_2026-11-22.md:814: trailing whitespace.
++                                      chain identity and         
+docs/product/Fallback_PRD_v3.0_Build_From_Zero_2026-11-22.md:815: trailing whitespace.
++                                      evidence capture           
+docs/product/Fallback_PRD_v3.0_Build_From_Zero_2026-11-22.md:820: trailing whitespace.
++                                      machine                    
+docs/product/Fallback_PRD_v3.0_Build_From_Zero_2026-11-22.md:828: trailing whitespace.
++                                      incident fixture           
+docs/product/Fallback_PRD_v3.0_Build_From_Zero_2026-11-22.md:833: trailing whitespace.
++                                      pass                       
+docs/product/Fallback_PRD_v3.0_Build_From_Zero_2026-11-22.md:837: trailing whitespace.
++                                      and feedback               
+docs/product/Fallback_PRD_v3.0_Build_From_Zero_2026-11-22.md:845: trailing whitespace.
++                                      links and submission       
+evidence/AUDIT-2026-12-01.md:38: new blank line at EOF.
+handoff_extracted/FALLBACK_AGENT_AUTONOMOUS_EXECUTION_BRIEF.md:3: trailing whitespace.
++**Prepared:** 22 November 2026  
+handoff_extracted/FALLBACK_AGENT_AUTONOMOUS_EXECUTION_BRIEF.md:4: trailing whitespace.
++**Product state:** Zero implementation. Start from an empty or unverified workspace.  
+handoff_extracted/Fallback_PRD_v3.0_Build_From_Zero_2026-11-22.md:803: trailing whitespace.
++                                      independently retrieve and 
+handoff_extracted/Fallback_PRD_v3.0_Build_From_Zero_2026-11-22.md:804: trailing whitespace.
++                                      hash-verify it; save       
+handoff_extracted/Fallback_PRD_v3.0_Build_From_Zero_2026-11-22.md:805: trailing whitespace.
++                                      evidence                   
+handoff_extracted/Fallback_PRD_v3.0_Build_From_Zero_2026-11-22.md:810: trailing whitespace.
++                                      deterministic manifest     
+handoff_extracted/Fallback_PRD_v3.0_Build_From_Zero_2026-11-22.md:814: trailing whitespace.
++                                      chain identity and         
+handoff_extracted/Fallback_PRD_v3.0_Build_From_Zero_2026-11-22.md:815: trailing whitespace.
++                                      evidence capture           
+handoff_extracted/Fallback_PRD_v3.0_Build_From_Zero_2026-11-22.md:820: trailing whitespace.
++                                      machine                    
+handoff_extracted/Fallback_PRD_v3.0_Build_From_Zero_2026-11-22.md:828: trailing whitespace.
++                                      incident fixture           
+handoff_extracted/Fallback_PRD_v3.0_Build_From_Zero_2026-11-22.md:833: trailing whitespace.
++                                      pass                       
+handoff_extracted/Fallback_PRD_v3.0_Build_From_Zero_2026-11-22.md:837: trailing whitespace.
++                                      and feedback               
+handoff_extracted/Fallback_PRD_v3.0_Build_From_Zero_2026-11-22.md:845: trailing whitespace.
++                                      links and submission       

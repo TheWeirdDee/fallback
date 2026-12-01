@@ -1,0 +1,8 @@
+{
+  "label": "operator-evidence",
+  "url": "http://operator.localhost:3000/app/releases/rel_772772ffd9424517845a/evidence",
+  "at": "2026-12-01T09:01:47.907Z",
+  "violations": [],
+  "passes": 29,
+  "incomplete": 1
+}

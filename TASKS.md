@@ -1,0 +1,71 @@
+# TASKS
+
+Status legend: `NOT IMPLEMENTED` · `IN PROGRESS` · `DONE (evidence)` · `WAITING_FOR_HUMAN` · `BLOCKED`.
+A task is DONE only with a linked artefact. Updated 2026-11-22. **Version control: none, by explicit owner rule (never commit/push; no `git init`).**
+"fork" = local anvil fork of X Layer mainnet (chain id 196). Fork results are real contract bytecode but NOT mainnet and are always labelled so.
+
+## Phase 0 — protocol feasibility
+| Task | Status | Evidence |
+|---|---|---|
+| Inspect workspace; identify the "90 KB file" | DONE | It is `C:\Users\DELL\Downloads\QA Testing.zip` (unrelated marketplace QA suite), outside the workspace; untouched |
+| Read full brief + PRD v3.0 + v2.0 | DONE | — |
+| Pin TapeKit; read SPEC + TAP-10; vendor kernel | DONE | `packages/tapekit-kernel/PINNED.md`, `evidence/chain/tapekit-kernel-vendored.sha256`, `npm run check:vendor` |
+| Chain id, bytecode, ERC-1967 implementation slots (live mainnet) | DONE | `evidence/chain/phase0-live-read-*.json` |
+| Real MAINNET independent read + SHA-256 recompute (third-party site `2.2.0.tape`) | DONE | same + `evidence/chain/raw/` |
+| Write path (mint → tape-out → open → activate → putFile/appendChunk) with real bytecode | DONE (fork) | `evidence/fork/phase0-fork-cycle-*.json` |
+| **Real X Layer MAINNET publication by Fallback** | **WAITING_FOR_HUMAN** | `MANUAL_ACTION_REQUIRED.md` |
+| Negative cases: wrong chain, RPC disagreement/timeout/outage, stale head, swapped implementation, tampered bytes/hash, missing/extra files, identity mismatch, not-opened, manifest tamper, reverted/pending/reorg classification | DONE (fork + unit) | `tests/integration/verify.test.ts` (22), `packages/chain/test/lifecycle.test.ts` |
+
+## P0 product capabilities
+| Requirement | Status | Evidence |
+|---|---|---|
+| Accept one static build (zip or folder) | DONE | `apps/operator/src/app/api/uploads`, E2E 2 |
+| Validate paths, counts, sizes, types, prohibited content, secrets (reasons shown) | DONE | `packages/core/test/validate.test.ts`, E2E 3 |
+| Deterministic manifest + canonical digest + release identity | DONE | `packages/core/test/release.test.ts`, `manifest-parse.test.ts`, `docs/architecture/MANIFEST-AND-TRUST.md` |
+| Publish through TapeOut on X Layer with wallet signing, resumable, lifecycle-correct | DONE (fork) | E2E 4; mainnet: WAITING_FOR_HUMAN |
+| Independent retrieval + recompute + compare, evidence captured | DONE (fork + mainnet read path) | integration, E2E 6/7 |
+| Approval only after verification, bound to identity, replay-safe | DONE | unit + E2E 5/6/12 |
+| Separate recovery URL; isolated sandboxed viewer; wallet-free visitor; partial/mismatch/unavailable/untrusted states | DONE (fork) | E2E 9/10/11a–h + forged-link specs |
+| Recovery works with the operator origin unreachable; no cookies reach recovery origin | DONE | E2E 9 and cookie test |
+
+## P1
+| Item | Status | Evidence |
+|---|---|---|
+| Release history and supersession | DONE | E2E 12 |
+| Controlled Recovery Drill (labelled test fixture) | DONE | E2E P1 drill |
+| Exportable evidence report (JSON) | DONE | E2E evidence view |
+| Copy-ready status note | DONE | E2E share |
+| Basic origin comparison (controlled fixture) | DONE | drill |
+| External uncoached testers (≥2) | WAITING_FOR_HUMAN | `docs/product/VALIDATION-PROTOCOLS.md` |
+| Customer interviews (≥3) | WAITING_FOR_HUMAN | same |
+| Signed-mirror comparison | WAITING_FOR_HUMAN | same |
+
+## Quality gates (recorded in `evidence/verification/final-run.log`, 2026-11-23)
+| Gate | Status | Result |
+|---|---|---|
+| Vendored kernel integrity | DONE | 15/15 files match the recorded hashes |
+| Typecheck (core, chain, ui, operator, recovery) | DONE | clean (re-run after the UX correction) |
+| Lint (ESLint + jsx-a11y + react-hooks) and Prettier | DONE | clean |
+| Unit tests | DONE | 157/157 (UI contrast tests extended for the night surface; run 2026-11-23 after the UX correction) |
+| Integration tests (real contract bytecode on an anvil fork) | DONE | 22/22, re-run after the UX correction (`integration-ux-correction.log`; earlier record `integration-results.json`) |
+| Playwright E2E (public homepage + operator + visitor, fork stack) | DONE | 48/48, 0 flaky, 0 skipped (`e2e-results.json`, `final-run-e2e-ux-correction.log`, 2026-11-23 after the UX correction). The pre-correction 40/40 record is kept as `e2e-results-before-ux-correction.json`. Two intermediate runs failed because the fork lost DNS to its upstream (see D-020) and are not counted. |
+| axe (WCAG 2.2 A/AA tags) on all main routes | DONE | 64 scan files, 0 violations of any impact, including the homepage at 320/390/768/1280, the public pages and the recovery landing (`evidence/accessibility/`) |
+| Viewports 320/360/390/768/1024/1280/1440, no horizontal overflow, screenshots | DONE | 133 screenshots (`evidence/frontend/`) |
+| Production builds of both apps | DONE | both build |
+| Clean install in a scratch copy (plain `npm install`, no flags) | DONE | install, vendor check, typecheck, lint, 145 unit, both builds pass (`cleanroom.log`). The first attempt found a real ESLint peer-dependency conflict, fixed by pinning ESLint 9 (`cleanroom-attempt1-eslint-peer-conflict.log`) |
+| Public homepage / recovery landing / sign-in reviewed by eye at 390 and 1440 px (full-page captures in `evidence/frontend/home-full-*`, `recovery-landing-*`, `operator-login-*`) | DONE | by the build agent, not by an uncoached user; the "stranger can follow it" test is still a human task |
+| Manual QA with a real screen reader, Firefox/Safari, devices | NOT PERFORMED | `evidence/accessibility/MANUAL-REVIEW.md` |
+| Deployment | NOT DEPLOYED | Dockerfiles and `.env.example` prepared, unbuilt |
+| Demo recording | NOT PRODUCED | `docs/product/DEMO-SCRIPT.md` |
+| Competition rules / deadline reconfirmation | NOT DONE | needs the official page; PRD: 7 Dec 2026 23:59 UTC (provisional) |
+
+## Remaining, all needing a human
+1. **Mainnet publication** and read-back (`MANUAL_ACTION_REQUIRED.md`).
+2. External uncoached testers, customer interviews, signed-mirror baseline (`docs/product/VALIDATION-PROTOCOLS.md`).
+3. Demo recording; reconfirm rules/deadline; submit (needs the owner's authorisation).
+4. Person-run screen-reader, Firefox, Safari and device testing.
+
+## 2026-12-01 build audit
+- Audited Git history, critical implementation paths, copy, deployment configuration and byte-identical duplicate documents. Findings remain open; see `evidence/AUDIT-2026-12-01.md`.
+- Fresh Windows typecheck/lint, 157 unit tests, vendor integrity and production builds passed. Fork integration setup timed out (22 tests skipped); no current integration pass is claimed. The independent sequential Chrome E2E rerun passed all 48 tests in 23.2 minutes on the local fork, including relevant axe/keyboard/responsive checks and the controlled drill.
+- Evidence: `evidence/audit-inventory-2026-12-01.json`, `evidence/audit-probes-2026-12-01.json`, and `evidence/audit-*-2026-12-01.txt`. Inventory coverage is distinct from exhaustive manual semantic review.

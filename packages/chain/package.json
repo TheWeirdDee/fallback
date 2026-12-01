@@ -1,0 +1,12 @@
+{
+  "name": "@fallback/chain",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./browser": "./src/browser.ts",
+    "./fault-proxy": "./src/fault-proxy.ts"
+  },
+  "dependencies": { "@fallback/core": "*", "@tapekit/kernel": "*", "viem": "2.58.4" }
+}

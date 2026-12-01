@@ -1,0 +1,14 @@
+{
+  "name": "@tapekit/kernel",
+  "version": "0.1.0-vendored.37c617e",
+  "private": true,
+  "description": "VENDORED copy of TapeOutProtocol/TapeKit kernel/src at commit 37c617e7e332787c8a32a81e4d7d05a28a06c156 (MIT). Do not edit; see PINNED.md.",
+  "type": "module",
+  "exports": {
+    ".": { "types": "./index.d.ts", "default": "./src/index.js" },
+    "./kernel": "./src/kernel.js",
+    "./config": "./src/config.js",
+    "./rpc": "./src/rpc.js"
+  },
+  "license": "MIT"
+}

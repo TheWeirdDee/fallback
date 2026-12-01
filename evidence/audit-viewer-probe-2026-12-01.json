@@ -1,0 +1,7 @@
+{
+  "environment": "isolated local browser rendering test; no chain operations",
+  "guidePageExists": true,
+  "directoryLinkHref": "#",
+  "directoryLinkNavigationTarget": null,
+  "responsiveImageSrcset": "small.png 1x, large.png 2x"
+}

@@ -1,0 +1,9 @@
+﻿{
+    "repository":  "https://github.com/TheWeirdDee/fallback",
+    "initialHead":  "447f4d3f4a9b627ef600c8b9b7de9af7e1af082d",
+    "initialCommitCount":  "1",
+    "initialFiles":  [
+                         "README.md"
+                     ],
+    "originalWorkspaceHadGit":  false
+}

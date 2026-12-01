@@ -1,0 +1,439 @@
+ .env.example                                       |   13 +
+ .github/workflows/ci.yml                           |   30 +
+ .gitignore                                         |    8 +
+ .prettierrc.json                                   |    7 +
+ AGENTS.md                                          |   46 +
+ DECISIONS.md                                       |   67 +
+ Dockerfile.operator                                |   17 +
+ Dockerfile.recovery                                |   22 +
+ Fallback_Full_PRD_v2.md                            |  559 ++
+ Fallback_PRD_v3.0_Build_From_Zero_2026-11-22.md    |  988 +++
+ MANUAL_ACTION_REQUIRED.md                          |   38 +
+ README.md                                          |   37 +-
+ RUNBOOK.md                                         |   85 +
+ TASKS.md                                           |   71 +
+ apps/operator/AGENTS.md                            |    9 +
+ apps/operator/next-env.d.ts                        |    7 +
+ apps/operator/next.config.ts                       |   32 +
+ apps/operator/package.json                         |   29 +
+ apps/operator/postcss.config.mjs                   |    1 +
+ apps/operator/public/preview/operator-release.png  |  Bin 0 -> 377011 bytes
+ apps/operator/public/preview/recovery-copy.png     |  Bin 0 -> 19962 bytes
+ .../public/preview/recovery-result-mobile.png      |  Bin 0 -> 128284 bytes
+ apps/operator/src/app/(site)/disclosures/page.tsx  |   60 +
+ apps/operator/src/app/(site)/how-it-works/page.tsx |  166 +
+ apps/operator/src/app/(site)/layout.tsx            |   17 +
+ apps/operator/src/app/(site)/page.tsx              |  405 +
+ apps/operator/src/app/(site)/privacy/page.tsx      |   47 +
+ apps/operator/src/app/api/auth/dev-login/route.ts  |   15 +
+ apps/operator/src/app/api/auth/login/route.ts      |   17 +
+ apps/operator/src/app/api/auth/logout/route.ts     |   13 +
+ apps/operator/src/app/api/auth/nonce/route.ts      |   10 +
+ apps/operator/src/app/api/auth/session/route.ts    |   11 +
+ apps/operator/src/app/api/drill/route.ts           |   16 +
+ .../app/api/public/releases/[id]/proof/route.ts    |   23 +
+ .../src/app/api/public/releases/[id]/route.ts      |   18 +
+ .../api/releases/[id]/approval/approve/route.ts    |   13 +
+ .../api/releases/[id]/approval/challenge/route.ts  |   11 +
+ .../app/api/releases/[id]/check-circuit/route.ts   |   17 +
+ .../src/app/api/releases/[id]/evidence/route.ts    |   46 +
+ .../src/app/api/releases/[id]/plan/route.ts        |    8 +
+ .../src/app/api/releases/[id]/prepare/route.ts     |   13 +
+ .../src/app/api/releases/[id]/publication/route.ts |   11 +
+ .../app/api/releases/[id]/recovery-link/route.ts   |    7 +
+ .../app/api/releases/[id]/transactions/route.ts    |   13 +
+ .../src/app/api/releases/[id]/verify/route.ts      |   21 +
+ apps/operator/src/app/api/uploads/route.ts         |   59 +
+ apps/operator/src/app/app/drill/page.tsx           |   23 +
+ apps/operator/src/app/app/layout.tsx               |   35 +
+ apps/operator/src/app/app/not-found.tsx            |   16 +
+ apps/operator/src/app/app/page.tsx                 |  177 +
+ .../src/app/app/releases/[id]/evidence/page.tsx    |  298 +
+ apps/operator/src/app/app/releases/[id]/layout.tsx |   16 +
+ .../operator/src/app/app/releases/[id]/loading.tsx |   13 +
+ apps/operator/src/app/app/releases/[id]/page.tsx   |  123 +
+ apps/operator/src/app/app/releases/new/page.tsx    |   48 +
+ apps/operator/src/app/app/settings/page.tsx        |   68 +
+ .../drill-fixture/[releaseId]/[...path]/route.ts   |   23 +
+ apps/operator/src/app/error.tsx                    |   29 +
+ apps/operator/src/app/globals.css                  |    2 +
+ apps/operator/src/app/icon.svg                     |    1 +
+ apps/operator/src/app/layout.tsx                   |   25 +
+ apps/operator/src/app/login/layout.tsx             |   29 +
+ apps/operator/src/app/login/page.tsx               |   48 +
+ apps/operator/src/app/not-found.tsx                |   29 +
+ apps/operator/src/components/AppHeader.tsx         |   87 +
+ apps/operator/src/components/ApprovePanel.tsx      |  112 +
+ apps/operator/src/components/BuildInventory.tsx    |  164 +
+ apps/operator/src/components/DrillPanel.tsx        |  189 +
+ apps/operator/src/components/LoginPanel.tsx        |   89 +
+ apps/operator/src/components/NewReleaseForm.tsx    |  167 +
+ apps/operator/src/components/PublishPanel.tsx      |  387 +
+ apps/operator/src/components/SessionControl.tsx    |   32 +
+ apps/operator/src/components/SharePanel.tsx        |   84 +
+ .../operator/src/components/VerificationResult.tsx |  263 +
+ apps/operator/src/components/VerifyPanel.tsx       |   59 +
+ .../src/components/site/FailureDiagram.tsx         |   60 +
+ apps/operator/src/components/site/ProsePage.tsx    |   45 +
+ apps/operator/src/components/site/SiteFooter.tsx   |  102 +
+ apps/operator/src/components/site/SiteHeader.tsx   |   96 +
+ apps/operator/src/lib/auth.ts                      |  107 +
+ apps/operator/src/lib/config.ts                    |   40 +
+ apps/operator/src/lib/db.ts                        |  151 +
+ apps/operator/src/lib/drill.ts                     |  192 +
+ apps/operator/src/lib/http.ts                      |   78 +
+ apps/operator/src/lib/labels.ts                    |   31 +
+ apps/operator/src/lib/server-session.ts            |   33 +
+ apps/operator/src/lib/service.ts                   |  714 ++
+ apps/operator/src/lib/steps.ts                     |   30 +
+ apps/operator/src/lib/wallet.ts                    |   93 +
+ apps/operator/tsconfig.json                        |   13 +
+ apps/recovery/AGENTS.md                            |    9 +
+ apps/recovery/next-env.d.ts                        |    7 +
+ apps/recovery/next.config.ts                       |   40 +
+ apps/recovery/package.json                         |   29 +
+ apps/recovery/postcss.config.mjs                   |    1 +
+ apps/recovery/src/app/error.tsx                    |   13 +
+ apps/recovery/src/app/globals.css                  |    2 +
+ apps/recovery/src/app/icon.svg                     |    1 +
+ apps/recovery/src/app/layout.tsx                   |   58 +
+ apps/recovery/src/app/not-found.tsx                |   15 +
+ apps/recovery/src/app/page.tsx                     |  108 +
+ apps/recovery/src/app/r/page.tsx                   |   12 +
+ apps/recovery/src/components/LinkEntry.tsx         |   29 +
+ apps/recovery/src/components/RecoveryClient.tsx    |  403 +
+ apps/recovery/src/lib/config.ts                    |   21 +
+ apps/recovery/src/lib/site-render.ts               |  216 +
+ apps/recovery/tsconfig.json                        |   13 +
+ docs/architecture/MANIFEST-AND-TRUST.md            |   51 +
+ docs/architecture/tapekit-SPEC-v0.2-at-37c617e.md  |  458 ++
+ docs/frontend/DESIGN-SYSTEM.md                     |   66 +
+ docs/product/CLAIMS-AUDIT.md                       |   44 +
+ docs/product/DEMO-SCRIPT.md                        |   23 +
+ docs/product/Fallback_Full_PRD_v2.md               |  559 ++
+ ...Fallback_PRD_v3.0_Build_From_Zero_2026-11-22.md |  988 +++
+ docs/product/VALIDATION-PROTOCOLS.md               |   35 +
+ docs/security/THREAT-MODEL.md                      |   45 +
+ eslint.config.mjs                                  |   28 +
+ evidence/AUDIT-2026-12-01.md                       |   38 +
+ evidence/PHASE0-GO-NO-GO.md                        |   31 +
+ evidence/README.md                                 |   20 +
+ evidence/accessibility/MANUAL-REVIEW.md            |   27 +
+ evidence/accessibility/axe-homepage-1280.json      |    8 +
+ evidence/accessibility/axe-homepage-320.json       |    8 +
+ evidence/accessibility/axe-homepage-390.json       |    8 +
+ evidence/accessibility/axe-homepage-768.json       |    8 +
+ evidence/accessibility/axe-homepage.json           |    8 +
+ evidence/accessibility/axe-operator-404.json       |    8 +
+ .../axe-operator-disclosures-1280.json             |    8 +
+ .../axe-operator-disclosures-320.json              |    8 +
+ .../axe-operator-disclosures-390.json              |    8 +
+ .../accessibility/axe-operator-drill-altered.json  |    8 +
+ .../accessibility/axe-operator-empty-state.json    |    8 +
+ .../accessibility/axe-operator-evidence-1280.json  |    8 +
+ .../accessibility/axe-operator-evidence-320.json   |    8 +
+ .../accessibility/axe-operator-evidence-390.json   |    8 +
+ evidence/accessibility/axe-operator-evidence.json  |    8 +
+ .../axe-operator-how-it-works-1280.json            |    8 +
+ .../axe-operator-how-it-works-320.json             |    8 +
+ .../axe-operator-how-it-works-390.json             |    8 +
+ evidence/accessibility/axe-operator-login-320.json |    8 +
+ evidence/accessibility/axe-operator-login.json     |    8 +
+ .../axe-operator-new-release-1280.json             |    8 +
+ .../axe-operator-new-release-320.json              |    8 +
+ .../axe-operator-new-release-390.json              |    8 +
+ .../accessibility/axe-operator-not-found-1280.json |    8 +
+ .../accessibility/axe-operator-not-found-320.json  |    8 +
+ .../accessibility/axe-operator-not-found-390.json  |    8 +
+ .../accessibility/axe-operator-privacy-1280.json   |    8 +
+ .../accessibility/axe-operator-privacy-320.json    |    8 +
+ .../accessibility/axe-operator-privacy-390.json    |    8 +
+ .../axe-operator-release-current-1280.json         |    8 +
+ .../axe-operator-release-current-320.json          |    8 +
+ .../axe-operator-release-current-390.json          |    8 +
+ .../axe-operator-release-rejected.json             |    8 +
+ .../accessibility/axe-operator-release-shared.json |    8 +
+ .../axe-operator-release-superseded-1280.json      |    8 +
+ .../axe-operator-release-superseded-320.json       |    8 +
+ .../axe-operator-release-superseded-390.json       |    8 +
+ .../axe-operator-release-superseded.json           |    8 +
+ .../axe-operator-release-validated.json            |    8 +
+ .../accessibility/axe-operator-settings-1280.json  |    8 +
+ .../accessibility/axe-operator-settings-320.json   |    8 +
+ .../accessibility/axe-operator-settings-390.json   |    8 +
+ .../accessibility/axe-operator-trust-1280.json     |    8 +
+ evidence/accessibility/axe-operator-trust-320.json |    8 +
+ evidence/accessibility/axe-operator-trust-390.json |    8 +
+ .../axe-operator-verification-match.json           |    8 +
+ .../axe-operator-verification-mismatch.json        |    8 +
+ .../accessibility/axe-operator-workspace-1280.json |    8 +
+ .../accessibility/axe-operator-workspace-320.json  |    8 +
+ .../accessibility/axe-operator-workspace-390.json  |    8 +
+ .../axe-operator-workspace-history.json            |    8 +
+ evidence/accessibility/axe-public-404.json         |    8 +
+ evidence/accessibility/axe-public-disclosures.json |    8 +
+ .../accessibility/axe-public-how-it-works.json     |    8 +
+ evidence/accessibility/axe-public-privacy.json     |    8 +
+ .../axe-recovery-landing-explained.json            |    8 +
+ evidence/accessibility/axe-recovery-landing.json   |    8 +
+ evidence/accessibility/axe-recovery-match.json     |    8 +
+ evidence/accessibility/axe-recovery-mismatch.json  |    8 +
+ evidence/accessibility/axe-recovery-partial.json   |    8 +
+ .../axe-recovery-unavailable-360.json              |    8 +
+ .../accessibility/axe-recovery-unavailable.json    |    8 +
+ .../accessibility/axe-recovery-verified-360.json   |    8 +
+ .../accessibility/axe-recovery-viewer-360.json     |    8 +
+ evidence/audit-e2e-overlap-invalid-2026-12-01.txt  |  Bin 0 -> 19588 bytes
+ evidence/audit-inventory-2026-12-01.json           | 2668 ++++++
+ evidence/audit-probes-2026-12-01.json              |    7 +
+ .../phase0-live-read-2026-11-22T17-20-57-985Z.json |  138 +
+ evidence/chain/raw/2.2.0.tape-index.html           |  586 ++
+ evidence/chain/tapekit-kernel-vendored.sha256      |   15 +
+ evidence/claims.json                               |   20 +
+ ...phase0-fork-cycle-2026-11-22T17-28-23-264Z.json |  199 +
+ evidence/frontend/home-full-1024.png               |  Bin 0 -> 1396840 bytes
+ evidence/frontend/home-full-1280.png               |  Bin 0 -> 1408033 bytes
+ evidence/frontend/home-full-1440.png               |  Bin 0 -> 1423405 bytes
+ evidence/frontend/home-full-320-part1of3.png       |  Bin 0 -> 537688 bytes
+ evidence/frontend/home-full-320-part2of3.png       |  Bin 0 -> 498544 bytes
+ evidence/frontend/home-full-320-part3of3.png       |  Bin 0 -> 194176 bytes
+ evidence/frontend/home-full-360-part1of3.png       |  Bin 0 -> 584471 bytes
+ evidence/frontend/home-full-360-part2of3.png       |  Bin 0 -> 526926 bytes
+ evidence/frontend/home-full-360-part3of3.png       |  Bin 0 -> 116902 bytes
+ evidence/frontend/home-full-390-part1of3.png       |  Bin 0 -> 669687 bytes
+ evidence/frontend/home-full-390-part2of3.png       |  Bin 0 -> 569126 bytes
+ evidence/frontend/home-full-390-part3of3.png       |  Bin 0 -> 59003 bytes
+ evidence/frontend/home-full-768.png                |  Bin 0 -> 1356900 bytes
+ evidence/frontend/operator-disclosures-1024.png    |  Bin 0 -> 257590 bytes
+ evidence/frontend/operator-disclosures-1280.png    |  Bin 0 -> 261465 bytes
+ evidence/frontend/operator-disclosures-1440.png    |  Bin 0 -> 264279 bytes
+ evidence/frontend/operator-disclosures-320.png     |  Bin 0 -> 245241 bytes
+ evidence/frontend/operator-disclosures-360.png     |  Bin 0 -> 238814 bytes
+ evidence/frontend/operator-disclosures-390.png     |  Bin 0 -> 249804 bytes
+ evidence/frontend/operator-disclosures-768.png     |  Bin 0 -> 252887 bytes
+ evidence/frontend/operator-evidence-1024.png       |  Bin 0 -> 527160 bytes
+ evidence/frontend/operator-evidence-1280.png       |  Bin 0 -> 532522 bytes
+ evidence/frontend/operator-evidence-1440.png       |  Bin 0 -> 538183 bytes
+ evidence/frontend/operator-evidence-320.png        |  Bin 0 -> 427379 bytes
+ evidence/frontend/operator-evidence-360.png        |  Bin 0 -> 430658 bytes
+ evidence/frontend/operator-evidence-390.png        |  Bin 0 -> 431129 bytes
+ evidence/frontend/operator-evidence-768.png        |  Bin 0 -> 527748 bytes
+ evidence/frontend/operator-how-it-works-1024.png   |  Bin 0 -> 600191 bytes
+ evidence/frontend/operator-how-it-works-1280.png   |  Bin 0 -> 598108 bytes
+ evidence/frontend/operator-how-it-works-1440.png   |  Bin 0 -> 603665 bytes
+ evidence/frontend/operator-how-it-works-320.png    |  Bin 0 -> 560378 bytes
+ evidence/frontend/operator-how-it-works-360.png    |  Bin 0 -> 543860 bytes
+ evidence/frontend/operator-how-it-works-390.png    |  Bin 0 -> 573442 bytes
+ evidence/frontend/operator-how-it-works-768.png    |  Bin 0 -> 588984 bytes
+ evidence/frontend/operator-login-1024.png          |  Bin 0 -> 109731 bytes
+ evidence/frontend/operator-login-1280.png          |  Bin 0 -> 107501 bytes
+ evidence/frontend/operator-login-1440.png          |  Bin 0 -> 108874 bytes
+ evidence/frontend/operator-login-320.png           |  Bin 0 -> 102857 bytes
+ evidence/frontend/operator-login-360.png           |  Bin 0 -> 98940 bytes
+ evidence/frontend/operator-login-390.png           |  Bin 0 -> 101505 bytes
+ evidence/frontend/operator-login-768.png           |  Bin 0 -> 101846 bytes
+ evidence/frontend/operator-new-release-1024.png    |  Bin 0 -> 160740 bytes
+ evidence/frontend/operator-new-release-1280.png    |  Bin 0 -> 163307 bytes
+ evidence/frontend/operator-new-release-1440.png    |  Bin 0 -> 165105 bytes
+ evidence/frontend/operator-new-release-320.png     |  Bin 0 -> 147238 bytes
+ evidence/frontend/operator-new-release-360.png     |  Bin 0 -> 144880 bytes
+ evidence/frontend/operator-new-release-390.png     |  Bin 0 -> 144524 bytes
+ evidence/frontend/operator-new-release-768.png     |  Bin 0 -> 160377 bytes
+ evidence/frontend/operator-not-found-1024.png      |  Bin 0 -> 28705 bytes
+ evidence/frontend/operator-not-found-1280.png      |  Bin 0 -> 29558 bytes
+ evidence/frontend/operator-not-found-1440.png      |  Bin 0 -> 30137 bytes
+ evidence/frontend/operator-not-found-320.png       |  Bin 0 -> 24054 bytes
+ evidence/frontend/operator-not-found-360.png       |  Bin 0 -> 24339 bytes
+ evidence/frontend/operator-not-found-390.png       |  Bin 0 -> 25085 bytes
+ evidence/frontend/operator-not-found-768.png       |  Bin 0 -> 27609 bytes
+ evidence/frontend/operator-privacy-1024.png        |  Bin 0 -> 192788 bytes
+ evidence/frontend/operator-privacy-1280.png        |  Bin 0 -> 198042 bytes
+ evidence/frontend/operator-privacy-1440.png        |  Bin 0 -> 200608 bytes
+ evidence/frontend/operator-privacy-320.png         |  Bin 0 -> 182514 bytes
+ evidence/frontend/operator-privacy-360.png         |  Bin 0 -> 178850 bytes
+ evidence/frontend/operator-privacy-390.png         |  Bin 0 -> 186327 bytes
+ evidence/frontend/operator-privacy-768.png         |  Bin 0 -> 189887 bytes
+ .../frontend/operator-release-current-1024.png     |  Bin 0 -> 371799 bytes
+ .../frontend/operator-release-current-1280.png     |  Bin 0 -> 377483 bytes
+ .../frontend/operator-release-current-1440.png     |  Bin 0 -> 381737 bytes
+ evidence/frontend/operator-release-current-320.png |  Bin 0 -> 336038 bytes
+ evidence/frontend/operator-release-current-360.png |  Bin 0 -> 333586 bytes
+ evidence/frontend/operator-release-current-390.png |  Bin 0 -> 331563 bytes
+ evidence/frontend/operator-release-current-768.png |  Bin 0 -> 386590 bytes
+ .../frontend/operator-release-superseded-1024.png  |  Bin 0 -> 395094 bytes
+ .../frontend/operator-release-superseded-1280.png  |  Bin 0 -> 398735 bytes
+ .../frontend/operator-release-superseded-1440.png  |  Bin 0 -> 402895 bytes
+ .../frontend/operator-release-superseded-320.png   |  Bin 0 -> 364780 bytes
+ .../frontend/operator-release-superseded-360.png   |  Bin 0 -> 359810 bytes
+ .../frontend/operator-release-superseded-390.png   |  Bin 0 -> 357392 bytes
+ .../frontend/operator-release-superseded-768.png   |  Bin 0 -> 412416 bytes
+ evidence/frontend/operator-settings-1024.png       |  Bin 0 -> 167988 bytes
+ evidence/frontend/operator-settings-1280.png       |  Bin 0 -> 170162 bytes
+ evidence/frontend/operator-settings-1440.png       |  Bin 0 -> 171928 bytes
+ evidence/frontend/operator-settings-320.png        |  Bin 0 -> 157640 bytes
+ evidence/frontend/operator-settings-360.png        |  Bin 0 -> 157131 bytes
+ evidence/frontend/operator-settings-390.png        |  Bin 0 -> 156183 bytes
+ evidence/frontend/operator-settings-768.png        |  Bin 0 -> 165660 bytes
+ evidence/frontend/operator-trust-1024.png          |  Bin 0 -> 216678 bytes
+ evidence/frontend/operator-trust-1280.png          |  Bin 0 -> 219694 bytes
+ evidence/frontend/operator-trust-1440.png          |  Bin 0 -> 221925 bytes
+ evidence/frontend/operator-trust-320.png           |  Bin 0 -> 203727 bytes
+ evidence/frontend/operator-trust-360.png           |  Bin 0 -> 198372 bytes
+ evidence/frontend/operator-trust-390.png           |  Bin 0 -> 196983 bytes
+ evidence/frontend/operator-trust-768.png           |  Bin 0 -> 215942 bytes
+ evidence/frontend/operator-workspace-1024.png      |  Bin 0 -> 114437 bytes
+ evidence/frontend/operator-workspace-1280.png      |  Bin 0 -> 115630 bytes
+ evidence/frontend/operator-workspace-1440.png      |  Bin 0 -> 117021 bytes
+ evidence/frontend/operator-workspace-320.png       |  Bin 0 -> 90195 bytes
+ evidence/frontend/operator-workspace-360.png       |  Bin 0 -> 91665 bytes
+ evidence/frontend/operator-workspace-390.png       |  Bin 0 -> 92653 bytes
+ evidence/frontend/operator-workspace-768.png       |  Bin 0 -> 113064 bytes
+ evidence/frontend/recovery-invalid-link-1024.png   |  Bin 0 -> 114676 bytes
+ evidence/frontend/recovery-invalid-link-1280.png   |  Bin 0 -> 116411 bytes
+ evidence/frontend/recovery-invalid-link-1440.png   |  Bin 0 -> 117243 bytes
+ evidence/frontend/recovery-invalid-link-320.png    |  Bin 0 -> 106340 bytes
+ evidence/frontend/recovery-invalid-link-360.png    |  Bin 0 -> 104457 bytes
+ evidence/frontend/recovery-invalid-link-390.png    |  Bin 0 -> 103555 bytes
+ evidence/frontend/recovery-invalid-link-768.png    |  Bin 0 -> 112784 bytes
+ evidence/frontend/recovery-landing-1024.png        |  Bin 0 -> 236302 bytes
+ evidence/frontend/recovery-landing-1280.png        |  Bin 0 -> 239284 bytes
+ evidence/frontend/recovery-landing-1440.png        |  Bin 0 -> 241713 bytes
+ evidence/frontend/recovery-landing-320.png         |  Bin 0 -> 223807 bytes
+ evidence/frontend/recovery-landing-360.png         |  Bin 0 -> 221526 bytes
+ evidence/frontend/recovery-landing-390.png         |  Bin 0 -> 225440 bytes
+ evidence/frontend/recovery-landing-768.png         |  Bin 0 -> 243415 bytes
+ evidence/frontend/recovery-unavailable-360.png     |  Bin 0 -> 130935 bytes
+ evidence/frontend/recovery-verified-1024.png       |  Bin 0 -> 146069 bytes
+ evidence/frontend/recovery-verified-1280.png       |  Bin 0 -> 148292 bytes
+ evidence/frontend/recovery-verified-1440.png       |  Bin 0 -> 149535 bytes
+ evidence/frontend/recovery-verified-320.png        |  Bin 0 -> 136129 bytes
+ evidence/frontend/recovery-verified-360.png        |  Bin 0 -> 133928 bytes
+ evidence/frontend/recovery-verified-390.png        |  Bin 0 -> 133533 bytes
+ evidence/frontend/recovery-verified-768.png        |  Bin 0 -> 143364 bytes
+ evidence/frontend/recovery-viewer-1024.png         |  Bin 0 -> 81282 bytes
+ evidence/frontend/recovery-viewer-1280.png         |  Bin 0 -> 82812 bytes
+ evidence/frontend/recovery-viewer-1440.png         |  Bin 0 -> 66151 bytes
+ evidence/frontend/recovery-viewer-320.png          |  Bin 0 -> 73436 bytes
+ evidence/frontend/recovery-viewer-360.png          |  Bin 0 -> 56128 bytes
+ evidence/frontend/recovery-viewer-390.png          |  Bin 0 -> 70288 bytes
+ evidence/frontend/recovery-viewer-768.png          |  Bin 0 -> 79019 bytes
+ evidence/frontend/recovery-viewer-site-1024.png    |  Bin 0 -> 19962 bytes
+ evidence/frontend/recovery-viewer-site-1280.png    |  Bin 0 -> 19962 bytes
+ evidence/frontend/recovery-viewer-site-1440.png    |  Bin 0 -> 19962 bytes
+ evidence/frontend/recovery-viewer-site-320.png     |  Bin 0 -> 18876 bytes
+ evidence/frontend/recovery-viewer-site-360.png     |  Bin 0 -> 18798 bytes
+ evidence/frontend/recovery-viewer-site-390.png     |  Bin 0 -> 18679 bytes
+ evidence/frontend/recovery-viewer-site-768.png     |  Bin 0 -> 19962 bytes
+ evidence/performance/README.md                     |    1 +
+ evidence/user/README.md                            |    1 +
+ .../e2e-results-attempt1-network-outage.json       | 2238 +++++
+ evidence/verification/e2e-results-attempt2.json    | 2070 +++++
+ evidence/verification/e2e-results-attempt3.json    |  829 ++
+ .../e2e-results-before-ux-correction.json          | 2061 +++++
+ evidence/verification/e2e-results.json             | 2350 ++++++
+ evidence/verification/integration-results.json     |    1 +
+ evidence/verification/unit-results.json            |    1 +
+ .../FALLBACK_AGENT_AUTONOMOUS_EXECUTION_BRIEF.md   |  668 ++
+ ...Fallback_PRD_v3.0_Build_From_Zero_2026-11-22.md |  988 +++
+ package-lock.json                                  | 8659 ++++++++++++++++++++
+ package.json                                       |   52 +
+ packages/chain/package.json                        |   12 +
+ packages/chain/src/abi.ts                          |   53 +
+ packages/chain/src/browser.ts                      |    4 +
+ packages/chain/src/config.ts                       |   79 +
+ packages/chain/src/container.ts                    |  141 +
+ packages/chain/src/crosscheck.ts                   |   17 +
+ packages/chain/src/errors.ts                       |   24 +
+ packages/chain/src/fault-proxy.ts                  |  146 +
+ packages/chain/src/index.ts                        |    8 +
+ packages/chain/src/kernel-shims.d.ts               |    8 +
+ packages/chain/src/lifecycle.ts                    |   56 +
+ packages/chain/src/publisher.ts                    |  171 +
+ packages/chain/src/verifier.ts                     |  410 +
+ packages/chain/test/lifecycle.test.ts              |   74 +
+ packages/chain/tsconfig.json                       |    1 +
+ packages/core/package.json                         |    8 +
+ packages/core/src/approval.ts                      |   83 +
+ packages/core/src/canonical.ts                     |   50 +
+ packages/core/src/compare.ts                       |  123 +
+ packages/core/src/content-types.ts                 |   70 +
+ packages/core/src/hash.ts                          |   34 +
+ packages/core/src/index.ts                         |   12 +
+ packages/core/src/manifest.ts                      |  173 +
+ packages/core/src/path.ts                          |   92 +
+ packages/core/src/recovery-link.ts                 |   75 +
+ packages/core/src/state.ts                         |  121 +
+ packages/core/src/status.ts                        |  254 +
+ packages/core/src/validate.ts                      |  275 +
+ packages/core/src/zip.ts                           |  216 +
+ packages/core/test/hash-canonical-path.test.ts     |  119 +
+ packages/core/test/helpers.ts                      |   74 +
+ packages/core/test/manifest-parse.test.ts          |   48 +
+ packages/core/test/release.test.ts                 |  458 ++
+ packages/core/test/validate.test.ts                |  188 +
+ packages/core/tsconfig.json                        |    1 +
+ packages/tapekit-kernel/LICENSE                    |   21 +
+ packages/tapekit-kernel/PINNED.md                  |   11 +
+ packages/tapekit-kernel/index.d.ts                 |  369 +
+ packages/tapekit-kernel/package.json               |   14 +
+ packages/tapekit-kernel/src/abi.js                 |  113 +
+ packages/tapekit-kernel/src/cache.js               |  111 +
+ packages/tapekit-kernel/src/config.js              |  197 +
+ packages/tapekit-kernel/src/i18n.js                |   86 +
+ packages/tapekit-kernel/src/identity.js            |  155 +
+ packages/tapekit-kernel/src/index.js               |   13 +
+ packages/tapekit-kernel/src/keccak.js              |   66 +
+ packages/tapekit-kernel/src/kernel.js              |  480 ++
+ packages/tapekit-kernel/src/name.js                |   95 +
+ packages/tapekit-kernel/src/path.js                |   39 +
+ packages/tapekit-kernel/src/purity.js              |   76 +
+ packages/tapekit-kernel/src/rpc.js                 |  336 +
+ packages/tapekit-kernel/src/selectors.js           |   58 +
+ packages/tapekit-kernel/src/sha.js                 |   13 +
+ packages/ui/package.json                           |   18 +
+ packages/ui/src/button.tsx                         |   51 +
+ packages/ui/src/cn.ts                              |    4 +
+ packages/ui/src/data.tsx                           |  100 +
+ packages/ui/src/dialog.tsx                         |   60 +
+ packages/ui/src/form.tsx                           |  167 +
+ packages/ui/src/index.ts                           |    8 +
+ packages/ui/src/layout.tsx                         |   78 +
+ packages/ui/src/status.tsx                         |   70 +
+ packages/ui/src/stepper.tsx                        |   52 +
+ packages/ui/src/styles.css                         |  104 +
+ packages/ui/test/contrast.test.ts                  |   70 +
+ packages/ui/tsconfig.json                          |    1 +
+ playwright.config.ts                               |   23 +
+ scripts/audit-export.py                            |   29 +
+ scripts/audit-inventory.py                         |   33 +
+ scripts/audit-probes.mjs                           |   42 +
+ scripts/build-e2e.mjs                              |    8 +
+ scripts/check-vendor.mjs                           |   12 +
+ scripts/dev-chain.mjs                              |   13 +
+ scripts/dev.mjs                                    |   73 +
+ scripts/phase0-fork-cycle.mjs                      |  129 +
+ scripts/phase0-live-read.mjs                       |   93 +
+ scripts/verify-release.mjs                         |   42 +
+ tests/e2e/00-homepage.spec.ts                      |  264 +
+ tests/e2e/01-auth-and-empty.spec.ts                |   60 +
+ tests/e2e/02-journey.spec.ts                       |  178 +
+ tests/e2e/03-visitor.spec.ts                       |  164 +
+ tests/e2e/04-visitor-failures.spec.ts              |  179 +
+ tests/e2e/05-supersession.spec.ts                  |   72 +
+ tests/e2e/06-responsive-a11y.spec.ts               |  160 +
+ tests/e2e/07-drill.spec.ts                         |   64 +
+ tests/e2e/helpers/chain.ts                         |   90 +
+ tests/e2e/helpers/fixtures.ts                      |   38 +
+ tests/e2e/helpers/ui.ts                            |  149 +
+ tests/e2e/helpers/wallet.ts                        |   80 +
+ tests/e2e/run-stack.mjs                            |   59 +
+ tests/fixtures/sites/harbor-demo/assets/app.js     |    5 +
+ tests/fixtures/sites/harbor-demo/assets/mark.png   |  Bin 0 -> 105 bytes
+ tests/fixtures/sites/harbor-demo/assets/styles.css |    7 +
+ .../fixtures/sites/harbor-demo/data/changelog.txt  |  701 ++
+ tests/fixtures/sites/harbor-demo/index.html        |   23 +
+ tests/integration/helpers/fork.ts                  |  175 +
+ tests/integration/verify.test.ts                   |  303 +
+ tsconfig.base.json                                 |   19 +
+ vitest.config.ts                                   |    8 +
+ 438 files changed, 44986 insertions(+), 1 deletion(-)

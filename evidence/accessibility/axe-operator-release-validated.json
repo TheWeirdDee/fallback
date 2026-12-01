@@ -1,0 +1,8 @@
+{
+  "label": "operator-release-validated",
+  "url": "http://operator.localhost:3000/app/releases/rel_772772ffd9424517845a",
+  "at": "2026-12-01T08:52:00.487Z",
+  "violations": [],
+  "passes": 31,
+  "incomplete": 1
+}

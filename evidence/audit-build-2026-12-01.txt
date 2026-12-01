@@ -1,0 +1,118 @@
+
+> fallback@0.1.0 build
+> npm run build:operator && npm run build:recovery
+
+
+> fallback@0.1.0 build:operator
+> npm run build -w @fallback/operator
+
+
+> @fallback/operator@0.1.0 build
+> next build
+
+▲ Next.js 16.4.6 (Turbopack)
+✓ Running next.config.ts took 361ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 7.3s
+  Running TypeScript ...
+  Finished TypeScript in 16.3s ...
+  Collecting page data using 7 workers ...
+node.exe : (node:17064) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:17064) Ex...nge at any time:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:15760) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:16680) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:4520) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:6176) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11480) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:19216) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  Generating static pages using 7 workers (0/7) ...
+  Generating static pages using 7 workers (1/7) 
+  Generating static pages using 7 workers (3/7) 
+  Generating static pages using 7 workers (5/7) 
+✓ Generating static pages using 7 workers (7/7) in 1118ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /api/auth/dev-login
+├ ƒ /api/auth/login
+├ ƒ /api/auth/logout
+├ ƒ /api/auth/nonce
+├ ƒ /api/auth/session
+├ ƒ /api/drill
+├ ƒ /api/public/releases/[id]
+├ ƒ /api/public/releases/[id]/proof
+├ ƒ /api/releases/[id]/approval/approve
+├ ƒ /api/releases/[id]/approval/challenge
+├ ƒ /api/releases/[id]/check-circuit
+├ ƒ /api/releases/[id]/evidence
+├ ƒ /api/releases/[id]/plan
+├ ƒ /api/releases/[id]/prepare
+├ ƒ /api/releases/[id]/publication
+├ ƒ /api/releases/[id]/recovery-link
+├ ƒ /api/releases/[id]/transactions
+├ ƒ /api/releases/[id]/verify
+├ ƒ /api/uploads
+├ ƒ /app
+├ ƒ /app/drill
+├ ƒ /app/releases/[id]
+├ ƒ /app/releases/[id]/evidence
+├ ƒ /app/releases/new
+├ ƒ /app/settings
+├ ○ /disclosures
+├ ƒ /drill-fixture/[releaseId]/[...path]
+├ ○ /how-it-works
+├ ○ /icon.svg
+├ ƒ /login
+└ ○ /privacy
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+
+> fallback@0.1.0 build:recovery
+> npm run build -w @fallback/recovery
+
+
+> @fallback/recovery@0.1.0 build
+> next build
+
+▲ Next.js 16.4.6 (Turbopack)
+✓ Running next.config.ts took 235ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 4.0s
+  Running TypeScript ...
+  Finished TypeScript in 9.1s ...
+  Collecting page data using 6 workers ...
+  Generating static pages using 6 workers (0/5) ...
+  Generating static pages using 6 workers (1/5) 
+  Generating static pages using 6 workers (2/5) 
+  Generating static pages using 6 workers (3/5) 
+✓ Generating static pages using 6 workers (5/5) in 2.3s
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /icon.svg
+└ ○ /r
+
+
+○  (Static)  prerendered as static content
+

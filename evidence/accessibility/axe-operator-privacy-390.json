@@ -1,0 +1,8 @@
+{
+  "label": "operator-privacy-390",
+  "url": "http://operator.localhost:3000/privacy",
+  "at": "2026-12-01T09:12:15.412Z",
+  "violations": [],
+  "passes": 25,
+  "incomplete": 0
+}

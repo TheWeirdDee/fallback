@@ -1,0 +1,829 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\DELL\\Desktop\\fallback\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/e2e/01-auth-and-empty.spec.ts",
+      "tests/e2e/02-journey.spec.ts",
+      "tests/e2e/05-supersession.spec.ts"
+    ],
+    "configFile": "C:\\Users\\DELL\\Desktop\\fallback\\playwright.config.ts",
+    "rootDir": "C:/Users/DELL/Desktop/fallback/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/DELL/Desktop/fallback/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Users/DELL/Desktop/fallback/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "/.*\\.spec\\.ts/"
+        ],
+        "timeout": 300000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\DELL\\Desktop\\fallback\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e",
+        "snapshotDir": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 300000,
+        "use": {
+          "baseURL": "http://operator.localhost:3000",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "off",
+          "actionTimeout": 30000,
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "channel": "chrome"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "playwright-report",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "evidence/verification/e2e-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": {
+      "command": "node tests/e2e/run-stack.mjs",
+      "url": "http://localhost:3000/login",
+      "reuseExistingServer": true,
+      "timeout": 360000,
+      "stdout": "pipe",
+      "stderr": "pipe"
+    }
+  },
+  "suites": [
+    {
+      "title": "01-auth-and-empty.spec.ts",
+      "file": "01-auth-and-empty.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "operator access and first use",
+          "file": "01-auth-and-empty.spec.ts",
+          "line": 6,
+          "column": 6,
+          "specs": [
+            {
+              "title": "1. a fresh operator sees an honest empty state, with no fabricated data",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5247,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-23T08:01:48.543Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "00a165462766ff1f3071-ddd259609e03b1132a8a",
+              "file": "01-auth-and-empty.spec.ts",
+              "line": 7,
+              "column": 3
+            },
+            {
+              "title": "sign-in refuses a wallet that is not the configured operator",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1085,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-23T08:01:54.416Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "00a165462766ff1f3071-734169d68338a8eb2144",
+              "file": "01-auth-and-empty.spec.ts",
+              "line": 25,
+              "column": 3
+            },
+            {
+              "title": "declining the signature in the wallet leaves the user signed out with a clear message",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 925,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-23T08:01:55.536Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "00a165462766ff1f3071-0c2c7880989f6ae10c4a",
+              "file": "01-auth-and-empty.spec.ts",
+              "line": 33,
+              "column": 3
+            },
+            {
+              "title": "mutating API calls need a session and a same-origin request",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 108,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-23T08:01:56.490Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "00a165462766ff1f3071-2729401b1daa154ffe49",
+              "file": "01-auth-and-empty.spec.ts",
+              "line": 41,
+              "column": 3
+            },
+            {
+              "title": "unknown pages show a helpful 404",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3226,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-23T08:01:56.621Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "00a165462766ff1f3071-7f8e8042f83b9e8602f5",
+              "file": "01-auth-and-empty.spec.ts",
+              "line": 52,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "02-journey.spec.ts",
+      "file": "02-journey.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "3. an invalid bundle is rejected with actionable reasons and nothing can be published",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\02-journey.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3090,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-23T08:01:59.939Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\02-journey.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "337b1718c358fc5292ff-3ea7c37cdf37a2792c2c",
+          "file": "02-journey.spec.ts",
+          "line": 25,
+          "column": 1
+        },
+        {
+          "title": "2. a valid static bundle is accepted and shows its inventory and manifest identity",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\02-journey.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2919,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-23T08:02:04.358Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\02-journey.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "337b1718c358fc5292ff-6407b835746c212ea933",
+          "file": "02-journey.spec.ts",
+          "line": 40,
+          "column": 1
+        },
+        {
+          "title": "4. setup and publication go through the wallet, pending is shown until the chain confirms",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 720000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\02-journey.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 363771,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('alertdialog', { name: /publish this release to x layer/i })\nExpected: visible\nTimeout: 20000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('alertdialog', { name: /publish this release to x layer/i }) with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('alertdialog', { name: /publish this release to x layer/i })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('alertdialog', { name: /publish this release to x layer/i })\nExpected: visible\nTimeout: 20000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('alertdialog', { name: /publish this release to x layer/i }) with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('alertdialog', { name: /publish this release to x layer/i })\u001b[22m\n\n    at C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\02-journey.spec.ts:72:24",
+                    "location": {
+                      "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\02-journey.spec.ts",
+                      "column": 24,
+                      "line": 72
+                    },
+                    "snippet": " \u001b[90m 70 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[35m/review publication plan/i\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m 71 |\u001b[39m   \u001b[36mconst\u001b[39m dialog \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'alertdialog'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[35m/publish this release to x layer/i\u001b[39m })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 72 |\u001b[39m   \u001b[36mawait\u001b[39m expect(dialog)\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 73 |\u001b[39m   \u001b[36mawait\u001b[39m expect(dialog)\u001b[33m.\u001b[39mtoContainText(\u001b[35m/cannot be deleted from the chain/i\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 74 |\u001b[39m   \u001b[36mawait\u001b[39m expect(dialog)\u001b[33m.\u001b[39mtoContainText(\u001b[35m/fork test environment \\(not mainnet\\)/i\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 75 |\u001b[39m   \u001b[36mawait\u001b[39m expect(dialog)\u001b[33m.\u001b[39mtoContainText(\u001b[35m/estimate from earlier test runs, not a quote/i\u001b[39m)\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\02-journey.spec.ts",
+                        "column": 24,
+                        "line": 72
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('alertdialog', { name: /publish this release to x layer/i })\nExpected: visible\nTimeout: 20000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('alertdialog', { name: /publish this release to x layer/i }) with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('alertdialog', { name: /publish this release to x layer/i })\u001b[22m\n\n\n  70 |   await page.getByRole('button', { name: /review publication plan/i }).click();\n  71 |   const dialog = page.getByRole('alertdialog', { name: /publish this release to x layer/i });\n> 72 |   await expect(dialog).toBeVisible();\n     |                        ^\n  73 |   await expect(dialog).toContainText(/cannot be deleted from the chain/i);\n  74 |   await expect(dialog).toContainText(/fork test environment \\(not mainnet\\)/i);\n  75 |   await expect(dialog).toContainText(/estimate from earlier test runs, not a quote/i);\n    at C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\02-journey.spec.ts:72:24"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-23T08:02:07.342Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\02-journey.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\02-journey-4-setup-and-pub-aab0b-wn-until-the-chain-confirms-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\02-journey-4-setup-and-pub-aab0b-wn-until-the-chain-confirms-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\02-journey-4-setup-and-pub-aab0b-wn-until-the-chain-confirms-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\02-journey-4-setup-and-pub-aab0b-wn-until-the-chain-confirms-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\02-journey.spec.ts",
+                    "column": 24,
+                    "line": 72
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "337b1718c358fc5292ff-23b5c1add67d6d01bfec",
+          "file": "02-journey.spec.ts",
+          "line": 56,
+          "column": 1
+        },
+        {
+          "title": "5. approval is locked before independent verification",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\02-journey.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-23T08:09:07.071Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "337b1718c358fc5292ff-716624c1a2b6131fa71e",
+          "file": "02-journey.spec.ts",
+          "line": 92,
+          "column": 1
+        },
+        {
+          "title": "7. a hash mismatch on chain fails verification and can never be approved",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\02-journey.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-23T08:09:07.072Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "337b1718c358fc5292ff-6f569d229f4696df9bcc",
+          "file": "02-journey.spec.ts",
+          "line": 102,
+          "column": 1
+        },
+        {
+          "title": "6. independent verification succeeds only after actual retrieval; then the operator explicitly approves",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\02-journey.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-23T08:09:07.073Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "337b1718c358fc5292ff-e39b93b5706867924068",
+          "file": "02-journey.spec.ts",
+          "line": 128,
+          "column": 1
+        },
+        {
+          "title": "share: a separate recovery URL is generated and distribution guidance is shown",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\02-journey.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-23T08:09:07.073Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "337b1718c358fc5292ff-12aeddffc170ee784506",
+          "file": "02-journey.spec.ts",
+          "line": 150,
+          "column": 1
+        },
+        {
+          "title": "evidence view separates supplied, computed and observed facts and exports JSON",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\02-journey.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-23T08:09:07.073Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "337b1718c358fc5292ff-10e91614cc3f34a48cfa",
+          "file": "02-journey.spec.ts",
+          "line": 165,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "05-supersession.spec.ts",
+      "file": "05-supersession.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "12. a new approved release supersedes the old one; history is kept and labelled",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 900000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 205345,
+                  "error": {
+                    "message": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('alertdialog', { name: /publish this release/i }).getByRole('button', { name: /start publishing/i })\u001b[22m\n",
+                    "stack": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('alertdialog', { name: /publish this release/i }).getByRole('button', { name: /start publishing/i })\u001b[22m\n\n    at publishViaUi (C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\helpers\\ui.ts:133:6)\n    at C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\05-supersession.spec.ts:16:3",
+                    "location": {
+                      "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\helpers\\ui.ts",
+                      "column": 6,
+                      "line": 133
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mhelpers\\ui.ts:133\n\n \u001b[90m 131 |\u001b[39m     \u001b[33m.\u001b[39mgetByRole(\u001b[32m'alertdialog'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[35m/publish this release/i\u001b[39m })\n \u001b[90m 132 |\u001b[39m     \u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[35m/start publishing/i\u001b[39m })\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 133 |\u001b[39m     \u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 134 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'heading'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[35m/^independently verify$/i\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible({ timeout\u001b[33m:\u001b[39m \u001b[35m600_000\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 135 |\u001b[39m }\n \u001b[90m 136 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\helpers\\ui.ts",
+                        "column": 6,
+                        "line": 133
+                      },
+                      "message": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('alertdialog', { name: /publish this release/i }).getByRole('button', { name: /start publishing/i })\u001b[22m\n\n\n   at helpers\\ui.ts:133\n\n  131 |     .getByRole('alertdialog', { name: /publish this release/i })\n  132 |     .getByRole('button', { name: /start publishing/i })\n> 133 |     .click();\n      |      ^\n  134 |   await expect(page.getByRole('heading', { name: /^independently verify$/i })).toBeVisible({ timeout: 600_000 });\n  135 | }\n  136 |\n    at publishViaUi (C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\helpers\\ui.ts:133:6)\n    at C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\05-supersession.spec.ts:16:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-23T08:09:18.667Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\05-supersession-12-a-new-a-cf051-istory-is-kept-and-labelled-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\05-supersession-12-a-new-a-cf051-istory-is-kept-and-labelled-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\05-supersession-12-a-new-a-cf051-istory-is-kept-and-labelled-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\helpers\\ui.ts",
+                    "column": 6,
+                    "line": 133
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "368268001b75ee5eb090-068dad9345f493689fac",
+          "file": "05-supersession.spec.ts",
+          "line": 7,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-23T08:01:35.986Z",
+    "duration": 675485.007,
+    "expected": 7,
+    "skipped": 5,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

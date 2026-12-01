@@ -1,0 +1,8 @@
+{
+  "label": "operator-login",
+  "url": "http://operator.localhost:3000/login",
+  "at": "2026-12-01T08:51:50.490Z",
+  "violations": [],
+  "passes": 24,
+  "incomplete": 0
+}

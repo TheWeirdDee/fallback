@@ -1,0 +1,104 @@
+/* Fallback design tokens. One source of truth: every colour pair used for text or control boundaries is
+   re-checked against WCAG 2.2 AA by packages/ui/test/contrast.test.ts. Light theme only (see DECISIONS D-011). */
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #f7f8f5;
+  --color-surface: #ffffff;
+  --color-raised: #ebf1ef;
+  --color-ink: #0d1725;
+  --color-muted: #4b5b66;
+  --color-line: #dde5e2;
+  --color-control: #6b7e78;
+  --color-primary: #166b68;
+  --color-primary-hover: #0f524f;
+  --color-link: #0b5c59;
+  --color-focus: #0b57d0;
+  --color-success: #175c33;
+  --color-success-bg: #e4f2e9;
+  --color-success-line: #2f7d4b;
+  --color-warning: #7a4210;
+  --color-warning-bg: #fbeedc;
+  --color-warning-line: #b45b30;
+  --color-danger: #9f1d31;
+  --color-danger-bg: #fce9ec;
+  --color-danger-line: #b42338;
+  --color-danger-solid: #b42338;
+  --color-info: #1b4a87;
+  --color-info-bg: #e6effa;
+  --color-info-line: #2e64b0;
+
+  /* Night surface: hero, key bands, the failure diagram. Every pairing is checked in test/contrast.test.ts. */
+  --color-night: #0b1522;
+  --color-night-2: #14233a;
+  --color-on-night: #f1f5f4;
+  --color-on-night-muted: #b4c2cb;
+  --color-accent-night: #7fd6ce;
+  --color-accent-night-hover: #a3e4de;
+  --color-focus-night: #8ab4ff;
+  --color-line-night: #5a7088;
+  --color-danger-night: #ffb4bd;
+  --color-success-night: #8fe0ab;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  --shadow-pop: 0 8px 24px rgb(13 23 37 / 0.14), 0 1px 2px rgb(13 23 37 / 0.08);
+
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.125rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.375rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.625rem;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl: 1.375rem;
+  --text-xl--line-height: 1.875rem;
+  --text-2xl: 1.75rem;
+  --text-2xl--line-height: 2.25rem;
+  --text-3xl: 2.25rem;
+  --text-3xl--line-height: 2.75rem;
+
+  --text-4xl: 2.75rem;
+  --text-4xl--line-height: 3.1rem;
+  --text-5xl: 3.5rem;
+  --text-5xl--line-height: 3.75rem;
+  --text-6xl: 4.25rem;
+  --text-6xl--line-height: 4.35rem;
+
+  --animate-spin-slow: spin 1.1s linear infinite;
+}
+
+@layer base {
+  :root { color-scheme: light; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    font-feature-settings: "ss01", "cv11";
+    min-height: 100dvh;
+  }
+  h1, h2, h3 { text-wrap: balance; letter-spacing: -0.01em; }
+  p, li { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; border-radius: 4px; }
+  .on-night :focus-visible { outline-color: var(--color-focus-night); }
+  a { color: var(--color-link); text-decoration-line: underline; text-underline-offset: 3px; }
+  a:hover { text-decoration-thickness: 2px; }
+  ::selection { background: #bfe3df; }
+  /* numerals in evidence and counters must not jitter */
+  .tnum { font-variant-numeric: tabular-nums; }
+  .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+  }
+}
+
+@utility min-target { min-height: 44px; min-width: 44px; }

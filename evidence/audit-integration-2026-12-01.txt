@@ -1,0 +1,59 @@
+
+> fallback@0.1.0 test:integration
+> vitest run tests/integration
+
+
+ RUN  v4.1.12 C:/Users/DELL/Desktop/fallback
+
+node.exe : [vitest-pool]: Failed to terminate forks worker for test files 
+C:/Users/DELL/Desktop/fallback/tests/integration/verify.test.ts. Error: The child process was torn down or never 
+initialized. This is a bug in Vitest.
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([vitest-pool]: ... bug in Vitest.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    at get fork (file:///C:/Users/DELL/Desktop/fallback/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:3196:26)
+    at ForksPoolWorker.off 
+(file:///C:/Users/DELL/Desktop/fallback/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:3145:8)
+    at PoolRunner.stop 
+(file:///C:/Users/DELL/Desktop/fallback/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:3025:16)
+    at Pool.schedule 
+(file:///C:/Users/DELL/Desktop/fallback/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:3551:35)
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files 
+C:/Users/DELL/Desktop/fallback/tests/integration/verify.test.ts.
+ ❯ node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:3532:94
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:3532:5
+
+Caused by: Error: spawn EPERM
+ ❯ ChildProcess.spawn node:internal/child_process:421:11
+ ❯ spawn node:child_process:796:9
+ ❯ fork node:child_process:174:10
+ ❯ ForksPoolWorker.start node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:3151:18
+ ❯ node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:2966:119
+ ❯ Traces.$ node_modules/vitest/dist/chunks/traces.DT5aQ62U.js:142:27
+ ❯ PoolRunner.start node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:2966:23
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:3532:18
+ ❯ Pool.run node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:3490:8
+ ❯ node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:3767:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { errno: -4048, code: 'EPERM', syscall: 'spawn' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  no tests
+      Tests  no tests
+     Errors  1 error
+   Start at  09:42:54
+   Duration  18ms (transform 0ms, setup 0ms, import 0ms, tests 0ms, environment 0ms)
+
+[vitest-pool]: Timeout terminating forks worker for test files 
+C:/Users/DELL/Desktop/fallback/tests/integration/verify.test.ts.

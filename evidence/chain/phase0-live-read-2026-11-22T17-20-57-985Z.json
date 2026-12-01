@@ -1,0 +1,138 @@
+{
+  "schema": "fallback.phase0.live-read/1",
+  "startedAt": "2026-11-22T17:20:48.994Z",
+  "name": "2.2.0.tape",
+  "environment": "X Layer mainnet (live)",
+  "checks": {
+    "rpc": {
+      "https://rpc.xlayer.tech": {
+        "chainId": 196,
+        "code": {
+          "factory": {
+            "address": "0x1f09daefa827f02cbb40967cc91b259763760761",
+            "bytes": 130,
+            "keccak": "0x5cddc08137fc81eb8ba1d37902e77553152c2f639b6bf6f601ecb094e2cae5c8"
+          },
+          "opener": {
+            "address": "0x536add8f30f03b69f6fbf29d425a816a0dc50106",
+            "bytes": 2604,
+            "keccak": "0xf0c334d8d72983af1c38694dac7a1c83348c0c000cbb987467d2aedee06999fd"
+          },
+          "registry": {
+            "address": "0xd6efb7adcc9c83dc4924ad56f6a8e4e969b9adb6",
+            "bytes": 176,
+            "keccak": "0x5e41d8905a1e7ccfc8c297c3a33d08d1712e4876f9c6eefc0e5991409dd38c1d"
+          },
+          "binding": {
+            "address": "0x68809fd2fb343aa57d0aeb7f33defe477c9666f9",
+            "bytes": 176,
+            "keccak": "0x5e41d8905a1e7ccfc8c297c3a33d08d1712e4876f9c6eefc0e5991409dd38c1d"
+          }
+        },
+        "impl": {
+          "0xd6efb7adcc9c83dc4924ad56f6a8e4e969b9adb6": "0xa85c4143d1d4a77f54b8e4ecc9e6d1418afea45f",
+          "0xd6efb7adcc9c83dc4924ad56f6a8e4e969b9adb6:accepted": true,
+          "0x68809fd2fb343aa57d0aeb7f33defe477c9666f9": "0x5ebf29b80789e548907c707530c3c7607c4347df",
+          "0x68809fd2fb343aa57d0aeb7f33defe477c9666f9:accepted": true
+        }
+      },
+      "https://xlayer.drpc.org": {
+        "chainId": 196,
+        "code": {
+          "factory": {
+            "address": "0x1f09daefa827f02cbb40967cc91b259763760761",
+            "bytes": 130,
+            "keccak": "0x5cddc08137fc81eb8ba1d37902e77553152c2f639b6bf6f601ecb094e2cae5c8"
+          },
+          "opener": {
+            "address": "0x536add8f30f03b69f6fbf29d425a816a0dc50106",
+            "bytes": 2604,
+            "keccak": "0xf0c334d8d72983af1c38694dac7a1c83348c0c000cbb987467d2aedee06999fd"
+          },
+          "registry": {
+            "address": "0xd6efb7adcc9c83dc4924ad56f6a8e4e969b9adb6",
+            "bytes": 176,
+            "keccak": "0x5e41d8905a1e7ccfc8c297c3a33d08d1712e4876f9c6eefc0e5991409dd38c1d"
+          },
+          "binding": {
+            "address": "0x68809fd2fb343aa57d0aeb7f33defe477c9666f9",
+            "bytes": 176,
+            "keccak": "0x5e41d8905a1e7ccfc8c297c3a33d08d1712e4876f9c6eefc0e5991409dd38c1d"
+          }
+        },
+        "impl": {
+          "0xd6efb7adcc9c83dc4924ad56f6a8e4e969b9adb6": "0xa85c4143d1d4a77f54b8e4ecc9e6d1418afea45f",
+          "0xd6efb7adcc9c83dc4924ad56f6a8e4e969b9adb6:accepted": true,
+          "0x68809fd2fb343aa57d0aeb7f33defe477c9666f9": "0x5ebf29b80789e548907c707530c3c7607c4347df",
+          "0x68809fd2fb343aa57d0aeb7f33defe477c9666f9:accepted": true
+        }
+      }
+    },
+    "kernel": {
+      "block": "0x490ceea",
+      "status": "ok",
+      "container": "0x25b20d3ea6b207506340eab2eb0f45edc800f6b3",
+      "holder": "0x571d447f4f24688ec35ccf07f1d6993655f6af15",
+      "paidVia": "name",
+      "stores": {
+        "ok": true,
+        "stores": [
+          {
+            "address": "0xd6efb7adcc9c83dc4924ad56f6a8e4e969b9adb6",
+            "impl": "0xa85c4143d1d4a77f54b8e4ecc9e6d1418afea45f",
+            "expected": [
+              "0xa85c4143d1d4a77f54b8e4ecc9e6d1418afea45f"
+            ],
+            "ok": true
+          },
+          {
+            "address": "0x68809fd2fb343aa57d0aeb7f33defe477c9666f9",
+            "impl": "0x5ebf29b80789e548907c707530c3c7607c4347df",
+            "expected": [
+              "0x5ebf29b80789e548907c707530c3c7607c4347df"
+            ],
+            "ok": true
+          }
+        ]
+      },
+      "paths": [
+        "index.html"
+      ],
+      "registry": "0xd6efb7adcc9c83dc4924ad56f6a8e4e969b9adb6",
+      "files": [
+        {
+          "path": "index.html",
+          "size": 26993,
+          "declaredSha": "0xe0f21c08c2ad09d3818d39c802153d33b6931311300d7419228d98da0a8300f0",
+          "kernelSha": "0xe0f21c08c2ad09d3818d39c802153d33b6931311300d7419228d98da0a8300f0",
+          "status": "ok",
+          "verified": true
+        }
+      ],
+      "elapsedMs": 2894
+    },
+    "independent": {
+      "rpc": "https://xlayer.drpc.org",
+      "blockNumber": "76599018",
+      "files": [
+        {
+          "path": "index.html",
+          "onchainSize": 26993,
+          "onchainContentType": "text/html; charset=utf-8",
+          "onchainSha256": "0xe0f21c08c2ad09d3818d39c802153d33b6931311300d7419228d98da0a8300f0",
+          "updatedAt": 1791624483,
+          "chunkCount": 2,
+          "retrievedBytes": 26993,
+          "recomputedSha256": "0xe0f21c08c2ad09d3818d39c802153d33b6931311300d7419228d98da0a8300f0",
+          "sizeMatches": true,
+          "hashMatches": true,
+          "kernelAgrees": true,
+          "rawFile": "evidence/chain/raw/2.2.0.tape-index.html"
+        }
+      ]
+    }
+  },
+  "result": "PASS: published bytes read through two independent code paths; Node SHA-256 equals on-chain digest; size matches",
+  "limits": "READ-ONLY proof against a site published by a third party. It proves the read/verify path, NOT that Fallback published anything.",
+  "finishedAt": "2026-11-22T17:20:57.985Z"
+}

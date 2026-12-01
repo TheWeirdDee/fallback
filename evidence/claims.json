@@ -1,0 +1,20 @@
+{
+  "schema": "fallback.claims/1",
+  "generatedAt": "2026-11-23",
+  "note": "Claim -> evidence mapping. A claim without an artifact must not be made. See docs/product/CLAIMS-AUDIT.md.",
+  "supported": [
+    { "claim": "X Layer chain id 196; SiteRegistry/DomainBinding implementations match the pinned list", "environment": "mainnet (read-only)", "artifacts": ["evidence/chain/phase0-live-read-2026-11-22T17-20-57-985Z.json"] },
+    { "claim": "Real mainnet site bytes independently read and SHA-256 verified (third-party site 2.2.0.tape)", "environment": "mainnet (read-only)", "artifacts": ["evidence/chain/phase0-live-read-2026-11-22T17-20-57-985Z.json", "evidence/chain/raw/2.2.0.tape-index.html"] },
+    { "claim": "Publish -> retrieve -> verify cycle with real X Layer contract bytecode", "environment": "local fork (NOT mainnet)", "artifacts": ["evidence/fork/phase0-fork-cycle-2026-11-22T17-28-23-264Z.json", "evidence/verification/integration-results.json", "evidence/verification/e2e-results.json"] },
+    { "claim": "Verification fails closed on every tested fault", "environment": "local fork + fault proxy", "artifacts": ["evidence/verification/integration-results.json", "evidence/verification/e2e-results.json"] },
+    { "claim": "Unit, integration, E2E, typecheck, lint pass", "environment": "Windows 11, Node 24, desktop Chrome, 2026-11-23", "artifacts": ["evidence/verification/final-run.log", "evidence/verification/unit-results.json", "evidence/verification/integration-results.json", "evidence/verification/e2e-results.json"] },
+    { "claim": "0 axe violations across 45 scans; contrast and overflow checks pass", "environment": "automated only", "artifacts": ["evidence/accessibility/", "evidence/frontend/", "packages/ui/test/contrast.test.ts"] }
+  ],
+  "notClaimed": [
+    "mainnet publication by Fallback",
+    "customer validation / uncoached usability results / signed-mirror comparison",
+    "screen-reader, Firefox, Safari or device testing",
+    "external audit or security grade",
+    "deployment or demo recording"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "label": "operator-not-found-390",
+  "url": "http://operator.localhost:3000/nope",
+  "at": "2026-12-01T09:12:17.710Z",
+  "violations": [],
+  "passes": 19,
+  "incomplete": 0
+}

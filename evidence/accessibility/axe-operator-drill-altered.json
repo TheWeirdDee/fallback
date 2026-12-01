@@ -1,0 +1,8 @@
+{
+  "label": "operator-drill-altered",
+  "url": "http://operator.localhost:3000/app/drill",
+  "at": "2026-12-01T09:13:47.300Z",
+  "violations": [],
+  "passes": 26,
+  "incomplete": 1
+}

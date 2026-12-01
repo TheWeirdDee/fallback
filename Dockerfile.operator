@@ -1,0 +1,17 @@
+# Operator dashboard. Build from the repository root: docker build -f Dockerfile.operator -t fallback-operator .
+# Needs a persistent volume for the SQLite file (FALLBACK_DB_PATH). Not built or run as part of this project's verification.
+FROM node:24-slim AS build
+WORKDIR /app
+COPY package.json package-lock.json* tsconfig.base.json ./
+COPY apps ./apps
+COPY packages ./packages
+RUN npm ci --no-audit --no-fund
+RUN npm run build -w @fallback/operator
+
+FROM node:24-slim
+WORKDIR /app
+ENV NODE_ENV=production
+COPY --from=build /app /app
+USER node
+EXPOSE 3000
+CMD ["npm", "run", "start", "-w", "@fallback/operator"]
