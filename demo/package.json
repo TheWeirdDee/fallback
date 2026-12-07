@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "description": "Remotion demo video for Fallback (X Layer TapeOut Accelerate)",
   "scripts": {
-    "render": "remotion render src/index.ts DemoVideo out/fallback-demo.mp4 --codec=h264",
+    "render": "remotion render src/index.ts DemoVideo out/fallback-demo.mp4 --codec=h264 --port=3123 --concurrency=2",
     "preview": "remotion studio src/index.ts"
   },
   "dependencies": {

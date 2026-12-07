@@ -30,9 +30,11 @@ Prepared 1 December 2026 for the project owner; updated 7 December 2026 after th
 | Innovation | Uses DeWEB as a **continuity layer**, not as primary hosting: a signed, self-verifying recovery link, verified in the visitor's browser against a pinned block by two independent operators, with fail-closed results. | Static sites only. |
 | Ecosystem integration | DeWEB SiteRegistry + TapeOut circuits/containers + TapeKit kernel, with implementation pinning and live fee reads. | FabX, TapeCode and TapeSend are not used. A strong addition would be hosting the recovery portal itself on DeWEB (needs a real static export: audit finding 7). |
 | Product readiness and UX | Complete journey (upload, validate, publish, verify, approve, share, visitor check, sandboxed copy, drill), browser tests on a local fork, accessible public site with motion that respects reduced-motion settings; deployed on Railway with live mainnet reads, and a real mainnet release approved end-to-end. | Publishing still needs a wallet that owns a TapeOut circuit (with an in-app "get a circuit" flow), which is a real barrier for new users. Open audit findings listed in section 4. |
-| Demo video | Recorded: `demo/out/fallback-demo.mp4` (Remotion, 104s, 1080p, Cartesia narration; end-to-end publish→verify→approve→visitor). | Covers problem, core features, target users and business model; built with TapeOut on X Layer. |
+| Demo video | Recorded: `demo/out/fallback-demo-final.mp4` (2:56, 1080p, Cartesia narration). A real screen recording of the app on the local fork stack: sign-in, build check and manifest digest, circuit and live fees, wallet-signed setup, publish with per-transaction progress, independent verification, approval, recovery link, a visitor checking the link and opening the sandboxed copy, and the evidence page. | Shows the process and its evidence rather than describing them; labelled fork test (not X Layer mainnet) in-frame. No funds spent. |
 
 ## 3. Paste-ready project description (edit before submitting)
+
+**Elevator pitch (30 seconds).** When a site, domain or host goes down, teams have no second route and users cannot tell what was actually released. Fallback keeps an approved static build on X Layer through TapeOut DeWEB, and gives the team a recovery link to share in advance. A visitor opens it: their own browser re-reads the release from chain, re-hashes every file against the signed manifest, and only on an exact match opens a sandboxed copy. Anything uncertain is shown as "cannot independently confirm", never as a pass. No wallet, no account, no shared point of failure with the site that broke.
 
 **Fallback: a second way in to your website, verified on X Layer.**
 
@@ -58,4 +60,4 @@ Prepared 1 December 2026 for the project owner; updated 7 December 2026 after th
 2. ~~Mainnet proof~~: done on 7 December 2026 — release `1.0.0` published, verified and approved on X Layer mainnet; recovery link re-verified read-only (`evidence/chain/mainnet/verify-rel_76946110…json`).
 3. ~~License~~: done. MIT (`LICENSE`), so the site says "open source".
 4. ~~Open audit findings~~: done. All twelve findings from `evidence/AUDIT-2026-12-01.md` were addressed on 1 December (`DECISIONS.md` D-022, D-024, D-026).
-5. ~~Demo video~~: done — `demo/out/fallback-demo.mp4`.
+5. ~~Demo video~~: done — `demo/out/fallback-demo-final.mp4` (2:56, real click-through on the fork stack; re-recorded 7 Dec 2026 after the first cut was only a slideshow).

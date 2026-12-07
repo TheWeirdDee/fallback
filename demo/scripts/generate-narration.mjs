@@ -1,6 +1,7 @@
 // Generates per-segment narration audio with Cartesia and writes a durations manifest.
 //   node demo/scripts/generate-narration.mjs
 // Reads CARTESIA_API_KEY from demo/.env (gitignored). Never commits the key.
+import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -15,14 +16,6 @@ const segments = JSON.parse(readFileSync(join(root, 'narration', 'script.json'),
 const outDir = join(root, 'narration');
 mkdirSync(outDir, { recursive: true });
 
-function wavDurationMs(buf) {
-  // WAV header: byteRate at offset 28, data size at 40
-  const byteRate = buf.readUInt32LE(28);
-  const dataSize = buf.readUInt32LE(40);
-  return (dataSize / byteRate) * 1000;
-}
-
-const durations = {};
 for (const seg of segments) {
   const res = await fetch('https://api.cartesia.ai/tts/bytes', {
     method: 'POST',
@@ -41,8 +34,7 @@ for (const seg of segments) {
   const buf = Buffer.from(await res.arrayBuffer());
   const file = join(outDir, `${seg.id}.wav`);
   writeFileSync(file, buf);
-  durations[seg.id] = Math.round(wavDurationMs(buf));
-  console.log(`${seg.id}: ${durations[seg.id]}ms`);
+  console.log(`${seg.id}: ${(buf.length / 88200).toFixed(1)}s (approx, before normalising)`);
 }
-writeFileSync(join(outDir, 'durations.json'), JSON.stringify(durations, null, 2));
-console.log('durations written to narration/durations.json');
+// Cartesia streams WAV with 0xFFFFFFFF chunk sizes; normalise + measure the real durations with ffprobe.
+execFileSync(process.execPath, [join(root, 'scripts', 'normalize-narration.mjs')], { stdio: 'inherit' });

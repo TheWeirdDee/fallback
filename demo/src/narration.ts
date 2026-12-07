@@ -1,25 +1,80 @@
-export interface Segment {
+export interface SceneMeta {
   id: string;
-  durMs: number;
   kicker: string;
   title: string;
   subtitle: string;
-  image?: string;
 }
 
-export const TITLE_MS = 2200;
-export const END_MS = 3200;
-export const PAD_MS = 1100;
+export const TITLE_MS = 2500;
+export const END_MS = 4500;
+export const PAD_MS = 700;
 
-export const SEGMENTS: Segment[] = [
-  { id: '01-hook', durMs: 7760, kicker: 'The problem', title: 'When a website goes down,', subtitle: 'its backups usually go down with it.' },
-  { id: '02-what', durMs: 8400, kicker: 'Fallback', title: 'A second way in.', subtitle: 'A copy of the release you approved, stored on X Layer.', image: 'homepage.png' },
-  { id: '03-validate', durMs: 8560, kicker: 'Publish', title: 'One static build.', subtitle: 'Every file checked. A deterministic SHA-256 manifest.', image: 'dashboard-release.png' },
-  { id: '04-publish', durMs: 6720, kicker: 'Publish', title: 'Your wallet publishes.', subtitle: 'To a TapeOut container on X Layer. Fallback never holds a key.', image: 'dashboard-release.png' },
-  { id: '05-verify', durMs: 8880, kicker: 'Verify independently', title: 'Read back independently.', subtitle: 'Two nodes. One pinned block. Every hash recomputed.', image: 'recovery-mainnet.png' },
-  { id: '06-approve', durMs: 6720, kicker: 'Approve', title: 'Only an exact match is approved.', subtitle: 'Signed by your wallet, bound to this exact release.', image: 'dashboard-release.png' },
-  { id: '07-share', durMs: 7280, kicker: 'Share', title: 'A recovery link, shared in advance.', subtitle: 'It carries the release identity and your signature.', image: 'recovery-mainnet.png' },
-  { id: '08-visitor', durMs: 8640, kicker: 'At the moment it matters', title: 'A visitor opens the link.', subtitle: 'No wallet. No account. Their browser checks every file.', image: 'recovery-match.png' },
-  { id: '09-match', durMs: 5040, kicker: 'The result', title: 'Only a complete match opens the copy.', subtitle: 'In a sandbox with the network closed.', image: 'recovery-match.png' },
-  { id: '10-model', durMs: 9440, kicker: 'The business model', title: 'Self-hosting is free.', subtitle: 'Teams pay for what recurs. You pay only X Layer fees.', image: 'homepage.png' },
+// One entry per step recorded by demo/capture/journey.capture.ts, in order.
+export const SCENES: SceneMeta[] = [
+  {
+    id: '01-signin',
+    kicker: 'Step 1 · Sign in',
+    title: 'The operator signs in with their own wallet',
+    subtitle: 'Fallback never holds a key. The wallet signs; the app checks the signature.',
+  },
+  {
+    id: '02-upload',
+    kicker: 'Step 2 · Choose a build',
+    title: 'A static ZIP is checked before anything is published',
+    subtitle: 'Paths that escape the root, environment files and secret-looking code are rejected. Every kept file is hashed.',
+  },
+  {
+    id: '03-inventory',
+    kicker: 'Step 2 · Build checked',
+    title: 'Five files accepted, with the manifest digest',
+    subtitle: 'A deterministic SHA-256 over the file list identifies this exact release, not a version number you typed.',
+  },
+  {
+    id: '04-circuit',
+    kicker: 'Step 3 · Destination',
+    title: 'The circuit is checked against live chain fees',
+    subtitle: 'Two independent read paths. Nothing is hard-coded, and nothing is spent yet.',
+  },
+  {
+    id: '05-setup',
+    kicker: 'Step 3 · Setup',
+    title: 'The wallet opens and activates the container',
+    subtitle: 'Each transaction is listed as it is sent, then again when the chain mines it.',
+  },
+  {
+    id: '06-publish',
+    kicker: 'Step 3 · Publish',
+    title: 'Files and manifest are written to X Layer',
+    subtitle: 'Independent verification unlocks only after the server observes confirmed chain state.',
+  },
+  {
+    id: '07-verify',
+    kicker: 'Step 4 · Verify independently',
+    title: 'A fresh read at a pinned block, hashes recomputed',
+    subtitle: 'The upload buffer is never used. Two independent nodes have to agree.',
+  },
+  {
+    id: '08-approve',
+    kicker: 'Step 5 · Approve',
+    title: 'Only a complete match can be approved',
+    subtitle: 'The wallet signs a statement bound to this release, this container and this chain.',
+  },
+  {
+    id: '09-share',
+    kicker: 'Step 6 · Share',
+    title: 'A recovery link on a separate origin',
+    subtitle: 'Distribute it before an incident. It carries the release identity and the signature.',
+  },
+  {
+    id: '10-visitor',
+    kicker: 'Visitor · No wallet',
+    title: "The link is checked in the visitor's own browser",
+    subtitle: 'Files are read back from X Layer, hashes compared, and the copy opened in a sandbox with the network closed.',
+  },
+  {
+    id: '11-evidence',
+    kicker: 'Evidence',
+    title: 'Supplied, computed and observed facts are kept apart',
+    subtitle: 'Download the record and re-check the same release independently.',
+  },
 ];

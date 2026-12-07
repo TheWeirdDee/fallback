@@ -16,3 +16,10 @@ demo/out
 demo/public/narration
 demo/narration/*.wav
 demo/narration/durations.json
+# raw screen recordings, posters and the throwaway browser session used only while capturing
+demo/public/walkthrough
+demo/capture/videos
+demo/capture/posters
+demo/capture/check
+demo/capture/operator-state.json
+demo/capture/bars

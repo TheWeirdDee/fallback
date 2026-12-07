@@ -1,7 +1,7 @@
 {
   "label": "operator-release-shared",
-  "url": "http://operator.localhost:3000/app/releases/rel_7c5fccc418844394894e",
-  "at": "2026-12-03T14:31:56.496Z",
+  "url": "http://operator.localhost:3000/app/releases/rel_ab660b6cccf440f0818c",
+  "at": "2026-12-07T18:49:03.735Z",
   "violations": [],
   "passes": 32,
   "incomplete": 1

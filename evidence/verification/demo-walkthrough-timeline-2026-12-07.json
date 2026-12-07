@@ -1,0 +1,57 @@
+[
+  {
+    "id": "01-signin",
+    "videoMs": 16677,
+    "poster": "walkthrough/01-signin.png"
+  },
+  {
+    "id": "02-upload",
+    "videoMs": 16706,
+    "poster": "walkthrough/02-upload.png"
+  },
+  {
+    "id": "03-inventory",
+    "videoMs": 20125,
+    "poster": "walkthrough/03-inventory.png"
+  },
+  {
+    "id": "04-circuit",
+    "videoMs": 13696,
+    "poster": "walkthrough/04-circuit.png"
+  },
+  {
+    "id": "05-setup",
+    "videoMs": 37549,
+    "poster": "walkthrough/05-setup.png"
+  },
+  {
+    "id": "06-publish",
+    "videoMs": 143650,
+    "poster": "walkthrough/06-publish.png"
+  },
+  {
+    "id": "07-verify",
+    "videoMs": 18130,
+    "poster": "walkthrough/07-verify.png"
+  },
+  {
+    "id": "08-approve",
+    "videoMs": 15736,
+    "poster": "walkthrough/08-approve.png"
+  },
+  {
+    "id": "09-share",
+    "videoMs": 13774,
+    "poster": "walkthrough/09-share.png"
+  },
+  {
+    "id": "10-visitor",
+    "videoMs": 19743,
+    "poster": "walkthrough/10-visitor.png"
+  },
+  {
+    "id": "11-evidence",
+    "videoMs": 13108,
+    "poster": "walkthrough/11-evidence.png"
+  }
+]
