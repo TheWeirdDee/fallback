@@ -104,7 +104,7 @@ export default function HomePage() {
           <div className="absolute inset-0 bg-[linear-gradient(to_right,var(--color-hair)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-hair)_1px,transparent_1px)] bg-[size:72px_72px] [mask-image:radial-gradient(ellipse_70%_60%_at_60%_30%,#000_30%,transparent_75%)]" />
           <div className="absolute -top-40 right-[-10%] size-[44rem] rounded-full bg-accent-night/10 blur-[140px]" data-parallax="0.3" />
         </div>
-        <div className={`${wrap} pb-20 pt-12 sm:pt-16 lg:pb-28`}>
+        <div className={`${wrap} pb-14 pt-10 sm:pt-12 lg:pb-20`}>
           <p
             className="inline-flex items-center gap-2 rounded-full border border-hair-strong bg-void-2/80 px-3.5 py-1.5 font-mono text-[0.875rem] uppercase tracking-[0.16em] text-on-night-muted"
             data-reveal
@@ -153,7 +153,7 @@ export default function HomePage() {
       <Marquee />
 
       {/* ====================================================================================== PROBLEM */}
-      <section id="problem" aria-labelledby="problem-h" className="scroll-mt-12 py-16 sm:py-20 lg:py-24">
+      <section id="problem" aria-labelledby="problem-h" className="scroll-mt-12 py-10 sm:py-12 lg:py-14">
         <div className={wrap}>
           <p className={kicker} data-reveal>
             <span className="text-dim">01 /</span> The problem
@@ -180,7 +180,7 @@ export default function HomePage() {
       </section>
 
       {/* ================================================================================= HOW IT WORKS */}
-      <section id="how-it-works" aria-labelledby="how-it-works-h" className="scroll-mt-12 border-t border-hair bg-void-2/60 py-16 sm:py-20 lg:py-24">
+      <section id="how-it-works" aria-labelledby="how-it-works-h" className="scroll-mt-12 border-t border-hair bg-void-2/60 py-10 sm:py-12 lg:py-14">
         <div className={wrap}>
           <SectionHead id="how-it-works" n="02" label="How it works" title="Four steps. Once per release.">
             Publishing, checking and approving are separate on purpose. A published file is not a verified file, and a verified file is not an approved release.
@@ -217,7 +217,7 @@ export default function HomePage() {
       </section>
 
       {/* ================================================================================ VISITOR VIEW */}
-      <section id="visitor" aria-labelledby="visitor-h" className="scroll-mt-12 py-16 sm:py-20 lg:py-24">
+      <section id="visitor" aria-labelledby="visitor-h" className="scroll-mt-12 py-10 sm:py-12 lg:py-14">
         <div className={wrap}>
           <SectionHead id="visitor" n="03" label="What your users see" title="A plain answer, and a copy they can open.">
             No sign-up, no wallet prompt, nothing to install. The page says exactly what it checked and what it found, in one of three outcomes.
@@ -229,7 +229,7 @@ export default function HomePage() {
       </section>
 
       {/* ================================================================================ VERIFICATION */}
-      <section id="verification" aria-labelledby="verification-h" className="scroll-mt-12 border-t border-hair py-16 sm:py-20 lg:py-24">
+      <section id="verification" aria-labelledby="verification-h" className="scroll-mt-12 border-t border-hair py-10 sm:py-12 lg:py-14">
         <div className={wrap}>
           <SectionHead id="verification" n="04" label="Verification" title="What “verified” means. Exactly.">
             Fallback only says “match” when every file matches. It never reports success when it could not finish checking.
@@ -274,7 +274,7 @@ export default function HomePage() {
       </section>
 
       {/* =================================================================================== ECOSYSTEM */}
-      <section id="ecosystem" aria-labelledby="ecosystem-h" className="scroll-mt-12 border-t border-hair bg-void-2/60 py-16 sm:py-20 lg:py-24">
+      <section id="ecosystem" aria-labelledby="ecosystem-h" className="scroll-mt-12 border-t border-hair bg-void-2/60 py-10 sm:py-12 lg:py-14">
         <div className={wrap}>
           <SectionHead id="ecosystem" n="05" label="Built on TapeOut" title="Every byte lives on X Layer, through TapeOut.">
             Fallback is a TapeOut DeWEB application. Your release is published into a TapeOut container you own and read back with the TapeKit kernel, so the recovery portal can verify it without your
@@ -303,7 +303,7 @@ export default function HomePage() {
       </section>
 
       {/* ============================================================================ WHO + USE CASES */}
-      <section id="who" aria-labelledby="who-h" className="scroll-mt-12 py-16 sm:py-20 lg:py-24">
+      <section id="who" aria-labelledby="who-h" className="scroll-mt-12 py-10 sm:py-12 lg:py-14">
         <div className={wrap}>
           <SectionHead id="who" n="06" label="Who it’s for" title="For teams whose users can’t be left at a dead link." />
           <div className="mt-10 lg:mt-12 grid grid-cols-1 gap-16 lg:grid-cols-2 lg:gap-20">
@@ -336,7 +336,7 @@ export default function HomePage() {
       </section>
 
       {/* ===================================================================================== PRICING */}
-      <section id="pricing" aria-labelledby="pricing-h" className="scroll-mt-12 border-t border-hair bg-void-2/60 py-16 sm:py-20 lg:py-24">
+      <section id="pricing" aria-labelledby="pricing-h" className="scroll-mt-12 border-t border-hair bg-void-2/60 py-10 sm:py-12 lg:py-14">
         <div className={wrap}>
           <SectionHead id="pricing" n="07" label="Business model" title="Open source. Paid when we run it for you.">
             The chain’s security properties are not something we can charge for. The work around them is: publishing and checking every release, rehearsing failover, and noticing when the live site
@@ -395,7 +395,7 @@ export default function HomePage() {
       </section>
 
       {/* ====================================================================================== LIMITS */}
-      <section id="limits" aria-labelledby="limits-h" className="scroll-mt-12 py-16 sm:py-20 lg:py-24">
+      <section id="limits" aria-labelledby="limits-h" className="scroll-mt-12 py-10 sm:py-12 lg:py-14">
         <div className={wrap}>
           <SectionHead id="limits" n="08" label="Limits" title="What Fallback can’t do.">
             The honest list, before you rely on it.
@@ -422,7 +422,7 @@ export default function HomePage() {
       </section>
 
       {/* ================================================================================= GET STARTED */}
-      <section id="get-started" aria-labelledby="get-started-h" className="scroll-mt-12 border-t border-hair bg-void-2/60 py-16 sm:py-20 lg:py-24">
+      <section id="get-started" aria-labelledby="get-started-h" className="scroll-mt-12 border-t border-hair bg-void-2/60 py-10 sm:py-12 lg:py-14">
         <div className={wrap}>
           <SectionHead id="get-started" n="09" label="Get started" title="What you need, and what you do.">
             Nothing is published and no funds are spent until you confirm each transaction in your own wallet.
@@ -453,7 +453,7 @@ export default function HomePage() {
       </section>
 
       {/* =================================================================================== FINAL CTA */}
-      <section aria-labelledby="final-h" className="relative isolate overflow-hidden py-20 sm:py-28">
+      <section aria-labelledby="final-h" className="relative isolate overflow-hidden py-16 sm:py-20">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
           <div className="absolute left-1/2 top-1/2 size-[52rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent-night/10 blur-[160px]" />
           <div className="absolute inset-0 bg-[linear-gradient(to_right,var(--color-hair)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-hair)_1px,transparent_1px)] bg-[size:72px_72px] [mask-image:radial-gradient(ellipse_50%_50%_at_50%_50%,#000_20%,transparent_70%)]" />

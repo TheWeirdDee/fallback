@@ -93,7 +93,7 @@ export default function PricingPage() {
           aria-hidden
           className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,var(--color-hair)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-hair)_1px,transparent_1px)] bg-[size:72px_72px] [mask-image:radial-gradient(ellipse_60%_80%_at_20%_0%,#000_20%,transparent_70%)]"
         />
-        <div className={`${wrap} py-20 sm:py-28`}>
+        <div className={`${wrap} py-14 sm:py-20`}>
           <p className={kicker} data-reveal>
             Pricing
           </p>
@@ -108,7 +108,7 @@ export default function PricingPage() {
       </div>
 
       {/* tiers */}
-      <section aria-labelledby="tiers-h" className="py-16 sm:py-20 lg:py-24">
+      <section aria-labelledby="tiers-h" className="py-10 sm:py-12 lg:py-14">
         <div className={wrap}>
           <Head id="tiers" n="01" label="Plans" title="Three ways to run it." />
           <div className="mt-10 lg:mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-3xl border border-hair bg-hair lg:grid-cols-3">
@@ -137,7 +137,7 @@ export default function PricingPage() {
       </section>
 
       {/* target markets */}
-      <section aria-labelledby="markets-h" className="border-t border-hair bg-void-2/60 py-16 sm:py-20 lg:py-24">
+      <section aria-labelledby="markets-h" className="border-t border-hair bg-void-2/60 py-10 sm:py-12 lg:py-14">
         <div className={wrap}>
           <Head id="markets" n="02" label="Who it is for" title="Who pays, and why.">
             The people who feel the problem most, the page they keep reachable, and the reason paying is worth it.
@@ -155,7 +155,7 @@ export default function PricingPage() {
       </section>
 
       {/* why they keep paying */}
-      <section aria-labelledby="recur-h" className="py-16 sm:py-20 lg:py-24">
+      <section aria-labelledby="recur-h" className="py-10 sm:py-12 lg:py-14">
         <div className={wrap}>
           <Head id="recur" n="03" label="The business model" title="Why teams keep paying.">
             The chain's security properties are not something we can charge for. The work around them is, and it repeats.
@@ -180,7 +180,7 @@ export default function PricingPage() {
       </section>
 
       {/* honest pricing + operations */}
-      <section aria-labelledby="honest-h" className="border-t border-hair bg-void-2/60 py-16 sm:py-20 lg:py-24">
+      <section aria-labelledby="honest-h" className="border-t border-hair bg-void-2/60 py-10 sm:py-12 lg:py-14">
         <div className={wrap}>
           <Head id="honest" n="04" label="How it is priced" title="Priced honestly.">
             What is quoted here and what is not, and what it costs to run.
@@ -218,7 +218,7 @@ export default function PricingPage() {
       </section>
 
       {/* status + CTA */}
-      <section aria-labelledby="status-h" className="py-16 sm:py-20 lg:py-24">
+      <section aria-labelledby="status-h" className="py-10 sm:py-12 lg:py-14">
         <div className={wrap}>
           <div className="max-w-4xl">
             <Head id="status" n="05" label="Where this stands" title="Pre-release, and honest about it.">
