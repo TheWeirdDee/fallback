@@ -386,6 +386,11 @@ export default function HomePage() {
             Prices for the planned tiers will be set after pilot interviews; none are invented here. Teams keep paying because the work recurs: every release has to be published, verified and approved
             again, and a failover plan is only worth something if it is rehearsed.
           </p>
+          <p className="mt-6" data-reveal>
+            <Link href="/pricing" className="inline-flex min-h-11 items-center gap-2 text-lg font-semibold text-accent-night no-underline hover:underline">
+              Read the full pricing page, target markets and business model <ArrowRight aria-hidden className="size-5" />
+            </Link>
+          </p>
         </div>
       </section>
 

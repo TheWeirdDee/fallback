@@ -16,7 +16,7 @@ Fallback keeps a separately retrievable copy of the last approved **static** web
 - `packages/tapekit-kernel` — **vendored, unmodified** TapeKit kernel @ `37c617e` (MIT). `npm run check:vendor` verifies hashes. Never edit.
 - `packages/ui` — design tokens (`styles.css`) + shared accessible components.
 - `apps/operator` — dashboard + API + SQLite (`node:sqlite`). Wallet code lives **only here**.
-  - Routes: `/` public homepage, `/how-it-works`, `/disclosures`, `/privacy` (route group `(site)`, no session, no wallet); `/login`; `/app/**` operator workspace (session required). Sign-in is **not** the homepage.
+  - Routes: `/` public homepage, `/how-it-works`, `/pricing`, `/disclosures`, `/privacy` (route group `(site)`, no session, no wallet); `/login`; `/app/**` operator workspace (session required). Sign-in is **not** the homepage.
 - `apps/recovery` — visitor portal + sandboxed viewer. Static build, no DB, no cookies, no wallet code.
 - `tests/integration` (real fork), `tests/e2e` (Playwright, real UI + fork), `evidence/` (real outputs), `scripts/`.
 

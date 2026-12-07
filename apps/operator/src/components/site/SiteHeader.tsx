@@ -8,7 +8,7 @@ const NAV = [
   { href: '/#how-it-works', label: 'How it works' },
   { href: '/#ecosystem', label: 'Built on TapeOut' },
   { href: '/#use-cases', label: 'Use cases' },
-  { href: '/#pricing', label: 'Pricing' },
+  { href: '/pricing', label: 'Pricing' },
 ];
 
 const pill = 'min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 text-[0.95rem] font-semibold no-underline transition-colors';

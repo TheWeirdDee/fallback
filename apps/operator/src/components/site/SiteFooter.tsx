@@ -27,7 +27,7 @@ export function SiteFooter({ recoveryOrigin, environment }: { recoveryOrigin: st
               </Link>
             </li>
             <li>
-              <Link className={link} href="/#pricing">
+              <Link className={link} href="/pricing">
                 Pricing
               </Link>
             </li>
