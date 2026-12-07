@@ -612,6 +612,15 @@ export async function runVerification(id: string, actor: string): Promise<Verifi
       manifestFromChain: null,
     };
   }
+  // Finality is about the PUBLICATION, not the read pin. The verifier pins reads at head-2, which is never behind the
+  // "safe" block on chains whose safe tag lags more than two blocks (X Layer's safe block is ~87 behind head), so the
+  // verifier's own pinnedBlock<=safeBlock check always reads "unconfirmed". Recompute from the release's own transactions.
+  const pubBlocks = txsOf(id)
+    .map((t) => t.block_number)
+    .filter((b): b is string => b != null)
+    .map((b) => Number(BigInt(b)));
+  const latestPub = pubBlocks.length ? Math.max(...pubBlocks) : null;
+  if (ev.safeBlock != null && latestPub != null) ev.finality = latestPub <= ev.safeBlock ? 'safe' : 'unconfirmed';
   tx(d, () => {
     d.prepare('UPDATE verification_runs SET completed_at=?, verdict=?, reasons_json=?, evidence_json=? WHERE id=?').run(
       nowMs(),
@@ -666,8 +675,13 @@ export function approvalBlockersFor(id: string): string[] {
   if (facts && rel.environment === 'mainnet') {
     const ev = JSON.parse(run!.evidence_json!) as VerificationEvidence;
     if (ev.finality !== 'safe') {
+      const blocks = txsOf(id)
+        .map((t) => t.block_number)
+        .filter((b): b is string => b != null)
+        .map((b) => Number(BigInt(b)));
+      const latestPub = blocks.length ? Math.max(...blocks) : null;
       blockers.push(
-        `Verification passed at block ${ev.pinnedBlock ?? 'unknown'}, but that block is not yet "safe" (safe block was ${ev.safeBlock ?? 'unknown'} when checked). X Layer can still rewrite its newest blocks, so approval waits until the verified block moves behind the safe block — usually a few minutes. Re-verify to check again.`,
+        `The release's files were published at block ${latestPub ?? 'unknown'}, which is not yet behind the "safe" block ${ev.safeBlock ?? 'unknown'} (X Layer can still rewrite its newest blocks). Approval waits for finality — usually a few minutes. Re-verify to check again.`,
       );
     }
   }
