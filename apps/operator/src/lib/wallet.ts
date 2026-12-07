@@ -21,6 +21,15 @@ export class WalletError extends Error {
 }
 
 export const X_LAYER_CHAIN_ID = 196;
+const X_LAYER_CHAIN_HEX = '0x' + X_LAYER_CHAIN_ID.toString(16);
+/** EIP-3085 parameters so the wallet can add X Layer when it is not already in the wallet's network list. */
+const X_LAYER_NETWORK = {
+  chainId: X_LAYER_CHAIN_HEX,
+  chainName: 'X Layer',
+  nativeCurrency: { name: 'OKB', symbol: 'OKB', decimals: 18 },
+  rpcUrls: ['https://rpc.xlayer.tech'],
+  blockExplorerUrls: ['https://www.oklink.com/x-layer'],
+};
 
 export function provider(): Eip1193 {
   const p = typeof window === 'undefined' ? undefined : window.ethereum;
@@ -40,6 +49,7 @@ export async function connect(): Promise<{ address: `0x${string}`; chainId: numb
     const accounts = (await p.request({ method: 'eth_requestAccounts' })) as string[];
     const chainId = Number(BigInt((await p.request({ method: 'eth_chainId' })) as string));
     if (!accounts[0]) throw new WalletError('FAILED', 'The wallet returned no account.');
+    await ensureXLayer();
     return { address: accounts[0] as `0x${string}`, chainId };
   } catch (e) {
     throw e instanceof WalletError ? e : normalize(e);
@@ -51,10 +61,23 @@ export async function ensureXLayer(): Promise<void> {
   const id = Number(BigInt((await p.request({ method: 'eth_chainId' })) as string));
   if (id === X_LAYER_CHAIN_ID) return;
   try {
-    await p.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: '0x' + X_LAYER_CHAIN_ID.toString(16) }] });
+    await p.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: X_LAYER_CHAIN_HEX }] });
   } catch (e) {
+    const code = (e as { code?: number }).code;
+    // The wallet does not know X Layer yet (EIP-3085 "unrecognized chain"): add it, then the wallet switches to it.
+    if (code === 4902) {
+      try {
+        await p.request({ method: 'wallet_addEthereumChain', params: [X_LAYER_NETWORK] });
+      } catch (addErr) {
+        void addErr;
+        throw new WalletError('WRONG_CHAIN', `Add X Layer (chain ${X_LAYER_CHAIN_ID}, RPC https://rpc.xlayer.tech) to your wallet, then try again.`);
+      }
+      return;
+    }
+    if (code === 4001) {
+      throw new WalletError('WRONG_CHAIN', `Your wallet is on chain ${id}. Approve the switch to X Layer (chain ${X_LAYER_CHAIN_ID}) to continue.`);
+    }
     throw new WalletError('WRONG_CHAIN', `Your wallet is on chain ${id}. Switch it to X Layer (chain ${X_LAYER_CHAIN_ID}) and try again.`);
-    void e;
   }
 }
 
