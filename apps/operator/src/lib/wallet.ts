@@ -49,7 +49,6 @@ export async function connect(): Promise<{ address: `0x${string}`; chainId: numb
     const accounts = (await p.request({ method: 'eth_requestAccounts' })) as string[];
     const chainId = Number(BigInt((await p.request({ method: 'eth_chainId' })) as string));
     if (!accounts[0]) throw new WalletError('FAILED', 'The wallet returned no account.');
-    await ensureXLayer();
     return { address: accounts[0] as `0x${string}`, chainId };
   } catch (e) {
     throw e instanceof WalletError ? e : normalize(e);
