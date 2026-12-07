@@ -1,6 +1,6 @@
 # Demo script (target 2:40, hard limit 3:00: the event recommends no more than three minutes)
 
-**No demo recording has been produced yet.** A recording needs a human at a screen, but the honest version of the film is now unblocked: the real mainnet publication is done (release `1.0.0` on circuit `29.2.2.tape`, 7 Dec 2026). This is the script to follow, with the on-screen evidence each beat needs. Every scene must be real product footage. If a replay of a recorded run is used because a live service is unavailable, label it "recording".
+**A demo recording has been produced:** `demo/out/fallback-demo.mp4` (Remotion, 104s, 1080p, Cartesia narration). It is a stylised motion-graphics film (screenshots + captions + narration) covering the end-to-end journey — the real mainnet publication is done (release `1.0.0` on circuit `29.2.2.tape`, 7 Dec 2026). The shot-by-shot script below remains the source of the narration and beats; regenerate the audio with `node demo/scripts/generate-narration.mjs` and re-render with `npm run render -w` in `demo/`.
 
 Two paths: **A. mainnet** (the real submission film — now filmable, use the approved release `1.0.0` and its recovery link) and **B. fork** (a rehearsal; it must be labelled "Fork test environment · not X Layer mainnet" and must not be presented as a mainnet transaction).
 

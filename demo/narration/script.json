@@ -1,0 +1,12 @@
+[
+  { "id": "01-hook", "text": "When a website goes down, its backups usually go down with it. Same host. Same account. Same pipeline." },
+  { "id": "02-what", "text": "Fallback is a second way in. A copy of the release you approved, stored on X Layer, that opens even when your own site does not." },
+  { "id": "03-validate", "text": "You start with a static build. Fallback checks every path and file, then writes a deterministic SHA-256 manifest." },
+  { "id": "04-publish", "text": "Your wallet publishes the files into a TapeOut container on X Layer. Fallback never holds a key." },
+  { "id": "05-verify", "text": "Then a separate reader pulls everything back, through two independent nodes, at one pinned block. And recomputes every hash." },
+  { "id": "06-approve", "text": "Only a fresh, exact match can be approved. Signed by your wallet, bound to this exact release." },
+  { "id": "07-share", "text": "The result is a recovery link. It carries the release identity and your signature. Share it before anything breaks." },
+  { "id": "08-visitor", "text": "When the site is down, a visitor opens the link. No wallet. No account. Their browser checks every file against X Layer." },
+  { "id": "09-match", "text": "Only a complete match opens the copy, in a sandbox with the network closed." },
+  { "id": "10-model", "text": "It is a static copy. A match proves the bytes are yours, not that the code is safe. Self-hosting is free. Teams pay for what recurs." }
+]

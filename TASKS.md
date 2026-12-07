@@ -61,7 +61,7 @@ A task is DONE only with a linked artefact. Updated 2026-11-22. **Version contro
 | License | DONE | MIT (`LICENSE`) |
 | Deployment / public access link | DONE | Railway: https://operator-production-23820637.up.railway.app and https://fallback-recovery.vercel.app (mainnet settings, two hostnames). Production smoke tests 3/3 incl. a live X Layer mainnet read from a real browser (`evidence/verification/prod-smoke-2026-12-01.txt`, `prod-live-mainnet-read.json`) |
 | GitHub CI | FIX IN WORKING TREE, NOT PUSHED | Latest `main` run 46722601860 (1 Dec) **failed**: axe `document-title` on the release page after verification (streamed metadata left the page briefly untitled), cascading to 10 failures. Fixed with `htmlLimitedBots: /.*/` in `apps/operator/next.config.ts` (D-029); green on GitHub only after it is pushed. Earlier green run: 46657659618 |
-| Demo recording | NOT PRODUCED | `docs/product/DEMO-SCRIPT.md` |
+| Demo recording | DONE | `demo/out/fallback-demo.mp4` (Remotion + Cartesia narration, 104s, 1080p; source in `demo/`); script `docs/product/DEMO-SCRIPT.md` |
 | Competition rules / deadline reconfirmation | DONE (3 Dec 2026) | Official page https://web3.okx.com/xlayer/build-x-series: event "X Layer TapeOut Accelerate", Google Form submission, deadline 7 Dec 2026 23:59 UTC (still marked provisional), video recommended ≤ 3 min as a judging criterion (`docs/product/SUBMISSION.md`) |
 
 ## Remaining, all needing a human

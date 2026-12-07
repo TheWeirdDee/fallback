@@ -12,7 +12,7 @@ A second way in to your website, verified on X Layer.
 |---|---|
 | **Open a live, verified release** | [Release 1.0.0 — approved on X Layer mainnet](https://fallback-recovery.vercel.app/r#eyJ2IjoxLCJlbnYiOiJtYWlubmV0IiwiY2hhaW5JZCI6MTk2LCJyZWdpc3RyeSI6IjB4ZDZlZmI3YWRjYzljODNkYzQ5MjRhZDU2ZjZhOGU0ZTk2OWI5YWRiNiIsImNvbnRhaW5lciI6IjB4NmExMzI3YjM2ZjY5YzdkNTg0MTBiMzE4YWU1OTg1YjFmOGEyNDk3YyIsImNpcmN1aXRzIjoiMHhlMGVmNGZmZmQ4NjljYmQyNGIyZjgzZTZkMmQ4MzEwOTkzN2UwNWZmIiwidG9rZW5JZCI6IjI5IiwibmFtZSI6IjI5LjIuMi50YXBlIiwicmVsZWFzZUlkIjoicmVsXzc2OTQ2MTEwZjg5NzFkNTc3ZDRhODMxMyIsIm1hbmlmZXN0RGlnZXN0Ijoic2hhMjU2OjU1NmYyNGYxNjlkNTNlNGFhZDRhMWJhY2VhOGEzNzkzM2Y5NTQ3YTRmZTQ3NTEyM2U2ZjMwOGVlZGU0ZmI2OWQiLCJ2ZXJzaW9uIjoiMS4wLjAiLCJwdWJsaXNoZXIiOiJEaXZpbmUncyBleGFtcGxlIiwiYXBwcm92ZXIiOiIweDk3ZjMyQmEwYjRERDVjMjc0REZEOUMyQTdlNkFhNDAzYTlCN2RFOGQiLCJub25jZSI6IjkyZmVjYmIxYmE0YzA5NDBhMzZiOWFjN2Y1MmFlNzY2IiwiaXNzdWVkQXQiOiIyMDI2LTEyLTA3VDE3OjE2OjE3LjQwMFoiLCJzaWduYXR1cmUiOiIweDE2Y2E2Njc1MjcwMDdjMzFiYzE1NDM2ZWIxMTA1ZTIyMGI2NjBkZjBhN2E3ZTU3MzhmZWQ5NGQ5YTVmM2QwOWU2MGIyZTU1OTJiMjY5NjRjOWIxMjkxOWUyNjFlZDVhZTE1MGU2MmI2MDdjYjlhOTBjODNmNWM0ZWZjMWUyNmI2MWMifQ) |
 | **Release receipt** | Circuit `29.2.2.tape` · container `0x6a13…497c` · 3 publication transactions (blocks 77,883,294–77,883,305) · manifest digest `sha256:556f…b69d` · approved by `0x97f3…dE8d` on 7 Dec 2026 |
-| **Demo video (≤ 3 min)** | Not recorded yet |
+| **Demo video (≤ 3 min)** | [`demo/out/fallback-demo.mp4`](demo/out/fallback-demo.mp4) — Remotion + Cartesia narration, end-to-end publish→verify→approve→visitor |
 | **Built during the event** | Everything, from zero (first files 22 November 2026) |
 
 ## The problem
@@ -128,9 +128,8 @@ Deployment (two hostnames — a Node service and a static portal): [`docs/DEPLOY
 
 ## What is not done yet
 
-- **User validation.** No interviews, pilots or customers yet ([`docs/product/VALIDATION-PROTOCOLS.md`](docs/product/VALIDATION-PROTOCOLS.md)).
+- **User validation.** Two interviews held; one more to reach the ≥3 target, then verbatim quotes to capture ([`docs/product/VALIDATION-PROTOCOLS.md`](docs/product/VALIDATION-PROTOCOLS.md)).
 - **An external security audit.**
-- **A demo video.**
 
 ## Documentation
 

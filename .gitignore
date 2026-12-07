@@ -10,3 +10,9 @@ apps/recovery/out
 *.tsbuildinfo
 FALLBACK_AGENT_HANDOFF_PACKAGE.zip
 .vercel
+# demo video (Remotion): generated artifacts and the secret key are never committed
+demo/node_modules
+demo/out
+demo/public/narration
+demo/narration/*.wav
+demo/narration/durations.json
