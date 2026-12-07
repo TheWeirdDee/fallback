@@ -1,0 +1,41 @@
+
+> fallback@0.1.0 check
+> npm run typecheck && npm run lint && npm run test:unit
+
+
+> fallback@0.1.0 typecheck
+> tsc -p packages/core/tsconfig.json --noEmit && tsc -p packages/chain/tsconfig.json --noEmit && tsc -p packages/ui/tsconfig.json --noEmit && npm run typecheck -w @fallback/operator && npm run typecheck -w @fallback/recovery
+
+
+> @fallback/operator@0.1.0 typecheck
+> tsc --noEmit
+
+
+> @fallback/recovery@0.1.0 typecheck
+> tsc --noEmit
+
+
+> fallback@0.1.0 lint
+> eslint "packages/*/{src,test}/**/*.{ts,tsx}" "apps/*/src/**/*.{ts,tsx}" "tests/**/*.ts" && prettier --check "packages/*/{src,test}/**/*.{ts,tsx}" "apps/*/src/**/*.{ts,tsx}" "tests/**/*.ts" "*.ts" "*.mjs" --log-level warn
+
+
+> fallback@0.1.0 test:unit
+> vitest run packages tests/unit
+
+
+ RUN  v4.1.12 C:/Users/DELL/Desktop/fallback
+
+node.exe : (node:18568) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:18568) Ex...nge at any time:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ Test Files  8 passed (8)
+      Tests  219 passed (219)
+   Start at  22:09:53
+   Duration  4.36s (transform 1.71s, setup 0ms, import 10.40s, tests 1.05s, environment 4ms)
+

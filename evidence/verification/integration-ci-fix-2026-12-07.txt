@@ -1,0 +1,13 @@
+
+> fallback@0.1.0 test:integration
+> vitest run tests/integration --no-file-parallelism
+
+
+ RUN  v4.1.12 C:/Users/DELL/Desktop/fallback
+
+
+ Test Files  2 passed (2)
+      Tests  23 passed (23)
+   Start at  22:08:59
+   Duration  293.92s (transform 498ms, setup 0ms, import 5.05s, tests 288.27s, environment 0ms)
+

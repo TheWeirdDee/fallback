@@ -1,8 +1,8 @@
 # TASKS
 
 ## 2026-12-07 CI fork lifecycle repair
-- DONE (implementation): serialize integration files sharing FORK_PORT and await owned Anvil exit during teardown. Typecheck, lint and 219 unit tests passed.
-- IN PROGRESS: confirm fork integration and GitHub CI after the fix; no new integration/E2E pass claimed. Evidence: `evidence/verification/ci-fork-lifecycle-fix-2026-12-07.md`, `evidence/verification/ci-47917812604-failure.txt`.
+- DONE (implementation and local validation): serialize integration files sharing FORK_PORT and await owned Anvil exit during teardown. Typecheck, lint, 219 unit tests and 23 local fork integration tests passed.
+- DONE (GitHub integration): run 47920419312 passed the check job and integration step. E2E remains in progress; no new E2E pass claimed. Evidence: `evidence/verification/ci-fork-lifecycle-fix-2026-12-07.md`, `evidence/verification/ci-47920419312-status.json`.
 
 Status legend: `NOT IMPLEMENTED` · `IN PROGRESS` · `DONE (evidence)` · `WAITING_FOR_HUMAN` · `BLOCKED`.
 A task is DONE only with a linked artefact. Updated 2026-11-22. **Version control: none, by explicit owner rule (never commit/push; no `git init`).**
