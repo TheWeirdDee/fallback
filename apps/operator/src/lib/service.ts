@@ -665,7 +665,11 @@ export function approvalBlockersFor(id: string): string[] {
   );
   if (facts && rel.environment === 'mainnet') {
     const ev = JSON.parse(run!.evidence_json!) as VerificationEvidence;
-    if (ev.finality !== 'safe') blockers.push('On mainnet the verified block must have reached the chain’s "safe" level (X Layer’s latest blocks can still be rewritten). Re-verify in a few minutes.');
+    if (ev.finality !== 'safe') {
+      blockers.push(
+        `Verification passed at block ${ev.pinnedBlock ?? 'unknown'}, but that block is not yet "safe" (safe block was ${ev.safeBlock ?? 'unknown'} when checked). X Layer can still rewrite its newest blocks, so approval waits until the verified block moves behind the safe block — usually a few minutes. Re-verify to check again.`,
+      );
+    }
   }
   return blockers;
 }

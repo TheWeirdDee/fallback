@@ -23,8 +23,24 @@ export function ApprovePanel({
 }) {
   const router = useRouter();
   const [busy, setBusy] = React.useState(false);
+  const [reverifying, setReverifying] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
   const [msg, setMsg] = React.useState('');
+
+  async function reverify() {
+    setReverifying(true);
+    setError(null);
+    try {
+      const r = await fetch(`/api/releases/${releaseId}/verify`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' });
+      const j = (await r.json()) as { error?: { message: string } };
+      if (!r.ok) throw new Error(j.error?.message ?? 'Verification could not start.');
+      router.refresh();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Verification failed to run.');
+    } finally {
+      setReverifying(false);
+    }
+  }
 
   async function approve() {
     setBusy(true);
@@ -66,11 +82,16 @@ export function ApprovePanel({
         ) : null}
         {!enabled ? (
           <Callout tone="warning" role="status" title="Approval is not available yet">
-            <ul className="list-disc pl-5">
+            <ul className="list-disc space-y-1 pl-5">
               {blockers.map((b, i) => (
                 <li key={i}>{b}</li>
               ))}
             </ul>
+            <div className="mt-4">
+              <Button variant="secondary" onClick={reverify} loading={reverifying} disabled={busy}>
+                Re-verify now
+              </Button>
+            </div>
           </Callout>
         ) : (
           <Callout tone="success" role="status" title="Verification succeeded: this release can be approved">
