@@ -1,0 +1,150 @@
+{
+  "link": {
+    "v": 1,
+    "env": "mainnet",
+    "chainId": 196,
+    "registry": "0xd6efb7adcc9c83dc4924ad56f6a8e4e969b9adb6",
+    "container": "0x6a1327b36f69c7d58410b318ae5985b1f8a2497c",
+    "circuits": "0xe0ef4fffd869cbd24b2f83e6d2d83109937e05ff",
+    "tokenId": "29",
+    "name": "29.2.2.tape",
+    "releaseId": "rel_76946110f8971d577d4a8313",
+    "manifestDigest": "sha256:556f24f169d53e4aad4a1bacea8a37933f9547a4fe475123e6f308eede4fb69d",
+    "version": "1.0.0",
+    "publisher": "Divine's example",
+    "approver": "0x97f32Ba0b4DD5c274DFD9C2A7e6Aa403a9B7dE8d",
+    "nonce": "92fecbb1ba4c0940a36b9ac7f52ae766",
+    "issuedAt": "2026-12-07T17:16:17.400Z",
+    "signature": "0x16ca667527007c31bc15436eb1105e220b660df0a7a7e5738fed94d9a5f3d09e60b2e5592b26964c9b12919e261ed5ae150e62b607cb9a90c83f5c4efc1e26b61c"
+  },
+  "evidence": {
+    "schema": "fallback.verification/1",
+    "environment": "mainnet",
+    "environmentLabel": "X Layer mainnet",
+    "chainId": 196,
+    "startedAt": "2026-12-07T17:22:54.297Z",
+    "completedAt": "2026-12-07T17:23:00.768Z",
+    "durationMs": 6471,
+    "independent": true,
+    "readPath": "TapeKit kernel @37c617e (>=2 operators agree, pinned block, implementation pin) + core SHA-256 recompute + viem eth_call cross-check",
+    "nodes": [
+      {
+        "url": "https://rpc.xlayer.tech",
+        "operator": "rpc.xlayer.tech",
+        "chainId": 196,
+        "ok": true,
+        "excluded": false
+      },
+      {
+        "url": "https://xlayer.drpc.org",
+        "operator": "xlayer.drpc.org",
+        "chainId": 196,
+        "ok": true,
+        "excluded": false
+      }
+    ],
+    "pinnedBlock": 77895137,
+    "safeBlock": 77895014,
+    "finality": "unconfirmed",
+    "identity": {
+      "name": "29.2.2.tape",
+      "container": "0x6a1327b36f69c7d58410b318ae5985b1f8a2497c",
+      "circuits": "0xe0ef4fffd869cbd24b2f83e6d2d83109937e05ff",
+      "tokenId": "29",
+      "registry": "0xd6efb7adcc9c83dc4924ad56f6a8e4e969b9adb6",
+      "holder": "0x97f32ba0b4dd5c274dfd9c2a7e6aa403a9b7de8d",
+      "opened": true,
+      "activated": true,
+      "paidVia": "name",
+      "paidUntil": "1799244292"
+    },
+    "implementations": {
+      "registry": {
+        "proxy": "0xd6efb7adcc9c83dc4924ad56f6a8e4e969b9adb6",
+        "observed": "0xa85c4143d1d4a77f54b8e4ecc9e6d1418afea45f",
+        "accepted": [
+          "0xa85c4143d1d4a77f54b8e4ecc9e6d1418afea45f"
+        ],
+        "ok": true
+      },
+      "binding": {
+        "proxy": "0x68809fd2fb343aa57d0aeb7f33defe477c9666f9",
+        "observed": "0x5ebf29b80789e548907c707530c3c7607c4347df",
+        "accepted": [
+          "0x5ebf29b80789e548907c707530c3c7607c4347df"
+        ],
+        "ok": true
+      },
+      "factory": {
+        "observed": "0x336e9f0f4c3fee7c8c803377e4dea00293f4ae2a",
+        "upstreamPinned": "0xb41c1e7602eb5734be2430b72178ccb814a5293d",
+        "drift": true
+      }
+    },
+    "verdict": "MATCH",
+    "reasons": [],
+    "messages": [
+      "All 1 files match the recorded manifest."
+    ],
+    "manifest": {
+      "expectedDigest": "sha256:556f24f169d53e4aad4a1bacea8a37933f9547a4fe475123e6f308eede4fb69d",
+      "observedDigest": "sha256:556f24f169d53e4aad4a1bacea8a37933f9547a4fe475123e6f308eede4fb69d",
+      "digestMatches": true,
+      "fallbackPath": {
+        "expected": "index.html",
+        "observed": "index.html",
+        "matches": true
+      }
+    },
+    "compare": {
+      "verdict": "MATCH",
+      "files": [
+        {
+          "path": "index.html",
+          "expectedSha256": "0xdb3023da91925bfe76c661902b56ab0733e4d56ac1caa2fae8bbe286a82baec5",
+          "expectedSize": 4128,
+          "observedSha256": "0xdb3023da91925bfe76c661902b56ab0733e4d56ac1caa2fae8bbe286a82baec5",
+          "observedSize": 4128,
+          "verdict": "MATCH"
+        }
+      ],
+      "counts": {
+        "MATCH": 1,
+        "HASH_MISMATCH": 0,
+        "SIZE_MISMATCH": 0,
+        "MISSING": 0,
+        "UNEXPECTED": 0,
+        "INCOMPLETE": 0,
+        "NO_ONCHAIN_HASH": 0,
+        "UNREADABLE": 0
+      },
+      "verifiedFiles": 1,
+      "expectedFiles": 1,
+      "summary": "All 1 files match the recorded manifest."
+    },
+    "observedPaths": [
+      "index.html",
+      ".fallback/manifest.json"
+    ],
+    "crossCheck": {
+      "performed": true,
+      "agrees": true
+    },
+    "manifestFromChain": {
+      "schema": "fallback.manifest/1",
+      "chainId": 196,
+      "appVersion": "1.0.0",
+      "sourceCommit": null,
+      "entryPath": "index.html",
+      "fallbackPath": "index.html",
+      "files": [
+        {
+          "path": "index.html",
+          "size": 4128,
+          "sha256": "0xdb3023da91925bfe76c661902b56ab0733e4d56ac1caa2fae8bbe286a82baec5",
+          "contentType": "text/html; charset=utf-8"
+        }
+      ]
+    }
+  }
+}

@@ -210,6 +210,7 @@ Deployment (two hostnames: a Node service with a persistent volume, and a static
 | [`docs/architecture/MANIFEST-AND-TRUST.md`](docs/architecture/MANIFEST-AND-TRUST.md) | Manifest format and trust model |
 | [`docs/security/THREAT-MODEL.md`](docs/security/THREAT-MODEL.md) | Threats and mitigations |
 | [`docs/frontend/DESIGN-SYSTEM.md`](docs/frontend/DESIGN-SYSTEM.md) | Tokens, type, motion |
+| [`docs/ERROR-CODES.md`](docs/ERROR-CODES.md) | Operator error codes and what they mean |
 | [`docs/product/SUBMISSION.md`](docs/product/SUBMISSION.md) | Hackathon submission notes |
 | [`DECISIONS.md`](DECISIONS.md) | Every design decision, with evidence |
 | [`TASKS.md`](TASKS.md) | What is built and its quality gates |
