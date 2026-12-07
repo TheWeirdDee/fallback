@@ -217,11 +217,76 @@ export default function PricingPage() {
         </div>
       </section>
 
+      {/* chain cost breakdown */}
+      <section aria-labelledby="cost-h" className="border-t border-hair py-10 sm:py-12 lg:py-14">
+        <div className={wrap}>
+          <Head id="cost" n="05" label="The real cost" title="Where your OKB actually goes.">
+            There are two separate costs: Fallback (free) and the chain (TapeOut + X Layer fees). None of the chain money touches Fallback — Fallback deploys no contracts and takes no cut.
+          </Head>
+
+          <div className="mt-10 lg:mt-12 overflow-hidden rounded-3xl border border-hair">
+            <div className="grid grid-cols-1 gap-px bg-hair md:grid-cols-2">
+              <div className="bg-void p-8 sm:p-10">
+                <h3 className="font-display text-xl font-semibold tracking-tight text-on-night">One time, to set up your first release</h3>
+                <ul className="mt-5 divide-y divide-hair border-y border-hair">
+                  {[
+                    ['Mint the transistor', '≈ 0.011 OKB', 'TapeOut transistor contract'],
+                    ['Tape out your circuit', '≈ 0.001 OKB', 'TapeOut circuits contract'],
+                    ['Open the container', '≈ 0.08 OKB', 'TapeOut container-opener contract — the on-chain storage account that holds your site'],
+                    ['Publish the files (gas)', '≈ 0.0001 OKB', 'X Layer network (validators)'],
+                  ].map(([what, amt, to]) => (
+                    <li key={what} className="flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                      <span className="font-medium text-on-night">{what}</span>
+                      <span className="text-right">
+                        <span className="tnum font-semibold text-on-night">{amt}</span>
+                        <span className="block text-sm text-on-night-muted">{to}</span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-4 text-sm text-on-night-muted">
+                  Together roughly <strong className="text-on-night">0.09 OKB</strong> — a few dollars at current prices — for the first release.
+                </p>
+              </div>
+
+              <div className="bg-void p-8 sm:p-10">
+                <h3 className="font-display text-xl font-semibold tracking-tight text-on-night">Recurring, per release and per month</h3>
+                <ul className="mt-5 divide-y divide-hair border-y border-hair">
+                  {[
+                    ['Re-publish a release (gas)', '≈ 0.0001 OKB', 'X Layer network — every time you publish'],
+                    ['Name activation', '0 OKB today', 'TapeOut DomainBinding contract — a monthly fee the owner can change'],
+                  ].map(([what, amt, to]) => (
+                    <li key={what} className="flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                      <span className="font-medium text-on-night">{what}</span>
+                      <span className="text-right">
+                        <span className="tnum font-semibold text-on-night">{amt}</span>
+                        <span className="block text-sm text-on-night-muted">{to}</span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-4 text-sm text-on-night-muted">
+                  The activation fee is <strong className="text-on-night">0 OKB right now</strong>, but it is set by the TapeOut owner and can change — which is exactly why the dashboard reads it live
+                  before you sign, and why it is shown as a line item, not a hidden surprise.
+                </p>
+              </div>
+            </div>
+
+            <div className="border-t border-hair bg-void-2/60 p-6 sm:p-8">
+              <p className="text-[0.95rem] leading-relaxed text-on-night-muted">
+                Amounts above are a <strong className="text-on-night">recent snapshot</strong>, not a quote. The TapeOut contracts and the network set their own prices, so the dashboard always reads
+                the live fees at the moment you sign and shows every transaction, its recipient and its cost before you approve. Nothing is charged by Fallback.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* status + CTA */}
       <section aria-labelledby="status-h" className="py-10 sm:py-12 lg:py-14">
         <div className={wrap}>
           <div className="max-w-4xl">
-            <Head id="status" n="05" label="Where this stands" title="Pre-release, and honest about it.">
+            <Head id="status" n="06" label="Where this stands" title="Pre-release, and honest about it.">
               Fallback has no customers or case studies to point to, and no revenue has been booked. The pricing above is a plan, not traction. The deployed recovery portal reads X Layer mainnet live;
               publishing has been tested end to end on a local copy of X Layer with the real TapeOut contracts, and the first mainnet publication is still pending.
             </Head>
