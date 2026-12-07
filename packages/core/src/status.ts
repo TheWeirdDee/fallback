@@ -1,5 +1,5 @@
 // Single source of truth for status wording (PRD 5.7). UI code renders these; it never invents status text.
-// Banned unqualified words are enforced by test/copy.test.ts across every string produced here and in the apps.
+// Banned unqualified words are enforced by packages/core/test/release.test.ts across every string produced here and in the apps.
 import type { Verdict } from './compare.ts';
 
 export type OverallResult = Verdict | 'UNREACHABLE' | 'INCONCLUSIVE';

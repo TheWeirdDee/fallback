@@ -1,4 +1,4 @@
-# Demo script (target 2:00–2:30)
+# Demo script (target 2:40, hard limit 3:00: the event recommends no more than three minutes)
 
 **No demo recording has been produced.** A recording needs a human at a screen, and the honest version of the film needs the real mainnet publication in `MANUAL_ACTION_REQUIRED.md`. This is the script to follow, with the on-screen evidence each beat needs. Every scene must be real product footage. If a replay of a recorded run is used because a live service is unavailable, label it "recording".
 
@@ -6,14 +6,15 @@ Two paths: **A. mainnet** (the real submission film) and **B. fork** (a rehearsa
 
 | Time | Beat | Show (real UI) | Say |
 |---|---|---|---|
-| 0:00–0:12 | Person and moment | A release engineer with a static build ready (`tests/fixtures/sites/harbor-demo` zipped, or the team's real `dist/`). | "Your site is down or serving files you did not release. You need somewhere independent to send people." |
+| 0:00–0:12 | Person and moment | A protocol team's **incident page** (a small static page: "what happened, which contract is real, how to withdraw safely") ready to publish. | "Your site is down or serving files you did not release. Your users need instructions they can check, from somewhere your host can't touch." |
 | 0:12–0:30 | Select and validate | Operator dashboard → New release → drop the .zip → inventory, accepted files, manifest digest under technical details. | "Fallback checks every path and file type and builds a deterministic manifest of SHA-256 hashes." |
 | 0:30–0:55 | Publish | Check circuit → live fees → review plan dialog → wallet confirmations → per-transaction progress "sent, waiting to be mined" → mined. | "Your wallet signs; Fallback never holds a key. Nothing counts as published until the chain confirms." |
 | 0:55–1:15 | Independent verification | Run independent verification → files match, pinned block, nodes, "upload buffer was not used". Approve is locked until this passes. | "A separate read path fetches the bytes from independent nodes and recomputes every hash." |
 | 1:15–1:30 | Approve and share | Approve dialog → wallet signature → recovery link. | "Approval is a separate, signed act bound to this exact release. The link goes out before any incident." |
 | 1:30–1:50 | Controlled outage | Recovery drill page (labelled controlled test) → alter the test fixture → ordinary origin mismatch beside "Files match the recorded manifest". | "This is a labelled test fixture, not an attack." |
 | 1:50–2:10 | Visitor in a clean browser | New profile → open the recovery link → checks run → result → Open recovery version → sandboxed copy. | "No wallet, no account. The visitor's own browser verified it." |
-| 2:10–2:25 | Honesty | Partial-functionality banner; the "live balances unavailable" line inside the copy; "What this means". | "It is a static copy. A match is not a statement that the code is safe." |
+| 2:10–2:22 | Honesty | Partial-functionality banner; the "live balances unavailable" line inside the copy; "What this means". | "It is a static copy. A match is not a statement that the code is safe." |
+| 2:22–2:40 | **Buyer and why they keep paying** | Homepage business-model section; the release receipt (transactions, measured cost of this publication in OKB, read from the chain). | "Self-hosting is free: you pay only X Layer fees, here about <measured> OKB for this page. Teams pay us for what recurs: publishing and verifying from CI on every release, scheduled recovery drills, alerts when the live site stops matching, and a hosted recovery page. Agencies pay per client site. Every release repeats the work, so they keep paying." Use the **measured** cost from the real publication, never an estimate. |
 
 ## Pre-flight checklist
 - [ ] Path A: `MANUAL_ACTION_REQUIRED.md` completed; transaction hashes and the `evidence/chain/mainnet/` verification file exist.

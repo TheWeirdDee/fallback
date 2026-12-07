@@ -1,0 +1,2738 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\DELL\\Desktop\\fallback\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--reporter=list,json"
+    ],
+    "configFile": "C:\\Users\\DELL\\Desktop\\fallback\\playwright.config.ts",
+    "rootDir": "C:/Users/DELL/Desktop/fallback/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/DELL/Desktop/fallback/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "C:/Users/DELL/Desktop/fallback/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "/.*\\.spec\\.ts/"
+        ],
+        "timeout": 300000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\DELL\\Desktop\\fallback\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "firefox",
+        "testDir": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e",
+        "snapshotDir": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 300000,
+        "use": {
+          "baseURL": "http://operator.localhost:3000",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "off",
+          "actionTimeout": 30000,
+          "reducedMotion": "reduce",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:159.0) Gecko/20100101 Firefox/159.0",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "firefox"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "firefox"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": {
+      "command": "node tests/e2e/run-stack.mjs",
+      "url": "http://localhost:3000/login",
+      "reuseExistingServer": false,
+      "timeout": 360000,
+      "stdout": "pipe",
+      "stderr": "pipe"
+    }
+  },
+  "suites": [
+    {
+      "title": "00-homepage.spec.ts",
+      "file": "00-homepage.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "public homepage",
+          "file": "00-homepage.spec.ts",
+          "line": 16,
+          "column": 6,
+          "specs": [
+            {
+              "title": "a first-time visitor learns what Fallback is, why it matters and what to do next",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 25655,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#who')\nExpected pattern: \u001b[32m/web3 front-ends/i\u001b[39m\nReceived string:  \u001b[31m\"06 / Who it’s forFor teams whose users can’t be left at a dead link.Web3 teams in an incidentProtocols, DAOs and wallets: keep incident pages, docs and emergency instructions reachable and checkable when the hosted site is down or disputed. Static content only: visitors cannot transact from the copy.Developers and release engineersPin every approved build by hash, somewhere your hosting provider does not control.AgenciesHand each client a recovery link and an evidence report of what was approved, and when.Docs, status and marketing sitesAny static site that has to stay reachable, Web2 included. No visitor ever needs a wallet.Use cases01Hosting account suspended or lockedThe recovery link does not depend on that account.02A bad or tampered deploy goes liveUsers can open the release you approved and see, file by file, that it matches.03Domain or DNS troubleThe recovery page lives at its own address, separate from your site.04Planned migrationShare the link in advance so users have a working version while you move.\"\u001b[39m\nTimeout: 20000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('#who') with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for locator('#who')\u001b[22m\n\u001b[2m    41 × locator resolved to <section id=\"who\" aria-labelledby=\"who-h\" class=\"scroll-mt-12 lg:mt-14 py-16 sm:py-20 lg:py-24\">…</section>\u001b[22m\n\u001b[2m       - unexpected value \"06 / Who it’s forFor teams whose users can’t be left at a dead link.Web3 teams in an incidentProtocols, DAOs and wallets: keep incident pages, docs and emergency instructions reachable and checkable when the hosted site is down or disputed. Static content only: visitors cannot transact from the copy.Developers and release engineersPin every approved build by hash, somewhere your hosting provider does not control.AgenciesHand each client a recovery link and an evidence report of what was approved, and when.Docs, status and marketing sitesAny static site that has to stay reachable, Web2 included. No visitor ever needs a wallet.Use cases01Hosting account suspended or lockedThe recovery link does not depend on that account.02A bad or tampered deploy goes liveUsers can open the release you approved and see, file by file, that it matches.03Domain or DNS troubleThe recovery page lives at its own address, separate from your site.04Planned migrationShare the link in advance so users have a working version while you move.\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#who')\nExpected pattern: \u001b[32m/web3 front-ends/i\u001b[39m\nReceived string:  \u001b[31m\"06 / Who it’s forFor teams whose users can’t be left at a dead link.Web3 teams in an incidentProtocols, DAOs and wallets: keep incident pages, docs and emergency instructions reachable and checkable when the hosted site is down or disputed. Static content only: visitors cannot transact from the copy.Developers and release engineersPin every approved build by hash, somewhere your hosting provider does not control.AgenciesHand each client a recovery link and an evidence report of what was approved, and when.Docs, status and marketing sitesAny static site that has to stay reachable, Web2 included. No visitor ever needs a wallet.Use cases01Hosting account suspended or lockedThe recovery link does not depend on that account.02A bad or tampered deploy goes liveUsers can open the release you approved and see, file by file, that it matches.03Domain or DNS troubleThe recovery page lives at its own address, separate from your site.04Planned migrationShare the link in advance so users have a working version while you move.\"\u001b[39m\nTimeout: 20000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('#who') with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for locator('#who')\u001b[22m\n\u001b[2m    41 × locator resolved to <section id=\"who\" aria-labelledby=\"who-h\" class=\"scroll-mt-12 lg:mt-14 py-16 sm:py-20 lg:py-24\">…</section>\u001b[22m\n\u001b[2m       - unexpected value \"06 / Who it’s forFor teams whose users can’t be left at a dead link.Web3 teams in an incidentProtocols, DAOs and wallets: keep incident pages, docs and emergency instructions reachable and checkable when the hosted site is down or disputed. Static content only: visitors cannot transact from the copy.Developers and release engineersPin every approved build by hash, somewhere your hosting provider does not control.AgenciesHand each client a recovery link and an evidence report of what was approved, and when.Docs, status and marketing sitesAny static site that has to stay reachable, Web2 included. No visitor ever needs a wallet.Use cases01Hosting account suspended or lockedThe recovery link does not depend on that account.02A bad or tampered deploy goes liveUsers can open the release you approved and see, file by file, that it matches.03Domain or DNS troubleThe recovery page lives at its own address, separate from your site.04Planned migrationShare the link in advance so users have a working version while you move.\"\u001b[22m\n\n    at C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\00-homepage.spec.ts:44:167",
+                        "location": {
+                          "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\00-homepage.spec.ts",
+                          "column": 167,
+                          "line": 44
+                        },
+                        "snippet": " \u001b[90m 42 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m step \u001b[36mof\u001b[39m [\u001b[32m'Publish'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'Verify independently'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'Approve'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'Share the recovery link'\u001b[39m]) \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'heading'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m step\u001b[33m,\u001b[39m exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m 43 |\u001b[39m     \u001b[90m// audiences and use cases\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 44 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m who \u001b[36mof\u001b[39m [\u001b[35m/web3 front-ends/i\u001b[39m\u001b[33m,\u001b[39m \u001b[35m/developers and release engineers/i\u001b[39m\u001b[33m,\u001b[39m \u001b[35m/agencies/i\u001b[39m\u001b[33m,\u001b[39m \u001b[35m/docs, status and marketing sites/i\u001b[39m]) \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'#who'\u001b[39m))\u001b[33m.\u001b[39mtoContainText(who)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                                                                                                       \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 45 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'#use-cases'\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[35m/hosting account suspended/i\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 46 |\u001b[39m     \u001b[90m// the hackathon asks how TapeOut is used: name the exact pieces\u001b[39m\n \u001b[90m 47 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m t \u001b[36mof\u001b[39m [\u001b[35m/DeWEB SiteRegistry/\u001b[39m\u001b[33m,\u001b[39m \u001b[35m/TapeOut circuits and containers/\u001b[39m\u001b[33m,\u001b[39m \u001b[35m/TapeKit kernel/\u001b[39m\u001b[33m,\u001b[39m \u001b[35m/chain 196/\u001b[39m\u001b[33m,\u001b[39m \u001b[35m/37c617e/\u001b[39m]) \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'#ecosystem'\u001b[39m))\u001b[33m.\u001b[39mtoContainText(t)\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\00-homepage.spec.ts",
+                            "column": 167,
+                            "line": 44
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#who')\nExpected pattern: \u001b[32m/web3 front-ends/i\u001b[39m\nReceived string:  \u001b[31m\"06 / Who it’s forFor teams whose users can’t be left at a dead link.Web3 teams in an incidentProtocols, DAOs and wallets: keep incident pages, docs and emergency instructions reachable and checkable when the hosted site is down or disputed. Static content only: visitors cannot transact from the copy.Developers and release engineersPin every approved build by hash, somewhere your hosting provider does not control.AgenciesHand each client a recovery link and an evidence report of what was approved, and when.Docs, status and marketing sitesAny static site that has to stay reachable, Web2 included. No visitor ever needs a wallet.Use cases01Hosting account suspended or lockedThe recovery link does not depend on that account.02A bad or tampered deploy goes liveUsers can open the release you approved and see, file by file, that it matches.03Domain or DNS troubleThe recovery page lives at its own address, separate from your site.04Planned migrationShare the link in advance so users have a working version while you move.\"\u001b[39m\nTimeout: 20000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('#who') with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for locator('#who')\u001b[22m\n\u001b[2m    41 × locator resolved to <section id=\"who\" aria-labelledby=\"who-h\" class=\"scroll-mt-12 lg:mt-14 py-16 sm:py-20 lg:py-24\">…</section>\u001b[22m\n\u001b[2m       - unexpected value \"06 / Who it’s forFor teams whose users can’t be left at a dead link.Web3 teams in an incidentProtocols, DAOs and wallets: keep incident pages, docs and emergency instructions reachable and checkable when the hosted site is down or disputed. Static content only: visitors cannot transact from the copy.Developers and release engineersPin every approved build by hash, somewhere your hosting provider does not control.AgenciesHand each client a recovery link and an evidence report of what was approved, and when.Docs, status and marketing sitesAny static site that has to stay reachable, Web2 included. No visitor ever needs a wallet.Use cases01Hosting account suspended or lockedThe recovery link does not depend on that account.02A bad or tampered deploy goes liveUsers can open the release you approved and see, file by file, that it matches.03Domain or DNS troubleThe recovery page lives at its own address, separate from your site.04Planned migrationShare the link in advance so users have a working version while you move.\"\u001b[22m\n\n\n  42 |     for (const step of ['Publish', 'Verify independently', 'Approve', 'Share the recovery link']) await expect(page.getByRole('heading', { name: step, exact: true })).toBeVisible();\n  43 |     // audiences and use cases\n> 44 |     for (const who of [/web3 front-ends/i, /developers and release engineers/i, /agencies/i, /docs, status and marketing sites/i]) await expect(page.locator('#who')).toContainText(who);\n     |                                                                                                                                                                       ^\n  45 |     await expect(page.locator('#use-cases')).toContainText(/hosting account suspended/i);\n  46 |     // the hackathon asks how TapeOut is used: name the exact pieces\n  47 |     for (const t of [/DeWEB SiteRegistry/, /TapeOut circuits and containers/, /TapeKit kernel/, /chain 196/, /37c617e/]) await expect(page.locator('#ecosystem')).toContainText(t);\n    at C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\00-homepage.spec.ts:44:167"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T13:53:07.008Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\00-homepage-public-homepag-b6940-matters-and-what-to-do-next-firefox\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\00-homepage-public-homepag-b6940-matters-and-what-to-do-next-firefox\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\00-homepage-public-homepag-b6940-matters-and-what-to-do-next-firefox\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\00-homepage.spec.ts",
+                        "column": 167,
+                        "line": 44
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "64fcc2313ceb69e10595-40d849fb9425a843cf29",
+              "file": "00-homepage.spec.ts",
+              "line": 17,
+              "column": 3
+            },
+            {
+              "title": "every header, body and footer link goes somewhere real",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 21708,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T13:53:44.262Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "64fcc2313ceb69e10595-83af2e7b2890270a33cd",
+              "file": "00-homepage.spec.ts",
+              "line": 85,
+              "column": 3
+            },
+            {
+              "title": "homepage → operator sign-in, and the sign-in page leads back to the product",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2414,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T13:54:06.776Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "64fcc2313ceb69e10595-f7b125a09921e7191e15",
+              "file": "00-homepage.spec.ts",
+              "line": 119,
+              "column": 3
+            },
+            {
+              "title": "homepage → recovery explanation, which stands on its own without any link",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 27093,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('main')\nExpected pattern: \u001b[32m/could not be checked/i\u001b[39m\nReceived string:  \u001b[31m\"For visitorsOpen a recovery linkIf a website you rely on is down or behaving strangely, its team may have shared a recovery link with you. This page checks the files behind that link against the release the team approved, then lets you open a static copy of the site. No account, wallet or install.You need a link from the website’s owner. This page cannot look a site up by name, and it has nothing to check without a link.Recovery linkPaste the link the publisher gave you.Check this linkHow it worksWhat happens when you check a link01Paste the linkThe website’s team gave you a recovery link in advance. Everything that identifies the release is inside it.02Your browser checksIt reads the release’s files from X Layer through more than one independent node, and compares every file with the release the team approved.03You get a plain resultFiles match, files differ, or it can’t confirm the release. Only a complete, exact match lets you open the copy.ResultsWhat you will seeFiles matchEvery file is identical to the approved release. You can open the static copy.Files differA file was changed, or a file that is not part of the approved release was added. The copy is not opened, and the page lists what differs.Can’t confirmApproved files are missing or incomplete on the chain, or the nodes disagreed or could not be reached. That is never treated as a pass. Try again later.Where to get a link you can rely onUse a link the publisher announced through a channel you already trust, such as their documentation or a pinned announcement. Do not use a link from a search result, a reply or a private message. This page cannot tell a genuine link from a forged one.What this page does not doIt opens a static copy only. Features that need the original servers, databases or accounts will not work.A match does not mean the code is free of bugs or malicious logic.It does not prove the release is the newest one.How Fallback works, in full\"\u001b[39m\nTimeout: 20000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('main') with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('main')\u001b[22m\n\u001b[2m    41 × locator resolved to <main id=\"main\" tabindex=\"-1\" class=\"on-night flex-1 bg-void text-on-night outline-none\">…</main>\u001b[22m\n\u001b[2m       - unexpected value \"For visitorsOpen a recovery linkIf a website you rely on is down or behaving strangely, its team may have shared a recovery link with you. This page checks the files behind that link against the release the team approved, then lets you open a static copy of the site. No account, wallet or install.You need a link from the website’s owner. This page cannot look a site up by name, and it has nothing to check without a link.Recovery linkPaste the link the publisher gave you.Check this linkHow it worksWhat happens when you check a link01Paste the linkThe website’s team gave you a recovery link in advance. Everything that identifies the release is inside it.02Your browser checksIt reads the release’s files from X Layer through more than one independent node, and compares every file with the release the team approved.03You get a plain resultFiles match, files differ, or it can’t confirm the release. Only a complete, exact match lets you open the copy.ResultsWhat you will seeFiles matchEvery file is identical to the approved release. You can open the static copy.Files differA file was changed, or a file that is not part of the approved release was added. The copy is not opened, and the page lists what differs.Can’t confirmApproved files are missing or incomplete on the chain, or the nodes disagreed or could not be reached. That is never treated as a pass. Try again later.Where to get a link you can rely onUse a link the publisher announced through a channel you already trust, such as their documentation or a pinned announcement. Do not use a link from a search result, a reply or a private message. This page cannot tell a genuine link from a forged one.What this page does not doIt opens a static copy only. Features that need the original servers, databases or accounts will not work.A match does not mean the code is free of bugs or malicious logic.It does not prove the release is the newest one.How Fallback works, in full\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('main')\nExpected pattern: \u001b[32m/could not be checked/i\u001b[39m\nReceived string:  \u001b[31m\"For visitorsOpen a recovery linkIf a website you rely on is down or behaving strangely, its team may have shared a recovery link with you. This page checks the files behind that link against the release the team approved, then lets you open a static copy of the site. No account, wallet or install.You need a link from the website’s owner. This page cannot look a site up by name, and it has nothing to check without a link.Recovery linkPaste the link the publisher gave you.Check this linkHow it worksWhat happens when you check a link01Paste the linkThe website’s team gave you a recovery link in advance. Everything that identifies the release is inside it.02Your browser checksIt reads the release’s files from X Layer through more than one independent node, and compares every file with the release the team approved.03You get a plain resultFiles match, files differ, or it can’t confirm the release. Only a complete, exact match lets you open the copy.ResultsWhat you will seeFiles matchEvery file is identical to the approved release. You can open the static copy.Files differA file was changed, or a file that is not part of the approved release was added. The copy is not opened, and the page lists what differs.Can’t confirmApproved files are missing or incomplete on the chain, or the nodes disagreed or could not be reached. That is never treated as a pass. Try again later.Where to get a link you can rely onUse a link the publisher announced through a channel you already trust, such as their documentation or a pinned announcement. Do not use a link from a search result, a reply or a private message. This page cannot tell a genuine link from a forged one.What this page does not doIt opens a static copy only. Features that need the original servers, databases or accounts will not work.A match does not mean the code is free of bugs or malicious logic.It does not prove the release is the newest one.How Fallback works, in full\"\u001b[39m\nTimeout: 20000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('main') with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('main')\u001b[22m\n\u001b[2m    41 × locator resolved to <main id=\"main\" tabindex=\"-1\" class=\"on-night flex-1 bg-void text-on-night outline-none\">…</main>\u001b[22m\n\u001b[2m       - unexpected value \"For visitorsOpen a recovery linkIf a website you rely on is down or behaving strangely, its team may have shared a recovery link with you. This page checks the files behind that link against the release the team approved, then lets you open a static copy of the site. No account, wallet or install.You need a link from the website’s owner. This page cannot look a site up by name, and it has nothing to check without a link.Recovery linkPaste the link the publisher gave you.Check this linkHow it worksWhat happens when you check a link01Paste the linkThe website’s team gave you a recovery link in advance. Everything that identifies the release is inside it.02Your browser checksIt reads the release’s files from X Layer through more than one independent node, and compares every file with the release the team approved.03You get a plain resultFiles match, files differ, or it can’t confirm the release. Only a complete, exact match lets you open the copy.ResultsWhat you will seeFiles matchEvery file is identical to the approved release. You can open the static copy.Files differA file was changed, or a file that is not part of the approved release was added. The copy is not opened, and the page lists what differs.Can’t confirmApproved files are missing or incomplete on the chain, or the nodes disagreed or could not be reached. That is never treated as a pass. Try again later.Where to get a link you can rely onUse a link the publisher announced through a channel you already trust, such as their documentation or a pinned announcement. Do not use a link from a search result, a reply or a private message. This page cannot tell a genuine link from a forged one.What this page does not doIt opens a static copy only. Features that need the original servers, databases or accounts will not work.A match does not mean the code is free of bugs or malicious logic.It does not prove the release is the newest one.How Fallback works, in full\"\u001b[22m\n\n    at C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\00-homepage.spec.ts:162:40",
+                        "location": {
+                          "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\00-homepage.spec.ts",
+                          "column": 40,
+                          "line": 162
+                        },
+                        "snippet": " \u001b[90m 160 |\u001b[39m     \u001b[36mawait\u001b[39m expect(rp\u001b[33m.\u001b[39mgetByRole(\u001b[32m'main'\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[35m/files match/i\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 161 |\u001b[39m     \u001b[36mawait\u001b[39m expect(rp\u001b[33m.\u001b[39mgetByRole(\u001b[32m'main'\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[35m/files differ/i\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 162 |\u001b[39m     \u001b[36mawait\u001b[39m expect(rp\u001b[33m.\u001b[39mgetByRole(\u001b[32m'main'\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[35m/could not be checked/i\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 163 |\u001b[39m     \u001b[36mawait\u001b[39m expect(rp\u001b[33m.\u001b[39mgetByRole(\u001b[32m'main'\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[35m/does not mean the code is free of bugs/i\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 164 |\u001b[39m     expect(\u001b[36mawait\u001b[39m rp\u001b[33m.\u001b[39mevaluate(() \u001b[33m=>\u001b[39m document\u001b[33m.\u001b[39mcookie))\u001b[33m.\u001b[39mtoBe(\u001b[32m''\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 165 |\u001b[39m     expect(\u001b[36mawait\u001b[39m rp\u001b[33m.\u001b[39mevaluate(() \u001b[33m=>\u001b[39m \u001b[32m'ethereum'\u001b[39m \u001b[36min\u001b[39m window))\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\00-homepage.spec.ts",
+                            "column": 40,
+                            "line": 162
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('main')\nExpected pattern: \u001b[32m/could not be checked/i\u001b[39m\nReceived string:  \u001b[31m\"For visitorsOpen a recovery linkIf a website you rely on is down or behaving strangely, its team may have shared a recovery link with you. This page checks the files behind that link against the release the team approved, then lets you open a static copy of the site. No account, wallet or install.You need a link from the website’s owner. This page cannot look a site up by name, and it has nothing to check without a link.Recovery linkPaste the link the publisher gave you.Check this linkHow it worksWhat happens when you check a link01Paste the linkThe website’s team gave you a recovery link in advance. Everything that identifies the release is inside it.02Your browser checksIt reads the release’s files from X Layer through more than one independent node, and compares every file with the release the team approved.03You get a plain resultFiles match, files differ, or it can’t confirm the release. Only a complete, exact match lets you open the copy.ResultsWhat you will seeFiles matchEvery file is identical to the approved release. You can open the static copy.Files differA file was changed, or a file that is not part of the approved release was added. The copy is not opened, and the page lists what differs.Can’t confirmApproved files are missing or incomplete on the chain, or the nodes disagreed or could not be reached. That is never treated as a pass. Try again later.Where to get a link you can rely onUse a link the publisher announced through a channel you already trust, such as their documentation or a pinned announcement. Do not use a link from a search result, a reply or a private message. This page cannot tell a genuine link from a forged one.What this page does not doIt opens a static copy only. Features that need the original servers, databases or accounts will not work.A match does not mean the code is free of bugs or malicious logic.It does not prove the release is the newest one.How Fallback works, in full\"\u001b[39m\nTimeout: 20000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('main') with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('main')\u001b[22m\n\u001b[2m    41 × locator resolved to <main id=\"main\" tabindex=\"-1\" class=\"on-night flex-1 bg-void text-on-night outline-none\">…</main>\u001b[22m\n\u001b[2m       - unexpected value \"For visitorsOpen a recovery linkIf a website you rely on is down or behaving strangely, its team may have shared a recovery link with you. This page checks the files behind that link against the release the team approved, then lets you open a static copy of the site. No account, wallet or install.You need a link from the website’s owner. This page cannot look a site up by name, and it has nothing to check without a link.Recovery linkPaste the link the publisher gave you.Check this linkHow it worksWhat happens when you check a link01Paste the linkThe website’s team gave you a recovery link in advance. Everything that identifies the release is inside it.02Your browser checksIt reads the release’s files from X Layer through more than one independent node, and compares every file with the release the team approved.03You get a plain resultFiles match, files differ, or it can’t confirm the release. Only a complete, exact match lets you open the copy.ResultsWhat you will seeFiles matchEvery file is identical to the approved release. You can open the static copy.Files differA file was changed, or a file that is not part of the approved release was added. The copy is not opened, and the page lists what differs.Can’t confirmApproved files are missing or incomplete on the chain, or the nodes disagreed or could not be reached. That is never treated as a pass. Try again later.Where to get a link you can rely onUse a link the publisher announced through a channel you already trust, such as their documentation or a pinned announcement. Do not use a link from a search result, a reply or a private message. This page cannot tell a genuine link from a forged one.What this page does not doIt opens a static copy only. Features that need the original servers, databases or accounts will not work.A match does not mean the code is free of bugs or malicious logic.It does not prove the release is the newest one.How Fallback works, in full\"\u001b[22m\n\n\n  160 |     await expect(rp.getByRole('main')).toContainText(/files match/i);\n  161 |     await expect(rp.getByRole('main')).toContainText(/files differ/i);\n> 162 |     await expect(rp.getByRole('main')).toContainText(/could not be checked/i);\n      |                                        ^\n  163 |     await expect(rp.getByRole('main')).toContainText(/does not mean the code is free of bugs/i);\n  164 |     expect(await rp.evaluate(() => document.cookie)).toBe('');\n  165 |     expect(await rp.evaluate(() => 'ethereum' in window)).toBe(false);\n    at C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\00-homepage.spec.ts:162:40"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T13:54:09.234Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\00-homepage-public-homepag-d3205-on-its-own-without-any-link-firefox\\test-failed-2.png"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\00-homepage-public-homepag-d3205-on-its-own-without-any-link-firefox\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\00-homepage-public-homepag-d3205-on-its-own-without-any-link-firefox\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\00-homepage-public-homepag-d3205-on-its-own-without-any-link-firefox\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\00-homepage.spec.ts",
+                        "column": 40,
+                        "line": 162
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "64fcc2313ceb69e10595-e9c0f43daa51892fb33b",
+              "file": "00-homepage.spec.ts",
+              "line": 141,
+              "column": 3
+            },
+            {
+              "title": "the homepage works at every viewport: no overflow, readable type, usable navigation, full-page screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 34756,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T13:54:42.749Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "64fcc2313ceb69e10595-5f77d751012c3dafbfa8",
+              "file": "00-homepage.spec.ts",
+              "line": 172,
+              "column": 3
+            },
+            {
+              "title": "keyboard users reach the main content and every control shows focus",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3109,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T13:55:18.573Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "64fcc2313ceb69e10595-781abed7bcb2ce0c5ca3",
+              "file": "00-homepage.spec.ts",
+              "line": 229,
+              "column": 3
+            },
+            {
+              "title": "the local-preview sign-in cannot exist in a production build, and the server refuses it",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1232,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T13:55:21.700Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "64fcc2313ceb69e10595-d3afc36c8c98c2d6db6c",
+              "file": "00-homepage.spec.ts",
+              "line": 252,
+              "column": 3
+            },
+            {
+              "title": "error and offline behaviour on public pages is explained, not blank",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5055,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T13:55:22.950Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "64fcc2313ceb69e10595-b111775acdb739c75791",
+              "file": "00-homepage.spec.ts",
+              "line": 263,
+              "column": 3
+            },
+            {
+              "title": "the three real recovery outcomes can be explored with the keyboard",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1935,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T13:55:28.027Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "64fcc2313ceb69e10595-cc62d5ceace2bc810da4",
+              "file": "00-homepage.spec.ts",
+              "line": 278,
+              "column": 3
+            },
+            {
+              "title": "with motion allowed: smooth scrolling and scroll animations run, nothing stays hidden, no errors",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 15144,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T13:55:29.987Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "64fcc2313ceb69e10595-ea5bc1d15740ff1fdcc2",
+              "file": "00-homepage.spec.ts",
+              "line": 296,
+              "column": 3
+            },
+            {
+              "title": "with reduced motion: no smooth scrolling and nothing is ever hidden",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2661,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T13:55:45.156Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "64fcc2313ceb69e10595-a69cdcf65d9e5493b69c",
+              "file": "00-homepage.spec.ts",
+              "line": 328,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "01-auth-and-empty.spec.ts",
+      "file": "01-auth-and-empty.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "operator access and first use",
+          "file": "01-auth-and-empty.spec.ts",
+          "line": 6,
+          "column": 6,
+          "specs": [
+            {
+              "title": "1. a fresh operator sees an honest empty state, with no fabricated data",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7070,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T13:55:47.903Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "00a165462766ff1f3071-080b2e36de6e3c75c61e",
+              "file": "01-auth-and-empty.spec.ts",
+              "line": 7,
+              "column": 3
+            },
+            {
+              "title": "sign-in refuses a wallet that is not the configured operator",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1286,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T13:55:55.002Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "00a165462766ff1f3071-80d28329b418f9ab7be1",
+              "file": "01-auth-and-empty.spec.ts",
+              "line": 25,
+              "column": 3
+            },
+            {
+              "title": "declining the signature in the wallet leaves the user signed out with a clear message",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2388,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T13:55:56.313Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "00a165462766ff1f3071-01f727222a61b8a00df9",
+              "file": "01-auth-and-empty.spec.ts",
+              "line": 33,
+              "column": 3
+            },
+            {
+              "title": "mutating API calls need a session and a same-origin request",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 70,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T13:55:58.719Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "00a165462766ff1f3071-182b59cdba0bf65274a6",
+              "file": "01-auth-and-empty.spec.ts",
+              "line": 41,
+              "column": 3
+            },
+            {
+              "title": "unknown pages show a helpful 404",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3321,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T13:55:58.803Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "00a165462766ff1f3071-8d042de595cfd2811df6",
+              "file": "01-auth-and-empty.spec.ts",
+              "line": 52,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "02-journey.spec.ts",
+      "file": "02-journey.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "3. an invalid bundle is rejected with actionable reasons and nothing can be published",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\02-journey.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2257,
+                  "error": {
+                    "message": "Error: frame.evaluate: Page crashed",
+                    "stack": "Error: frame.evaluate: Page crashed\n    at AxeBuilder.runPartialRecursive (C:\\Users\\DELL\\Desktop\\fallback\\node_modules\\@axe-core\\playwright\\dist\\index.mjs:285:34)\n    at AxeBuilder.analyze (C:\\Users\\DELL\\Desktop\\fallback\\node_modules\\@axe-core\\playwright\\dist\\index.mjs:211:28)\n    at expectNoSeriousA11y (C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\helpers\\ui.ts:52:13)\n    at C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\02-journey.spec.ts:37:3",
+                    "location": {
+                      "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\helpers\\ui.ts",
+                      "column": 13,
+                      "line": 52
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mhelpers\\ui.ts:52\n\n \u001b[90m 50 |\u001b[39m   \u001b[36mlet\u001b[39m builder \u001b[33m=\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mAxeBuilder\u001b[39m({ page })\u001b[33m.\u001b[39mwithTags([\u001b[32m'wcag2a'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'wcag2aa'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'wcag21a'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'wcag21aa'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'wcag22aa'\u001b[39m])\u001b[33m;\u001b[39m\n \u001b[90m 51 |\u001b[39m   \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m sel \u001b[36mof\u001b[39m opts\u001b[33m.\u001b[39mexclude \u001b[33m??\u001b[39m []) builder \u001b[33m=\u001b[39m builder\u001b[33m.\u001b[39mexclude(sel)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 52 |\u001b[39m   \u001b[36mconst\u001b[39m r \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m builder\u001b[33m.\u001b[39manalyze()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m             \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 53 |\u001b[39m   \u001b[36mconst\u001b[39m serious \u001b[33m=\u001b[39m r\u001b[33m.\u001b[39mviolations\u001b[33m.\u001b[39mfilter((v) \u001b[33m=>\u001b[39m v\u001b[33m.\u001b[39mimpact \u001b[33m===\u001b[39m \u001b[32m'serious'\u001b[39m \u001b[33m||\u001b[39m v\u001b[33m.\u001b[39mimpact \u001b[33m===\u001b[39m \u001b[32m'critical'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 54 |\u001b[39m   \u001b[36mconst\u001b[39m out \u001b[33m=\u001b[39m join(process\u001b[33m.\u001b[39mcwd()\u001b[33m,\u001b[39m \u001b[32m'evidence'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'accessibility'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 55 |\u001b[39m   mkdirSync(out\u001b[33m,\u001b[39m { recursive\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\helpers\\ui.ts",
+                        "column": 13,
+                        "line": 52
+                      },
+                      "message": "Error: frame.evaluate: Page crashed\n\n   at helpers\\ui.ts:52\n\n  50 |   let builder = new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']);\n  51 |   for (const sel of opts.exclude ?? []) builder = builder.exclude(sel);\n> 52 |   const r = await builder.analyze();\n     |             ^\n  53 |   const serious = r.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');\n  54 |   const out = join(process.cwd(), 'evidence', 'accessibility');\n  55 |   mkdirSync(out, { recursive: true });\n    at AxeBuilder.runPartialRecursive (C:\\Users\\DELL\\Desktop\\fallback\\node_modules\\@axe-core\\playwright\\dist\\index.mjs:285:34)\n    at AxeBuilder.analyze (C:\\Users\\DELL\\Desktop\\fallback\\node_modules\\@axe-core\\playwright\\dist\\index.mjs:211:28)\n    at expectNoSeriousA11y (C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\helpers\\ui.ts:52:13)\n    at C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\02-journey.spec.ts:37:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T13:56:02.211Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\02-journey.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\02-journey-3-an-invalid-bu-e01f8-nd-nothing-can-be-published-firefox\\error-context.md"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\02-journey-3-an-invalid-bu-e01f8-nd-nothing-can-be-published-firefox\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\02-journey-3-an-invalid-bu-e01f8-nd-nothing-can-be-published-firefox\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\helpers\\ui.ts",
+                    "column": 13,
+                    "line": 52
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "337b1718c358fc5292ff-2011ebd13987fc058678",
+          "file": "02-journey.spec.ts",
+          "line": 25,
+          "column": 1
+        },
+        {
+          "title": "2. a valid static bundle is accepted and shows its inventory and manifest identity",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\02-journey.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T13:56:07.934Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "337b1718c358fc5292ff-fefa7096d67b43fff021",
+          "file": "02-journey.spec.ts",
+          "line": 40,
+          "column": 1
+        },
+        {
+          "title": "4. setup and publication go through the wallet, pending is shown until the chain confirms",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\02-journey.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T13:56:07.935Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "337b1718c358fc5292ff-acc7a826ab495c9933fa",
+          "file": "02-journey.spec.ts",
+          "line": 56,
+          "column": 1
+        },
+        {
+          "title": "5. approval is locked before independent verification",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\02-journey.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T13:56:07.935Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "337b1718c358fc5292ff-4cf950e9ee06aca7d6e2",
+          "file": "02-journey.spec.ts",
+          "line": 92,
+          "column": 1
+        },
+        {
+          "title": "7. a hash mismatch on chain fails verification and can never be approved",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\02-journey.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T13:56:07.935Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "337b1718c358fc5292ff-ab1e71b0eb53a653df1d",
+          "file": "02-journey.spec.ts",
+          "line": 102,
+          "column": 1
+        },
+        {
+          "title": "6. independent verification succeeds only after actual retrieval; then the operator explicitly approves",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\02-journey.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T13:56:07.935Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "337b1718c358fc5292ff-2902a09e6587ab595fef",
+          "file": "02-journey.spec.ts",
+          "line": 128,
+          "column": 1
+        },
+        {
+          "title": "share: a separate recovery URL is generated and distribution guidance is shown",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\02-journey.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T13:56:07.935Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "337b1718c358fc5292ff-64040c11e18603048e83",
+          "file": "02-journey.spec.ts",
+          "line": 150,
+          "column": 1
+        },
+        {
+          "title": "evidence view separates supplied, computed and observed facts and exports JSON",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\02-journey.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T13:56:07.936Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "337b1718c358fc5292ff-fa8f3a2faa32ede15849",
+          "file": "02-journey.spec.ts",
+          "line": 165,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "03-visitor.spec.ts",
+      "file": "03-visitor.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "9. a visitor opens the separate recovery URL with no login, wallet or account, even if the operator origin is unreachable",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 123879,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('result')\nExpected: \u001b[32m\"match\"\u001b[39m\nReceived: \u001b[31m\"rpc_unavailable\"\u001b[39m\nTimeout:  120000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" getByTestId('result') with timeout 120000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('result')\u001b[22m\n\u001b[2m    207 × locator resolved to <section data-testid=\"result\" aria-labelledby=\"result-h\" data-status=\"rpc_unavailable\" class=\"space-y-4 rounded-2xl border border-hair-strong bg-surface p-5 text-ink shadow-[0_30px_80px_-40px_rgba(0,0,0,0.9)] sm:p-7\">…</section>\u001b[22m\n\u001b[2m        - unexpected value \"rpc_unavailable\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('result')\nExpected: \u001b[32m\"match\"\u001b[39m\nReceived: \u001b[31m\"rpc_unavailable\"\u001b[39m\nTimeout:  120000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" getByTestId('result') with timeout 120000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('result')\u001b[22m\n\u001b[2m    207 × locator resolved to <section data-testid=\"result\" aria-labelledby=\"result-h\" data-status=\"rpc_unavailable\" class=\"space-y-4 rounded-2xl border border-hair-strong bg-surface p-5 text-ink shadow-[0_30px_80px_-40px_rgba(0,0,0,0.9)] sm:p-7\">…</section>\u001b[22m\n\u001b[2m        - unexpected value \"rpc_unavailable\"\u001b[22m\n\n    at C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\03-visitor.spec.ts:22:24",
+                    "location": {
+                      "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\03-visitor.spec.ts",
+                      "column": 24,
+                      "line": 22
+                    },
+                    "snippet": " \u001b[90m 20 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByTestId(\u001b[32m'checking'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[90m// honest in-progress state\u001b[39m\n \u001b[90m 21 |\u001b[39m   \u001b[36mconst\u001b[39m result \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mgetByTestId(\u001b[32m'result'\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 22 |\u001b[39m   \u001b[36mawait\u001b[39m expect(result)\u001b[33m.\u001b[39mtoHaveAttribute(\u001b[32m'data-status'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'match'\u001b[39m\u001b[33m,\u001b[39m { timeout\u001b[33m:\u001b[39m \u001b[35m120_000\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 23 |\u001b[39m   \u001b[36mawait\u001b[39m expect(result)\u001b[33m.\u001b[39mtoContainText(\u001b[32m'Files match the recorded manifest'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 24 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'heading'\u001b[39m\u001b[33m,\u001b[39m { level\u001b[33m:\u001b[39m \u001b[35m1\u001b[39m }))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'Harbor Ledger (demo)'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 25 |\u001b[39m   \u001b[90m// no allow-list is configured in this build, so the page must not claim the publisher is recognised or 'configured'\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\03-visitor.spec.ts",
+                        "column": 24,
+                        "line": 22
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('result')\nExpected: \u001b[32m\"match\"\u001b[39m\nReceived: \u001b[31m\"rpc_unavailable\"\u001b[39m\nTimeout:  120000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" getByTestId('result') with timeout 120000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('result')\u001b[22m\n\u001b[2m    207 × locator resolved to <section data-testid=\"result\" aria-labelledby=\"result-h\" data-status=\"rpc_unavailable\" class=\"space-y-4 rounded-2xl border border-hair-strong bg-surface p-5 text-ink shadow-[0_30px_80px_-40px_rgba(0,0,0,0.9)] sm:p-7\">…</section>\u001b[22m\n\u001b[2m        - unexpected value \"rpc_unavailable\"\u001b[22m\n\n\n  20 |   await expect(page.getByTestId('checking')).toBeVisible(); // honest in-progress state\n  21 |   const result = page.getByTestId('result');\n> 22 |   await expect(result).toHaveAttribute('data-status', 'match', { timeout: 120_000 });\n     |                        ^\n  23 |   await expect(result).toContainText('Files match the recorded manifest');\n  24 |   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Harbor Ledger (demo)');\n  25 |   // no allow-list is configured in this build, so the page must not claim the publisher is recognised or 'configured'\n    at C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\03-visitor.spec.ts:22:24"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T13:56:12.015Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\03-visitor-9-a-visitor-ope-8e9cb-rator-origin-is-unreachable-firefox\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\03-visitor-9-a-visitor-ope-8e9cb-rator-origin-is-unreachable-firefox\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\03-visitor-9-a-visitor-ope-8e9cb-rator-origin-is-unreachable-firefox\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\03-visitor.spec.ts",
+                    "column": 24,
+                    "line": 22
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4f4c97a21f0a26ac94f2-e0780f95cd4d35b6e5d7",
+          "file": "03-visitor.spec.ts",
+          "line": 9,
+          "column": 1
+        },
+        {
+          "title": "the operator session cookie is never sent to the recovery origin",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 135275,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('result')\nExpected: \u001b[32m\"match\"\u001b[39m\nReceived: \u001b[31m\"rpc_unavailable\"\u001b[39m\nTimeout:  120000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" getByTestId('result') with timeout 120000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('result')\u001b[22m\n\u001b[2m    193 × locator resolved to <section data-testid=\"result\" aria-labelledby=\"result-h\" data-status=\"rpc_unavailable\" class=\"space-y-4 rounded-2xl border border-hair-strong bg-surface p-5 text-ink shadow-[0_30px_80px_-40px_rgba(0,0,0,0.9)] sm:p-7\">…</section>\u001b[22m\n\u001b[2m        - unexpected value \"rpc_unavailable\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('result')\nExpected: \u001b[32m\"match\"\u001b[39m\nReceived: \u001b[31m\"rpc_unavailable\"\u001b[39m\nTimeout:  120000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" getByTestId('result') with timeout 120000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('result')\u001b[22m\n\u001b[2m    193 × locator resolved to <section data-testid=\"result\" aria-labelledby=\"result-h\" data-status=\"rpc_unavailable\" class=\"space-y-4 rounded-2xl border border-hair-strong bg-surface p-5 text-ink shadow-[0_30px_80px_-40px_rgba(0,0,0,0.9)] sm:p-7\">…</section>\u001b[22m\n\u001b[2m        - unexpected value \"rpc_unavailable\"\u001b[22m\n\n    at C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\03-visitor.spec.ts:68:44",
+                    "location": {
+                      "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\03-visitor.spec.ts",
+                      "column": 44,
+                      "line": 68
+                    },
+                    "snippet": " \u001b[90m 66 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 67 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(readState()\u001b[33m.\u001b[39mrecoveryUrl\u001b[33m!\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 68 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByTestId(\u001b[32m'result'\u001b[39m))\u001b[33m.\u001b[39mtoHaveAttribute(\u001b[32m'data-status'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'match'\u001b[39m\u001b[33m,\u001b[39m { timeout\u001b[33m:\u001b[39m \u001b[35m120_000\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 69 |\u001b[39m   expect(seen\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39mtoBeGreaterThan(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 70 |\u001b[39m   expect(seen\u001b[33m.\u001b[39mfilter((s) \u001b[33m=>\u001b[39m s\u001b[33m.\u001b[39mcookie))\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m 71 |\u001b[39m   \u001b[36mawait\u001b[39m ctx\u001b[33m.\u001b[39mclose()\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\03-visitor.spec.ts",
+                        "column": 44,
+                        "line": 68
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('result')\nExpected: \u001b[32m\"match\"\u001b[39m\nReceived: \u001b[31m\"rpc_unavailable\"\u001b[39m\nTimeout:  120000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" getByTestId('result') with timeout 120000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('result')\u001b[22m\n\u001b[2m    193 × locator resolved to <section data-testid=\"result\" aria-labelledby=\"result-h\" data-status=\"rpc_unavailable\" class=\"space-y-4 rounded-2xl border border-hair-strong bg-surface p-5 text-ink shadow-[0_30px_80px_-40px_rgba(0,0,0,0.9)] sm:p-7\">…</section>\u001b[22m\n\u001b[2m        - unexpected value \"rpc_unavailable\"\u001b[22m\n\n\n  66 |   });\n  67 |   await page.goto(readState().recoveryUrl!);\n> 68 |   await expect(page.getByTestId('result')).toHaveAttribute('data-status', 'match', { timeout: 120_000 });\n     |                                            ^\n  69 |   expect(seen.length).toBeGreaterThan(0);\n  70 |   expect(seen.filter((s) => s.cookie)).toEqual([]);\n  71 |   await ctx.close();\n    at C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\03-visitor.spec.ts:68:44"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T13:58:27.250Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\03-visitor-the-operator-se-67c3e-sent-to-the-recovery-origin-firefox\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\03-visitor-the-operator-se-67c3e-sent-to-the-recovery-origin-firefox\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\03-visitor-the-operator-se-67c3e-sent-to-the-recovery-origin-firefox\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\03-visitor.spec.ts",
+                    "column": 44,
+                    "line": 68
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4f4c97a21f0a26ac94f2-5770333ba1dfbce0a911",
+          "file": "03-visitor.spec.ts",
+          "line": 53,
+          "column": 1
+        },
+        {
+          "title": "10. the recovery copy opens in an isolated sandbox and states its partial-functionality limits",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 142038,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('result')\nExpected: \u001b[32m\"match\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7midentity_mis\u001b[27mmatch\"\u001b[39m\nTimeout:  120000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" getByTestId('result') with timeout 120000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('result')\u001b[22m\n\u001b[2m    219 × locator resolved to <section data-testid=\"result\" aria-labelledby=\"result-h\" data-status=\"identity_mismatch\" class=\"space-y-4 rounded-2xl border border-hair-strong bg-surface p-5 text-ink shadow-[0_30px_80px_-40px_rgba(0,0,0,0.9)] sm:p-7\">…</section>\u001b[22m\n\u001b[2m        - unexpected value \"identity_mismatch\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('result')\nExpected: \u001b[32m\"match\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7midentity_mis\u001b[27mmatch\"\u001b[39m\nTimeout:  120000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" getByTestId('result') with timeout 120000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('result')\u001b[22m\n\u001b[2m    219 × locator resolved to <section data-testid=\"result\" aria-labelledby=\"result-h\" data-status=\"identity_mismatch\" class=\"space-y-4 rounded-2xl border border-hair-strong bg-surface p-5 text-ink shadow-[0_30px_80px_-40px_rgba(0,0,0,0.9)] sm:p-7\">…</section>\u001b[22m\n\u001b[2m        - unexpected value \"identity_mismatch\"\u001b[22m\n\n    at C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\03-visitor.spec.ts:78:44",
+                    "location": {
+                      "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\03-visitor.spec.ts",
+                      "column": 44,
+                      "line": 78
+                    },
+                    "snippet": " \u001b[90m 76 |\u001b[39m   \u001b[36mconst\u001b[39m page \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m ctx\u001b[33m.\u001b[39mnewPage()\u001b[33m;\u001b[39m\n \u001b[90m 77 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(readState()\u001b[33m.\u001b[39mrecoveryUrl\u001b[33m!\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 78 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByTestId(\u001b[32m'result'\u001b[39m))\u001b[33m.\u001b[39mtoHaveAttribute(\u001b[32m'data-status'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'match'\u001b[39m\u001b[33m,\u001b[39m { timeout\u001b[33m:\u001b[39m \u001b[35m120_000\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 79 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByTestId(\u001b[32m'open-copy'\u001b[39m)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m 80 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByTestId(\u001b[32m'viewer'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m 81 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByTestId(\u001b[32m'viewer-strip'\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'Recovery copy of Harbor Ledger (demo), version 1.0.0'\u001b[39m)\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\03-visitor.spec.ts",
+                        "column": 44,
+                        "line": 78
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('result')\nExpected: \u001b[32m\"match\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7midentity_mis\u001b[27mmatch\"\u001b[39m\nTimeout:  120000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" getByTestId('result') with timeout 120000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('result')\u001b[22m\n\u001b[2m    219 × locator resolved to <section data-testid=\"result\" aria-labelledby=\"result-h\" data-status=\"identity_mismatch\" class=\"space-y-4 rounded-2xl border border-hair-strong bg-surface p-5 text-ink shadow-[0_30px_80px_-40px_rgba(0,0,0,0.9)] sm:p-7\">…</section>\u001b[22m\n\u001b[2m        - unexpected value \"identity_mismatch\"\u001b[22m\n\n\n  76 |   const page = await ctx.newPage();\n  77 |   await page.goto(readState().recoveryUrl!);\n> 78 |   await expect(page.getByTestId('result')).toHaveAttribute('data-status', 'match', { timeout: 120_000 });\n     |                                            ^\n  79 |   await page.getByTestId('open-copy').click();\n  80 |   await expect(page.getByTestId('viewer')).toBeVisible();\n  81 |   await expect(page.getByTestId('viewer-strip')).toContainText('Recovery copy of Harbor Ledger (demo), version 1.0.0');\n    at C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\03-visitor.spec.ts:78:44"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T14:01:02.788Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\03-visitor-10-the-recovery-18e3a-artial-functionality-limits-firefox\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\03-visitor-10-the-recovery-18e3a-artial-functionality-limits-firefox\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\03-visitor.spec.ts",
+                    "column": 44,
+                    "line": 78
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4f4c97a21f0a26ac94f2-d204eba21c97b855730d",
+          "file": "03-visitor.spec.ts",
+          "line": 74,
+          "column": 1
+        },
+        {
+          "title": "the visitor flow works with the keyboard alone",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 125348,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('result')\nExpected: \u001b[32m\"match\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7midentity_mis\u001b[27mmatch\"\u001b[39m\nTimeout:  120000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" getByTestId('result') with timeout 120000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('result')\u001b[22m\n\u001b[2m    221 × locator resolved to <section data-testid=\"result\" aria-labelledby=\"result-h\" data-status=\"identity_mismatch\" class=\"space-y-4 rounded-2xl border border-hair-strong bg-surface p-5 text-ink shadow-[0_30px_80px_-40px_rgba(0,0,0,0.9)] sm:p-7\">…</section>\u001b[22m\n\u001b[2m        - unexpected value \"identity_mismatch\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('result')\nExpected: \u001b[32m\"match\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7midentity_mis\u001b[27mmatch\"\u001b[39m\nTimeout:  120000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" getByTestId('result') with timeout 120000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('result')\u001b[22m\n\u001b[2m    221 × locator resolved to <section data-testid=\"result\" aria-labelledby=\"result-h\" data-status=\"identity_mismatch\" class=\"space-y-4 rounded-2xl border border-hair-strong bg-surface p-5 text-ink shadow-[0_30px_80px_-40px_rgba(0,0,0,0.9)] sm:p-7\">…</section>\u001b[22m\n\u001b[2m        - unexpected value \"identity_mismatch\"\u001b[22m\n\n    at C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\03-visitor.spec.ts:142:44",
+                    "location": {
+                      "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\03-visitor.spec.ts",
+                      "column": 44,
+                      "line": 142
+                    },
+                    "snippet": " \u001b[90m 140 |\u001b[39m   \u001b[36mconst\u001b[39m page \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m ctx\u001b[33m.\u001b[39mnewPage()\u001b[33m;\u001b[39m\n \u001b[90m 141 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(readState()\u001b[33m.\u001b[39mrecoveryUrl\u001b[33m!\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 142 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByTestId(\u001b[32m'result'\u001b[39m))\u001b[33m.\u001b[39mtoHaveAttribute(\u001b[32m'data-status'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'match'\u001b[39m\u001b[33m,\u001b[39m { timeout\u001b[33m:\u001b[39m \u001b[35m120_000\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 143 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'heading'\u001b[39m\u001b[33m,\u001b[39m { level\u001b[33m:\u001b[39m \u001b[35m1\u001b[39m }))\u001b[33m.\u001b[39mtoBeFocused()\u001b[33m;\u001b[39m \u001b[90m// focus moves to the result heading for screen-reader users\u001b[39m\n \u001b[90m 144 |\u001b[39m   \u001b[36mconst\u001b[39m open \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mgetByTestId(\u001b[32m'open-copy'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 145 |\u001b[39m   \u001b[36mfor\u001b[39m (\u001b[36mlet\u001b[39m i \u001b[33m=\u001b[39m \u001b[35m0\u001b[39m\u001b[33m;\u001b[39m i \u001b[33m<\u001b[39m \u001b[35m12\u001b[39m \u001b[33m&&\u001b[39m \u001b[33m!\u001b[39m(\u001b[36mawait\u001b[39m open\u001b[33m.\u001b[39mevaluate((el) \u001b[33m=>\u001b[39m el \u001b[33m===\u001b[39m document\u001b[33m.\u001b[39mactiveElement))\u001b[33m;\u001b[39m i\u001b[33m++\u001b[39m) \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Tab'\u001b[39m)\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\03-visitor.spec.ts",
+                        "column": 44,
+                        "line": 142
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('result')\nExpected: \u001b[32m\"match\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7midentity_mis\u001b[27mmatch\"\u001b[39m\nTimeout:  120000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" getByTestId('result') with timeout 120000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('result')\u001b[22m\n\u001b[2m    221 × locator resolved to <section data-testid=\"result\" aria-labelledby=\"result-h\" data-status=\"identity_mismatch\" class=\"space-y-4 rounded-2xl border border-hair-strong bg-surface p-5 text-ink shadow-[0_30px_80px_-40px_rgba(0,0,0,0.9)] sm:p-7\">…</section>\u001b[22m\n\u001b[2m        - unexpected value \"identity_mismatch\"\u001b[22m\n\n\n  140 |   const page = await ctx.newPage();\n  141 |   await page.goto(readState().recoveryUrl!);\n> 142 |   await expect(page.getByTestId('result')).toHaveAttribute('data-status', 'match', { timeout: 120_000 });\n      |                                            ^\n  143 |   await expect(page.getByRole('heading', { level: 1 })).toBeFocused(); // focus moves to the result heading for screen-reader users\n  144 |   const open = page.getByTestId('open-copy');\n  145 |   for (let i = 0; i < 12 && !(await open.evaluate((el) => el === document.activeElement)); i++) await page.keyboard.press('Tab');\n    at C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\03-visitor.spec.ts:142:44"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T14:04:06.226Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\03-visitor-the-visitor-flow-works-with-the-keyboard-alone-firefox\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\03-visitor-the-visitor-flow-works-with-the-keyboard-alone-firefox\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\03-visitor-the-visitor-flow-works-with-the-keyboard-alone-firefox\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\03-visitor.spec.ts",
+                    "column": 44,
+                    "line": 142
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4f4c97a21f0a26ac94f2-a940342220f76e5422ee",
+          "file": "03-visitor.spec.ts",
+          "line": 138,
+          "column": 1
+        },
+        {
+          "title": "the landing page needs no link to explain itself and accepts a pasted link",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 128818,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('result')\nExpected: \u001b[32m\"match\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7midentity_mis\u001b[27mmatch\"\u001b[39m\nTimeout:  120000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" getByTestId('result') with timeout 120000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('result')\u001b[22m\n\u001b[2m    227 × locator resolved to <section data-testid=\"result\" aria-labelledby=\"result-h\" data-status=\"identity_mismatch\" class=\"space-y-4 rounded-2xl border border-hair-strong bg-surface p-5 text-ink shadow-[0_30px_80px_-40px_rgba(0,0,0,0.9)] sm:p-7\">…</section>\u001b[22m\n\u001b[2m        - unexpected value \"identity_mismatch\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('result')\nExpected: \u001b[32m\"match\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7midentity_mis\u001b[27mmatch\"\u001b[39m\nTimeout:  120000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" getByTestId('result') with timeout 120000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('result')\u001b[22m\n\u001b[2m    227 × locator resolved to <section data-testid=\"result\" aria-labelledby=\"result-h\" data-status=\"identity_mismatch\" class=\"space-y-4 rounded-2xl border border-hair-strong bg-surface p-5 text-ink shadow-[0_30px_80px_-40px_rgba(0,0,0,0.9)] sm:p-7\">…</section>\u001b[22m\n\u001b[2m        - unexpected value \"identity_mismatch\"\u001b[22m\n\n    at C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\03-visitor.spec.ts:164:44",
+                    "location": {
+                      "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\03-visitor.spec.ts",
+                      "column": 44,
+                      "line": 164
+                    },
+                    "snippet": " \u001b[90m 162 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'textbox'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[35m/recovery link/i\u001b[39m })\u001b[33m.\u001b[39mfill(readState()\u001b[33m.\u001b[39mrecoveryUrl\u001b[33m!\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 163 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[35m/check this link/i\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 164 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByTestId(\u001b[32m'result'\u001b[39m))\u001b[33m.\u001b[39mtoHaveAttribute(\u001b[32m'data-status'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'match'\u001b[39m\u001b[33m,\u001b[39m { timeout\u001b[33m:\u001b[39m \u001b[35m120_000\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 165 |\u001b[39m   \u001b[36mawait\u001b[39m ctx\u001b[33m.\u001b[39mclose()\u001b[33m;\u001b[39m\n \u001b[90m 166 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 167 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\03-visitor.spec.ts",
+                        "column": 44,
+                        "line": 164
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('result')\nExpected: \u001b[32m\"match\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7midentity_mis\u001b[27mmatch\"\u001b[39m\nTimeout:  120000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" getByTestId('result') with timeout 120000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('result')\u001b[22m\n\u001b[2m    227 × locator resolved to <section data-testid=\"result\" aria-labelledby=\"result-h\" data-status=\"identity_mismatch\" class=\"space-y-4 rounded-2xl border border-hair-strong bg-surface p-5 text-ink shadow-[0_30px_80px_-40px_rgba(0,0,0,0.9)] sm:p-7\">…</section>\u001b[22m\n\u001b[2m        - unexpected value \"identity_mismatch\"\u001b[22m\n\n\n  162 |   await page.getByRole('textbox', { name: /recovery link/i }).fill(readState().recoveryUrl!);\n  163 |   await page.getByRole('button', { name: /check this link/i }).click();\n> 164 |   await expect(page.getByTestId('result')).toHaveAttribute('data-status', 'match', { timeout: 120_000 });\n      |                                            ^\n  165 |   await ctx.close();\n  166 | });\n  167 |\n    at C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\03-visitor.spec.ts:164:44"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T14:06:22.645Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\03-visitor-the-landing-pag-64b97-f-and-accepts-a-pasted-link-firefox\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\03-visitor-the-landing-pag-64b97-f-and-accepts-a-pasted-link-firefox\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\03-visitor-the-landing-pag-64b97-f-and-accepts-a-pasted-link-firefox\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\03-visitor.spec.ts",
+                    "column": 44,
+                    "line": 164
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4f4c97a21f0a26ac94f2-8dc4d0075be0febc76b6",
+          "file": "03-visitor.spec.ts",
+          "line": 153,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "04-visitor-failures.spec.ts",
+      "file": "04-visitor-failures.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "visitor sees the precise failure, never a green state",
+          "file": "04-visitor-failures.spec.ts",
+          "line": 31,
+          "column": 6,
+          "specs": [
+            {
+              "title": "11a. changed file on chain => File mismatch, recovery copy not offered",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 8,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 83006,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('result')\nExpected: \u001b[32m\"different\"\u001b[39m\nReceived: \u001b[31m\"identity_mismatch\"\u001b[39m\nTimeout:  20000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" getByTestId('result') with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('result')\u001b[22m\n\u001b[2m    42 × locator resolved to <section data-testid=\"result\" aria-labelledby=\"result-h\" data-status=\"identity_mismatch\" class=\"space-y-4 rounded-2xl border border-hair-strong bg-surface p-5 text-ink shadow-[0_30px_80px_-40px_rgba(0,0,0,0.9)] sm:p-7\">…</section>\u001b[22m\n\u001b[2m       - unexpected value \"identity_mismatch\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('result')\nExpected: \u001b[32m\"different\"\u001b[39m\nReceived: \u001b[31m\"identity_mismatch\"\u001b[39m\nTimeout:  20000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" getByTestId('result') with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('result')\u001b[22m\n\u001b[2m    42 × locator resolved to <section data-testid=\"result\" aria-labelledby=\"result-h\" data-status=\"identity_mismatch\" class=\"space-y-4 rounded-2xl border border-hair-strong bg-surface p-5 text-ink shadow-[0_30px_80px_-40px_rgba(0,0,0,0.9)] sm:p-7\">…</section>\u001b[22m\n\u001b[2m       - unexpected value \"identity_mismatch\"\u001b[22m\n\n    at C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts:41:34",
+                        "location": {
+                          "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts",
+                          "column": 34,
+                          "line": 41
+                        },
+                        "snippet": " \u001b[90m 39 |\u001b[39m       \u001b[36mawait\u001b[39m settle(\u001b[35m4\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 40 |\u001b[39m       \u001b[36mawait\u001b[39m openLink(page\u001b[33m,\u001b[39m s\u001b[33m.\u001b[39mrecoveryUrl\u001b[33m!\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 41 |\u001b[39m       \u001b[36mawait\u001b[39m expect(status(page))\u001b[33m.\u001b[39mtoHaveAttribute(\u001b[32m'data-status'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'different'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                  \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 42 |\u001b[39m       \u001b[36mawait\u001b[39m expect(status(page))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'File mismatch'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 43 |\u001b[39m       \u001b[36mawait\u001b[39m expect(status(page))\u001b[33m.\u001b[39mtoContainText(\u001b[35m/do not use this copy/i\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 44 |\u001b[39m       \u001b[36mawait\u001b[39m noOpen(page)\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts",
+                            "column": 34,
+                            "line": 41
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('result')\nExpected: \u001b[32m\"different\"\u001b[39m\nReceived: \u001b[31m\"identity_mismatch\"\u001b[39m\nTimeout:  20000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" getByTestId('result') with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('result')\u001b[22m\n\u001b[2m    42 × locator resolved to <section data-testid=\"result\" aria-labelledby=\"result-h\" data-status=\"identity_mismatch\" class=\"space-y-4 rounded-2xl border border-hair-strong bg-surface p-5 text-ink shadow-[0_30px_80px_-40px_rgba(0,0,0,0.9)] sm:p-7\">…</section>\u001b[22m\n\u001b[2m       - unexpected value \"identity_mismatch\"\u001b[22m\n\n\n  39 |       await settle(4);\n  40 |       await openLink(page, s.recoveryUrl!);\n> 41 |       await expect(status(page)).toHaveAttribute('data-status', 'different');\n     |                                  ^\n  42 |       await expect(status(page)).toContainText('File mismatch');\n  43 |       await expect(status(page)).toContainText(/do not use this copy/i);\n  44 |       await noOpen(page);\n    at C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts:41:34"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T14:08:43.162Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\04-visitor-failures-visito-16cc7-h-recovery-copy-not-offered-firefox\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\04-visitor-failures-visito-16cc7-h-recovery-copy-not-offered-firefox\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\04-visitor-failures-visito-16cc7-h-recovery-copy-not-offered-firefox\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts",
+                        "column": 34,
+                        "line": 41
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "00c5a3af04f075762055-ed38febcaccbc64a3a26",
+              "file": "04-visitor-failures.spec.ts",
+              "line": 32,
+              "column": 3
+            },
+            {
+              "title": "11b. missing file => partial, cannot confirm, not opened",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T14:10:09.522Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "00c5a3af04f075762055-6371359967cd5f450599",
+              "file": "04-visitor-failures.spec.ts",
+              "line": 54,
+              "column": 3
+            },
+            {
+              "title": "11c. chain nodes disagree => cannot independently confirm; no majority vote",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T14:10:09.524Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "00c5a3af04f075762055-b35c9201dbcc82e6f1b2",
+              "file": "04-visitor-failures.spec.ts",
+              "line": 72,
+              "column": 3
+            },
+            {
+              "title": "11d. wrong chain from a node => verification unavailable",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T14:10:09.524Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "00c5a3af04f075762055-c263039ccc3103ef02f1",
+              "file": "04-visitor-failures.spec.ts",
+              "line": 81,
+              "column": 3
+            },
+            {
+              "title": "11e. a node is down => verification unavailable with a retry; retry succeeds once it is back",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T14:10:09.528Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "00c5a3af04f075762055-b5aac103bcc536d8b924",
+              "file": "04-visitor-failures.spec.ts",
+              "line": 90,
+              "column": 3
+            },
+            {
+              "title": "11f. TapeOut implementation not recognised => refused (fail closed)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T14:10:09.528Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "00c5a3af04f075762055-670aa0996ae95c1603d9",
+              "file": "04-visitor-failures.spec.ts",
+              "line": 104,
+              "column": 3
+            },
+            {
+              "title": "11g. slow network: the page says it is still working, then completes",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T14:10:09.528Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "00c5a3af04f075762055-53ee987f5e239526eb73",
+              "file": "04-visitor-failures.spec.ts",
+              "line": 114,
+              "column": 3
+            },
+            {
+              "title": "11h. offline browser: unavailable, never a pass",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T14:10:09.528Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "00c5a3af04f075762055-afaf86293352df534f4a",
+              "file": "04-visitor-failures.spec.ts",
+              "line": 123,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "bad, forged or mismatched links",
+          "file": "04-visitor-failures.spec.ts",
+          "line": 134,
+          "column": 6,
+          "specs": [
+            {
+              "title": "missing or garbage link data => not a valid recovery link",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T14:10:09.528Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "00c5a3af04f075762055-3ed9b39a82f1c95ce74b",
+              "file": "04-visitor-failures.spec.ts",
+              "line": 135,
+              "column": 3
+            },
+            {
+              "title": "a link edited after approval fails the signature check (approval invalid)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T14:10:09.528Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "00c5a3af04f075762055-91c8d2c324bd33829256",
+              "file": "04-visitor-failures.spec.ts",
+              "line": 144,
+              "column": 3
+            },
+            {
+              "title": "a link for another environment is refused",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T14:10:09.529Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "00c5a3af04f075762055-0718199a66b40bbca408",
+              "file": "04-visitor-failures.spec.ts",
+              "line": 154,
+              "column": 3
+            },
+            {
+              "title": "a forged link signed by an attacker names the attacker as approver (visible, not hidden)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T14:10:09.529Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "00c5a3af04f075762055-763c52cf5d20f738f2de",
+              "file": "04-visitor-failures.spec.ts",
+              "line": 163,
+              "column": 3
+            },
+            {
+              "title": "a link whose container is not the one on chain => identity mismatch, not opened",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T14:10:09.529Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "00c5a3af04f075762055-994b64d1a21166f178cc",
+              "file": "04-visitor-failures.spec.ts",
+              "line": 174,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "05-supersession.spec.ts",
+      "file": "05-supersession.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "12. a new approved release supersedes the old one; history is kept and labelled",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 900000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 13793,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m409\u001b[39m\nReceived: \u001b[31m400\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m409\u001b[39m\nReceived: \u001b[31m400\u001b[39m\n    at C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\05-supersession.spec.ts:18:24",
+                    "location": {
+                      "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\05-supersession.spec.ts",
+                      "column": 24,
+                      "line": 18
+                    },
+                    "snippet": " \u001b[90m 16 |\u001b[39m   \u001b[90m// it would change the files that release's recovery link checks (audit 2026-12-01, finding 2)\u001b[39m\n \u001b[90m 17 |\u001b[39m   \u001b[36mconst\u001b[39m reuse \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m nodeApi(page\u001b[33m.\u001b[39mcontext()\u001b[33m,\u001b[39m \u001b[32m`/api/releases/${id2}/prepare`\u001b[39m\u001b[33m,\u001b[39m { method\u001b[33m:\u001b[39m \u001b[32m'POST'\u001b[39m\u001b[33m,\u001b[39m body\u001b[33m:\u001b[39m { circuit\u001b[33m:\u001b[39m first\u001b[33m.\u001b[39mcircuitName } })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 18 |\u001b[39m   expect(reuse\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m409\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 19 |\u001b[39m   expect(reuse\u001b[33m.\u001b[39mjson\u001b[33m.\u001b[39merror\u001b[33m.\u001b[39mcode)\u001b[33m.\u001b[39mtoBe(\u001b[32m'CONTAINER_IN_USE'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 20 |\u001b[39m   expect(reuse\u001b[33m.\u001b[39mjson\u001b[33m.\u001b[39merror\u001b[33m.\u001b[39mmessage)\u001b[33m.\u001b[39mtoMatch(\u001b[35m/current approved release \\(version 1\\.0\\.0\\)/\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 21 |\u001b[39m   \u001b[36mconst\u001b[39m c2 \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m acquireCircuit()\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\05-supersession.spec.ts",
+                        "column": 24,
+                        "line": 18
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m409\u001b[39m\nReceived: \u001b[31m400\u001b[39m\n\n  16 |   // it would change the files that release's recovery link checks (audit 2026-12-01, finding 2)\n  17 |   const reuse = await nodeApi(page.context(), `/api/releases/${id2}/prepare`, { method: 'POST', body: { circuit: first.circuitName } });\n> 18 |   expect(reuse.status).toBe(409);\n     |                        ^\n  19 |   expect(reuse.json.error.code).toBe('CONTAINER_IN_USE');\n  20 |   expect(reuse.json.error.message).toMatch(/current approved release \\(version 1\\.0\\.0\\)/);\n  21 |   const c2 = await acquireCircuit();\n    at C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\05-supersession.spec.ts:18:24"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T14:10:13.517Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\05-supersession-12-a-new-a-cf051-istory-is-kept-and-labelled-firefox\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\05-supersession-12-a-new-a-cf051-istory-is-kept-and-labelled-firefox\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\05-supersession-12-a-new-a-cf051-istory-is-kept-and-labelled-firefox\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\05-supersession.spec.ts",
+                    "column": 24,
+                    "line": 18
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "368268001b75ee5eb090-6a16b26cca8120d1356a",
+          "file": "05-supersession.spec.ts",
+          "line": 7,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "06-responsive-a11y.spec.ts",
+      "file": "06-responsive-a11y.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "operator screens at all viewports",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\06-responsive-a11y.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 143554,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T14:10:33.674Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\06-responsive-a11y.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "43069d6dd16b33714e87-21b03cf2458ac848f3e0",
+          "file": "06-responsive-a11y.spec.ts",
+          "line": 25,
+          "column": 1
+        },
+        {
+          "title": "operator mobile navigation works with the keyboard and touch targets are large enough",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\06-responsive-a11y.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4813,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T14:12:58.283Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\06-responsive-a11y.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "43069d6dd16b33714e87-f4ce21944fb04ba615d8",
+          "file": "06-responsive-a11y.spec.ts",
+          "line": 52,
+          "column": 1
+        },
+        {
+          "title": "operator sign-in page at all viewports (signed out)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\06-responsive-a11y.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11792,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T14:13:03.158Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\06-responsive-a11y.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "43069d6dd16b33714e87-17e4cbbb3c2c03f0eef6",
+          "file": "06-responsive-a11y.spec.ts",
+          "line": 86,
+          "column": 1
+        },
+        {
+          "title": "recovery portal screens at all viewports: landing, verified, viewer and invalid link",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\06-responsive-a11y.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 154642,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('result')\nExpected: \u001b[32m\"match\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7midentity_mis\u001b[27mmatch\"\u001b[39m\nTimeout:  150000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" getByTestId('result') with timeout 150000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('result')\u001b[22m\n\u001b[2m    284 × locator resolved to <section data-testid=\"result\" aria-labelledby=\"result-h\" data-status=\"identity_mismatch\" class=\"space-y-4 rounded-2xl border border-hair-strong bg-surface p-5 text-ink shadow-[0_30px_80px_-40px_rgba(0,0,0,0.9)] sm:p-7\">…</section>\u001b[22m\n\u001b[2m        - unexpected value \"identity_mismatch\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('result')\nExpected: \u001b[32m\"match\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7midentity_mis\u001b[27mmatch\"\u001b[39m\nTimeout:  150000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" getByTestId('result') with timeout 150000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('result')\u001b[22m\n\u001b[2m    284 × locator resolved to <section data-testid=\"result\" aria-labelledby=\"result-h\" data-status=\"identity_mismatch\" class=\"space-y-4 rounded-2xl border border-hair-strong bg-surface p-5 text-ink shadow-[0_30px_80px_-40px_rgba(0,0,0,0.9)] sm:p-7\">…</section>\u001b[22m\n\u001b[2m        - unexpected value \"identity_mismatch\"\u001b[22m\n\n    at C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\06-responsive-a11y.spec.ts:107:46",
+                    "location": {
+                      "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\06-responsive-a11y.spec.ts",
+                      "column": 46,
+                      "line": 107
+                    },
+                    "snippet": " \u001b[90m 105 |\u001b[39m     \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'recovery-landing'\u001b[39m\u001b[33m,\u001b[39m vp\u001b[33m.\u001b[39mwidth)\u001b[33m;\u001b[39m\n \u001b[90m 106 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(url)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 107 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByTestId(\u001b[32m'result'\u001b[39m))\u001b[33m.\u001b[39mtoHaveAttribute(\u001b[32m'data-status'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'match'\u001b[39m\u001b[33m,\u001b[39m { timeout\u001b[33m:\u001b[39m \u001b[35m150_000\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 108 |\u001b[39m     \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'recovery-verified'\u001b[39m\u001b[33m,\u001b[39m vp\u001b[33m.\u001b[39mwidth)\u001b[33m;\u001b[39m\n \u001b[90m 109 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByTestId(\u001b[32m'open-copy'\u001b[39m)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m 110 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mframeLocator(\u001b[32m'[data-testid=viewer-frame]'\u001b[39m)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'heading'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Harbor Ledger'\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\06-responsive-a11y.spec.ts",
+                        "column": 46,
+                        "line": 107
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('result')\nExpected: \u001b[32m\"match\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7midentity_mis\u001b[27mmatch\"\u001b[39m\nTimeout:  150000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" getByTestId('result') with timeout 150000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('result')\u001b[22m\n\u001b[2m    284 × locator resolved to <section data-testid=\"result\" aria-labelledby=\"result-h\" data-status=\"identity_mismatch\" class=\"space-y-4 rounded-2xl border border-hair-strong bg-surface p-5 text-ink shadow-[0_30px_80px_-40px_rgba(0,0,0,0.9)] sm:p-7\">…</section>\u001b[22m\n\u001b[2m        - unexpected value \"identity_mismatch\"\u001b[22m\n\n\n  105 |     await shot(page, 'recovery-landing', vp.width);\n  106 |     await page.goto(url);\n> 107 |     await expect(page.getByTestId('result')).toHaveAttribute('data-status', 'match', { timeout: 150_000 });\n      |                                              ^\n  108 |     await shot(page, 'recovery-verified', vp.width);\n  109 |     await page.getByTestId('open-copy').click();\n  110 |     await expect(page.frameLocator('[data-testid=viewer-frame]').getByRole('heading', { name: 'Harbor Ledger' })).toBeVisible();\n    at C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\06-responsive-a11y.spec.ts:107:46"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T14:13:14.991Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\06-responsive-a11y.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\06-responsive-a11y-recover-91ccc-ied-viewer-and-invalid-link-firefox\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\06-responsive-a11y-recover-91ccc-ied-viewer-and-invalid-link-firefox\\error-context.md"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\06-responsive-a11y-recover-91ccc-ied-viewer-and-invalid-link-firefox\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\06-responsive-a11y-recover-91ccc-ied-viewer-and-invalid-link-firefox\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\06-responsive-a11y.spec.ts",
+                    "column": 46,
+                    "line": 107
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "43069d6dd16b33714e87-ddaee21da28804169920",
+          "file": "06-responsive-a11y.spec.ts",
+          "line": 98,
+          "column": 1
+        },
+        {
+          "title": "recovery failure state and verified state pass axe at 360px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\06-responsive-a11y.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T14:15:55.510Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "43069d6dd16b33714e87-116fda195a679b974e65",
+          "file": "06-responsive-a11y.spec.ts",
+          "line": 125,
+          "column": 1
+        },
+        {
+          "title": "zoom/reflow: 320px has no horizontal scroll and reduced motion is respected",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\06-responsive-a11y.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T14:15:55.511Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "43069d6dd16b33714e87-7106a3bff5dbe6a44279",
+          "file": "06-responsive-a11y.spec.ts",
+          "line": 147,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "07-drill.spec.ts",
+      "file": "07-drill.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "P1: the controlled recovery drill compares a labelled test fixture with the independent recovery check",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 40241,
+                  "error": {
+                    "message": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: /run this test/i }).nth(1)\u001b[22m\n",
+                    "stack": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: /run this test/i }).nth(1)\u001b[22m\n\n    at C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\07-drill.spec.ts:22:6",
+                    "location": {
+                      "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\07-drill.spec.ts",
+                      "column": 6,
+                      "line": 22
+                    },
+                    "snippet": " \u001b[90m 20 |\u001b[39m     \u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[35m/run this test/i\u001b[39m })\n \u001b[90m 21 |\u001b[39m     \u001b[33m.\u001b[39mnth(\u001b[35m1\u001b[39m)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 22 |\u001b[39m     \u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[90m// altered\u001b[39m\n \u001b[90m    |\u001b[39m      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 23 |\u001b[39m   \u001b[36mconst\u001b[39m result \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mgetByTestId(\u001b[32m'drill-result'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 24 |\u001b[39m   \u001b[36mawait\u001b[39m expect(result)\u001b[33m.\u001b[39mtoHaveAttribute(\u001b[32m'data-mode'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'altered'\u001b[39m\u001b[33m,\u001b[39m { timeout\u001b[33m:\u001b[39m \u001b[35m150_000\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 25 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByTestId(\u001b[32m'origin-result'\u001b[39m))\u001b[33m.\u001b[39mtoHaveAttribute(\u001b[32m'data-verdict'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'DIFFERENT'\u001b[39m)\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\07-drill.spec.ts",
+                        "column": 6,
+                        "line": 22
+                      },
+                      "message": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: /run this test/i }).nth(1)\u001b[22m\n\n\n  20 |     .getByRole('button', { name: /run this test/i })\n  21 |     .nth(1)\n> 22 |     .click(); // altered\n     |      ^\n  23 |   const result = page.getByTestId('drill-result');\n  24 |   await expect(result).toHaveAttribute('data-mode', 'altered', { timeout: 150_000 });\n  25 |   await expect(page.getByTestId('origin-result')).toHaveAttribute('data-verdict', 'DIFFERENT');\n    at C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\07-drill.spec.ts:22:6"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T14:16:05.559Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\07-drill-P1-the-controlled-3eabc--independent-recovery-check-firefox\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\07-drill-P1-the-controlled-3eabc--independent-recovery-check-firefox\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\07-drill-P1-the-controlled-3eabc--independent-recovery-check-firefox\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\07-drill.spec.ts",
+                    "column": 6,
+                    "line": 22
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "546d5d4b364936d401d9-d72d62ab0358a27bad4c",
+          "file": "07-drill.spec.ts",
+          "line": 6,
+          "column": 1
+        },
+        {
+          "title": "the drill fixture never serves uploaded content as executable web content",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 12,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 125,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T14:16:53.768Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "546d5d4b364936d401d9-f0d4be0de3d7ed865251",
+          "file": "07-drill.spec.ts",
+          "line": 56,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-03T13:52:45.683Z",
+    "duration": 1449267.756,
+    "expected": 18,
+    "skipped": 21,
+    "unexpected": 12,
+    "flaky": 0
+  }
+}

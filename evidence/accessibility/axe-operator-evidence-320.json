@@ -1,8 +1,8 @@
 {
   "label": "operator-evidence-320",
-  "url": "http://operator.localhost:3000/app/releases/rel_d4ef001abb8c4ab28439/evidence",
-  "at": "2026-12-01T19:04:40.439Z",
+  "url": "http://operator.localhost:3000/app/releases/rel_2cd1aa3779a14b0898ee/evidence",
+  "at": "2026-12-03T14:54:31.231Z",
   "violations": [],
-  "passes": 30,
-  "incomplete": 1
+  "passes": 21,
+  "incomplete": 0
 }

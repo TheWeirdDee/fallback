@@ -38,7 +38,9 @@ if ((await chainId(FORK_URL)) !== 196) {
   if ((await chainId(FORK_URL)) !== 196) throw new Error('anvil fork failed to start');
 }
 const pa = await startFaultProxy({ upstream: FORK_URL, port: PORTS.proxyA, host: '127.0.0.1' });
-const pb = await startFaultProxy({ upstream: FORK_URL, port: PORTS.proxyB, host: '127.0.0.1' }); // reachable as localhost:8552 => different hostname => different operator
+// reachable as localhost:8552 => different hostname => different operator. Listens on '::' (IPv4 + IPv6): Firefox resolves
+// `localhost` to ::1 first, and an IPv4-only listener made the second operator unreachable there (3 Dec 2026).
+const pb = await startFaultProxy({ upstream: FORK_URL, port: PORTS.proxyB, host: '::' });
 log('fault proxies', pa.url, pb.url);
 
 const key = generatePrivateKey();

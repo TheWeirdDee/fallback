@@ -63,6 +63,13 @@ test('12. a new approved release supersedes the old one; history is kept and lab
   const again = await nodeApi(page.context(), `/api/releases/${first.releaseId}/approval/challenge`, { method: 'POST', body: {} });
   expect(again.status).toBe(409);
 
+  // the superseded release's container is protected too: its shared links must keep opening, so Fallback refuses to write there
+  const id3 = await uploadZip(page, validZipV2(), { version: '1.2.0', commit: 'aa11bb2' });
+  const reuseOld = await nodeApi(page.context(), `/api/releases/${id3}/prepare`, { method: 'POST', body: { circuit: first.circuitName } });
+  expect(reuseOld.status).toBe(409);
+  expect(reuseOld.json.error.code).toBe('CONTAINER_IN_USE');
+  expect(reuseOld.json.error.message).toMatch(/earlier approved release \(version 1\.0\.0\)/);
+
   // both recovery links keep working for visitors (separate containers)
   for (const [u, v] of [
     [first.recoveryUrl!, 'Harbor Ledger'],

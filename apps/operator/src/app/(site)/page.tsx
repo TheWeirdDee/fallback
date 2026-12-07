@@ -69,7 +69,10 @@ const CHECKED = [
 ] as const;
 
 const AUDIENCES = [
-  ['Web3 front-ends', 'DeFi interfaces, wallets, DAO and governance tools, where users need a known-good interface when the hosted one is down or disputed.'],
+  [
+    'Web3 teams in an incident',
+    'Protocols, DAOs and wallets: keep incident pages, docs and emergency instructions reachable and checkable when the hosted site is down or disputed. Static content only: visitors cannot transact from the copy.',
+  ],
   ['Developers and release engineers', 'Pin every approved build by hash, somewhere your hosting provider does not control.'],
   ['Agencies', 'Hand each client a recovery link and an evidence report of what was approved, and when.'],
   ['Docs, status and marketing sites', 'Any static site that has to stay reachable, Web2 included. No visitor ever needs a wallet.'],
@@ -150,7 +153,7 @@ export default function HomePage() {
       <Marquee />
 
       {/* ====================================================================================== PROBLEM */}
-      <section id="problem" aria-labelledby="problem-h" className="scroll-mt-12 lg:mt-14 py-16 sm:py-20 lg:py-24">
+      <section id="problem" aria-labelledby="problem-h" className="scroll-mt-12 py-16 sm:py-20 lg:py-24">
         <div className={wrap}>
           <p className={kicker} data-reveal>
             <span className="text-dim">01 /</span> The problem
@@ -177,7 +180,7 @@ export default function HomePage() {
       </section>
 
       {/* ================================================================================= HOW IT WORKS */}
-      <section id="how-it-works" aria-labelledby="how-it-works-h" className="scroll-mt-12 lg:mt-14 border-t border-hair bg-void-2/60 py-16 sm:py-20 lg:py-24">
+      <section id="how-it-works" aria-labelledby="how-it-works-h" className="scroll-mt-12 border-t border-hair bg-void-2/60 py-16 sm:py-20 lg:py-24">
         <div className={wrap}>
           <SectionHead id="how-it-works" n="02" label="How it works" title="Four steps. Once per release.">
             Publishing, checking and approving are separate on purpose. A published file is not a verified file, and a verified file is not an approved release.
@@ -214,7 +217,7 @@ export default function HomePage() {
       </section>
 
       {/* ================================================================================ VISITOR VIEW */}
-      <section id="visitor" aria-labelledby="visitor-h" className="scroll-mt-12 lg:mt-14 py-16 sm:py-20 lg:py-24">
+      <section id="visitor" aria-labelledby="visitor-h" className="scroll-mt-12 py-16 sm:py-20 lg:py-24">
         <div className={wrap}>
           <SectionHead id="visitor" n="03" label="What your users see" title="A plain answer, and a copy they can open.">
             No sign-up, no wallet prompt, nothing to install. The page says exactly what it checked and what it found, in one of three outcomes.
@@ -226,7 +229,7 @@ export default function HomePage() {
       </section>
 
       {/* ================================================================================ VERIFICATION */}
-      <section id="verification" aria-labelledby="verification-h" className="scroll-mt-12 lg:mt-14 border-t border-hair py-16 sm:py-20 lg:py-24">
+      <section id="verification" aria-labelledby="verification-h" className="scroll-mt-12 border-t border-hair py-16 sm:py-20 lg:py-24">
         <div className={wrap}>
           <SectionHead id="verification" n="04" label="Verification" title="What “verified” means. Exactly.">
             Fallback only says “match” when every file matches. It never reports success when it could not finish checking.
@@ -271,7 +274,7 @@ export default function HomePage() {
       </section>
 
       {/* =================================================================================== ECOSYSTEM */}
-      <section id="ecosystem" aria-labelledby="ecosystem-h" className="scroll-mt-12 lg:mt-14 border-t border-hair bg-void-2/60 py-16 sm:py-20 lg:py-24">
+      <section id="ecosystem" aria-labelledby="ecosystem-h" className="scroll-mt-12 border-t border-hair bg-void-2/60 py-16 sm:py-20 lg:py-24">
         <div className={wrap}>
           <SectionHead id="ecosystem" n="05" label="Built on TapeOut" title="Every byte lives on X Layer, through TapeOut.">
             Fallback is a TapeOut DeWEB application. Your release is published into a TapeOut container you own and read back with the TapeKit kernel, so the recovery portal can verify it without your
@@ -300,7 +303,7 @@ export default function HomePage() {
       </section>
 
       {/* ============================================================================ WHO + USE CASES */}
-      <section id="who" aria-labelledby="who-h" className="scroll-mt-12 lg:mt-14 py-16 sm:py-20 lg:py-24">
+      <section id="who" aria-labelledby="who-h" className="scroll-mt-12 py-16 sm:py-20 lg:py-24">
         <div className={wrap}>
           <SectionHead id="who" n="06" label="Who it’s for" title="For teams whose users can’t be left at a dead link." />
           <div className="mt-10 lg:mt-12 grid grid-cols-1 gap-16 lg:grid-cols-2 lg:gap-20">
@@ -333,7 +336,7 @@ export default function HomePage() {
       </section>
 
       {/* ===================================================================================== PRICING */}
-      <section id="pricing" aria-labelledby="pricing-h" className="scroll-mt-12 lg:mt-14 border-t border-hair bg-void-2/60 py-16 sm:py-20 lg:py-24">
+      <section id="pricing" aria-labelledby="pricing-h" className="scroll-mt-12 border-t border-hair bg-void-2/60 py-16 sm:py-20 lg:py-24">
         <div className={wrap}>
           <SectionHead id="pricing" n="07" label="Business model" title="Open source. Paid when we run it for you.">
             The chain’s security properties are not something we can charge for. The work around them is: publishing and checking every release, rehearsing failover, and noticing when the live site
@@ -387,7 +390,7 @@ export default function HomePage() {
       </section>
 
       {/* ====================================================================================== LIMITS */}
-      <section id="limits" aria-labelledby="limits-h" className="scroll-mt-12 lg:mt-14 py-16 sm:py-20 lg:py-24">
+      <section id="limits" aria-labelledby="limits-h" className="scroll-mt-12 py-16 sm:py-20 lg:py-24">
         <div className={wrap}>
           <SectionHead id="limits" n="08" label="Limits" title="What Fallback can’t do.">
             The honest list, before you rely on it.
@@ -414,7 +417,7 @@ export default function HomePage() {
       </section>
 
       {/* ================================================================================= GET STARTED */}
-      <section id="get-started" aria-labelledby="get-started-h" className="scroll-mt-12 lg:mt-14 border-t border-hair bg-void-2/60 py-16 sm:py-20 lg:py-24">
+      <section id="get-started" aria-labelledby="get-started-h" className="scroll-mt-12 border-t border-hair bg-void-2/60 py-16 sm:py-20 lg:py-24">
         <div className={wrap}>
           <SectionHead id="get-started" n="09" label="Get started" title="What you need, and what you do.">
             Nothing is published and no funds are spent until you confirm each transaction in your own wallet.

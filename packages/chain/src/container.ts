@@ -1,6 +1,6 @@
 // Container preparation: what must exist before files can be written, and what it costs (read LIVE from chain).
 // Fees are owner-adjustable and changed since third-party notes were written, so nothing here is hard-coded.
-import { createPublicClient, encodeFunctionData, formatEther, http, type PublicClient } from 'viem';
+import { createPublicClient, encodeFunctionData, formatEther, http, parseEventLogs, type Log, type PublicClient } from 'viem';
 import { bindingAbi, circuitsAbi, factoryAbi, openerAbi, transistorsAbi } from './abi.ts';
 import type { Address, ChainConfig, Hex } from './config.ts';
 
@@ -109,33 +109,92 @@ export async function quoteSetup(cfg: ChainConfig, st: ContainerState, months = 
   };
 }
 
-/** Optional: acquire a circuit on an existing processor (mint 1 NAND, tape out a 1-gate circuit). Fees read live. */
-export async function quoteCircuitAcquisition(cfg: ChainConfig, cpuNumber: bigint, client: PublicClient = clientFor(cfg)) {
-  const circuits = (await client.readContract({ address: cfg.factory, abi: factoryAbi, functionName: 'cpuAt', args: [cpuNumber] })) as Address;
+export interface CircuitAcquisitionQuote {
+  cpuNumber: string;
+  circuits: Address;
+  transistors: Address;
+  hasCapacity: boolean;
+  gasPriceWei: string;
+  steps: SetupStep[];
+  totalValueWei: string;
+  totalValueOKB: string;
+  note: string;
+}
+
+/** Processors (CPUs) are numbered from 0 on the factory. Returns null past the last one. */
+async function processorAt(cfg: ChainConfig, cpuNumber: bigint, client: PublicClient): Promise<{ circuits: Address; transistors: Address } | null> {
+  const circuits = (await client.readContract({ address: cfg.factory, abi: factoryAbi, functionName: 'cpuAt', args: [cpuNumber] }).catch(() => null)) as Address | null;
+  if (!circuits || /^0x0{40}$/i.test(circuits)) return null;
   const transistors = (await client.readContract({ address: circuits, abi: circuitsAbi, functionName: 'transistors' })) as Address;
-  const [mintPrice, protocolFee, tapeoutFee, cap, minted] = await Promise.all([
+  return { circuits, transistors };
+}
+
+/**
+ * First existing processor, from `start`, that can still mint a transistor. New users take a circuit on an existing
+ * processor because `createCPU` reverts on the live factory (evidence/PHASE0-GO-NO-GO.md). Bounded scan; null if none.
+ */
+export async function findProcessorWithCapacity(cfg: ChainConfig, client: PublicClient = clientFor(cfg), start = 0n, maxScan = 64): Promise<bigint | null> {
+  for (let i = start; i < start + BigInt(maxScan); i++) {
+    const p = await processorAt(cfg, i, client);
+    if (!p) return null;
+    const [cap, minted] = await Promise.all([
+      client.readContract({ address: p.transistors, abi: transistorsAbi, functionName: 'supplyCap' }) as Promise<bigint>,
+      client.readContract({ address: p.transistors, abi: transistorsAbi, functionName: 'minted' }) as Promise<bigint>,
+    ]);
+    if (minted < cap) return i;
+  }
+  return null;
+}
+
+/** Acquire a circuit on an existing processor: mint 1 NAND transistor, then tape out a 1-gate circuit. Fees read live. */
+export async function quoteCircuitAcquisition(cfg: ChainConfig, cpuNumber: bigint, client: PublicClient = clientFor(cfg)): Promise<CircuitAcquisitionQuote> {
+  const p = await processorAt(cfg, cpuNumber, client);
+  if (!p) throw new Error(`Processor ${cpuNumber} does not exist on this chain.`);
+  const { circuits, transistors } = p;
+  const [mintPrice, protocolFee, tapeoutFee, cap, minted, gasPrice] = await Promise.all([
     client.readContract({ address: transistors, abi: transistorsAbi, functionName: 'mintPrice' }) as Promise<bigint>,
     client.readContract({ address: transistors, abi: transistorsAbi, functionName: 'protocolFee' }) as Promise<bigint>,
     client.readContract({ address: circuits, abi: circuitsAbi, functionName: 'TAPEOUT_FEE' }) as Promise<bigint>,
     client.readContract({ address: transistors, abi: transistorsAbi, functionName: 'supplyCap' }) as Promise<bigint>,
     client.readContract({ address: transistors, abi: transistorsAbi, functionName: 'minted' }) as Promise<bigint>,
+    client.getGasPrice(),
   ]);
   const mintValue = mintPrice + protocolFee;
   return {
+    cpuNumber: cpuNumber.toString(),
     circuits,
     transistors,
     hasCapacity: minted < cap,
+    gasPriceWei: gasPrice.toString(),
     steps: [
-      { id: 'mint', label: 'Mint 1 NAND transistor', to: transistors, data: encodeFunctionData({ abi: transistorsAbi, functionName: 'mint', args: [0n, 1n] }), valueWei: mintValue.toString() },
+      {
+        id: 'mint',
+        label: `Mint 1 NAND transistor on processor ${cpuNumber}`,
+        to: transistors,
+        data: encodeFunctionData({ abi: transistorsAbi, functionName: 'mint', args: [0n, 1n] }),
+        valueWei: mintValue.toString(),
+        valueOKB: formatEther(mintValue),
+        why: 'A circuit is built from transistors. Mint price plus protocol fee, read from the transistor contract.',
+      },
       {
         id: 'tapeout',
-        label: 'Tape out a 1-gate circuit (your site container)',
+        label: 'Tape out a 1-gate circuit (becomes your site container)',
         to: circuits,
         data: encodeFunctionData({ abi: circuitsAbi, functionName: 'tapeout', args: ['0x00000002000003', 2, 1] }),
         valueWei: tapeoutFee.toString(),
+        valueOKB: formatEther(tapeoutFee),
+        why: 'Turns the transistor into a circuit NFT you own. Its number becomes your circuit name. Fee read from the circuits contract.',
       },
     ],
     totalValueWei: (mintValue + tapeoutFee).toString(),
     totalValueOKB: formatEther(mintValue + tapeoutFee),
+    note: 'Read live from the chain. Opening the container and activating its name come next and are priced separately.',
   };
+}
+
+/** The circuit a tape-out transaction created, read from its `TapedOut` log on the given circuits contract. */
+export function circuitFromTapeoutLogs(logs: readonly Log[], circuits: Address, author: string, cpuNumber: bigint): { tokenId: bigint; name: string } | null {
+  const ours = logs.filter((l) => l.address.toLowerCase() === circuits.toLowerCase());
+  const ev = parseEventLogs({ abi: circuitsAbi, logs: ours as Log[], eventName: 'TapedOut' }).find((e) => e.args.author.toLowerCase() === author.toLowerCase());
+  return ev ? { tokenId: ev.args.circuitId, name: `${ev.args.circuitId}.2.${cpuNumber}.tape` } : null;
 }

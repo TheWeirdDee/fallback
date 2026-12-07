@@ -40,34 +40,36 @@ A task is DONE only with a linked artefact. Updated 2026-11-22. **Version contro
 | Customer interviews (≥3) | WAITING_FOR_HUMAN | same |
 | Signed-mirror comparison | WAITING_FOR_HUMAN | same |
 
-## Quality gates (latest run 2026-12-01, after the public-site redesign; earlier records kept alongside)
+## Quality gates (last fully-green run 2026-12-01; later runs kept alongside, including the cross-browser 2026-12-03 runs below)
 | Gate | Status | Result |
 |---|---|---|
 | Vendored kernel integrity | DONE | 15/15 files match the recorded hashes |
 | Typecheck (core, chain, ui, operator, recovery) | DONE | clean (re-run after the UX correction) |
 | Lint (ESLint + jsx-a11y + react-hooks) and Prettier | DONE | clean |
 | Unit tests | DONE | 184/184 (2026-12-01; includes `tests/unit/operator-hardening.test.ts` for audit findings 3, 4, 5) |
-| Integration tests (real contract bytecode on an anvil fork) | DONE | 22/22 on a fork pinned at block 77,353,000 (`integration-2026-12-01.log`, D-025). The audit's 240 s setup timeout was upstream latency, now budgeted |
-| Playwright E2E (public homepage + operator + visitor, fork stack) | DONE | 51/51, 0 flaky, 0 skipped, after the audit fixes, with the recovery portal served from its static export (`e2e-results.json`, `e2e-hardening-2026-12-01.txt`). Two earlier attempts the same afternoon are kept: one invalid (CPU contention from a parallel Linux build), one that exposed two test-harness issues (fixed) |
+| Integration tests (real contract bytecode on an anvil fork) | DONE | 23/23 on 3 Dec 2026, including the new in-app circuit acquisition (find processor, quote, sign mint + tape-out, resolve the owned circuit, then open/activate offered) (`integration-2026-12-03.log`, D-029). Earlier: 22/22 (`integration-2026-12-01.log`, D-025) |
+| Playwright E2E (public homepage + operator + visitor, fork stack) | DONE (chromium) · cross-browser NOT GREEN | Last known-green full run: chromium 51/51, 0 flaky, 0 skipped on 2026-12-01 (`e2e-results.json`, `e2e-hardening-2026-12-01.txt`). Cross-browser runs on 2026-12-03 (`e2e-results-{chromium,firefox,webkit}-2026-12-03.json`) did **not** pass: chromium 20 passed / 12 failed / 19 skipped, firefox 18 / 12 / 21, webkit 39 / 6 failed + 1 timed out / 5 skipped. Root causes (see D-030): (a) two stale copy assertions in `00-homepage.spec.ts` left over from the D-023 redesign (`#who` "web3 front-ends" and the recovery "could not be checked" wording) — fixed; (b) a Firefox crash under axe analysis and a WebKit skip-link focus quirk — harness/browser issues; (c) the visitor tests depend on the journey publish completing, which timed out on chromium ("review publication plan") and crashed on firefox, so most visitor failures are cascade, not independent regressions; (d) WebKit-only cookie/sandbox/supersession failures — not yet root-caused. A fresh green cross-browser run after these fixes has **not** been recorded |
 | axe (WCAG 2.2 A/AA tags) on all main routes | DONE | 65 scan files, 0 violations of any impact, including the homepage with animations on after a full scroll (`evidence/accessibility/`) |
 | Viewports 320/360/390/768/1024/1280/1440, no horizontal overflow, screenshots | DONE | 142 screenshots (`evidence/frontend/`) |
 | Production builds of both apps | DONE | both build |
 | Clean install in a scratch copy (plain `npm install`, no flags) | DONE | install, vendor check, typecheck, lint, 145 unit, both builds pass (`cleanroom.log`). The first attempt found a real ESLint peer-dependency conflict, fixed by pinning ESLint 9 (`cleanroom-attempt1-eslint-peer-conflict.log`) |
 | Public homepage / recovery landing / sign-in reviewed by eye at 390 and 1440 px (full-page captures in `evidence/frontend/home-full-*`, `recovery-landing-*`, `operator-login-*`) | DONE | by the build agent, not by an uncoached user; the "stranger can follow it" test is still a human task |
-| Manual QA with a real screen reader, Firefox/Safari, devices | NOT PERFORMED | `evidence/accessibility/MANUAL-REVIEW.md` |
+| Screen-reader proxy audit (accessibility tree, names, landmarks, headings, Tab order) | DONE for public pages | 7 public pages, 0 flags (`evidence/verification/screen-reader-proxy-public.md`, tool `scripts/sr-audit.mjs`). Not a human session |
+| Manual QA with a real screen reader (NVDA/Narrator/VoiceOver), real Safari, devices | NOT PERFORMED | needs a person (`evidence/accessibility/MANUAL-REVIEW.md`) |
 | Linux install + CI `check` job | DONE locally | `npm ci`, vendor 15/15, typecheck, lint, 184 unit, mainnet static export served and probed, operator build, on WSL Ubuntu 24.04 (`evidence/verification/linux-ci-and-static-export-2026-12-01.txt`); not yet re-run on GitHub |
 | Audit findings (evidence/AUDIT-2026-12-01.md) | DONE | all 12 addressed (D-022, D-024, D-026); viewer fix confirmed by the audit's own probe (`evidence/viewer-probe-after-fix-2026-12-01.json`) |
 | License | DONE | MIT (`LICENSE`) |
 | Deployment / public access link | DONE | Railway: https://operator-production-23820637.up.railway.app and https://fallback-recovery.vercel.app (mainnet settings, two hostnames). Production smoke tests 3/3 incl. a live X Layer mainnet read from a real browser (`evidence/verification/prod-smoke-2026-12-01.txt`, `prod-live-mainnet-read.json`) |
-| GitHub CI | DONE | `check` and `integration-and-e2e` jobs green on GitHub (run 46657659618) |
+| GitHub CI | FIX IN WORKING TREE, NOT PUSHED | Latest `main` run 46722601860 (1 Dec) **failed**: axe `document-title` on the release page after verification (streamed metadata left the page briefly untitled), cascading to 10 failures. Fixed with `htmlLimitedBots: /.*/` in `apps/operator/next.config.ts` (D-029); green on GitHub only after it is pushed. Earlier green run: 46657659618 |
 | Demo recording | NOT PRODUCED | `docs/product/DEMO-SCRIPT.md` |
-| Competition rules / deadline reconfirmation | NOT DONE | needs the official page; PRD: 7 Dec 2026 23:59 UTC (provisional) |
+| Competition rules / deadline reconfirmation | DONE (3 Dec 2026) | Official page https://web3.okx.com/xlayer/build-x-series: event "X Layer TapeOut Accelerate", Google Form submission, deadline 7 Dec 2026 23:59 UTC (still marked provisional), video recommended ≤ 3 min as a judging criterion (`docs/product/SUBMISSION.md`) |
 
 ## Remaining, all needing a human
 1. **Mainnet publication** and read-back (`MANUAL_ACTION_REQUIRED.md`).
 2. External uncoached testers, customer interviews, signed-mirror baseline (`docs/product/VALIDATION-PROTOCOLS.md`).
 3. Demo recording; reconfirm rules/deadline; submit (needs the owner's authorisation).
 4. Person-run screen-reader, Firefox, Safari and device testing.
+5. Re-run the cross-browser E2E suite (chromium/firefox/webkit) after the 12-03 failures were reconciled (stale copy assertions fixed; see D-030). The last recorded cross-browser run was not green, so no green cross-browser result exists yet.
 
 ## 2026-12-01 build audit
 - Audited Git history, critical implementation paths, copy, deployment configuration and byte-identical duplicate documents. Findings remain open; see `evidence/AUDIT-2026-12-01.md`.

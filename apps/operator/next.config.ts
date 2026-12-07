@@ -5,6 +5,10 @@ const config: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   serverExternalPackages: ['node:sqlite'],
+  // Disable streaming metadata: the signed-in pages are dynamic, so Next.js would otherwise append <title> to <body>
+  // after the UI, leaving a moment with no document title (axe `document-title`, serious; CI run 46722601860). Screen
+  // readers announce the title first, so every page must arrive with it in <head>. (next/dist/docs: htmlLimitedBots)
+  htmlLimitedBots: /.*/,
   async headers() {
     // The dashboard never renders untrusted site content. Strict CSP; no framing; no wallet-injected third parties.
     const csp = [

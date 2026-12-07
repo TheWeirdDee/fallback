@@ -32,9 +32,13 @@ import {
   aggregatePublication,
   buildPublicationPlan,
   classifyTransaction,
+  circuitFromTapeoutLogs,
   clientFor,
   DEFAULT_POLICY,
+  findProcessorWithCapacity,
+  quoteCircuitAcquisition,
   quoteSetup,
+  type CircuitAcquisitionQuote,
   readContainerState,
   registryAbi,
   remainingTransactions,
@@ -306,6 +310,34 @@ export async function setupQuote(circuitName: string, wallet: string): Promise<P
   return { ready: true, state };
 }
 
+/** For operators with no circuit yet: the first processor with mint capacity and the live cost of mint + tape-out. */
+export async function circuitAcquisitionQuote(): Promise<CircuitAcquisitionQuote> {
+  const cfg = appConfig().chain;
+  const client = clientFor(cfg);
+  const cpu = await findProcessorWithCapacity(cfg, client).catch(() => {
+    throw new ServiceError(502, 'CHAIN_UNAVAILABLE', 'Could not read the TapeOut processors from X Layer right now. Try again shortly.');
+  });
+  if (cpu === null) throw new ServiceError(409, 'NO_CAPACITY', 'No existing TapeOut processor on this chain can mint a new transistor right now.');
+  return quoteCircuitAcquisition(cfg, cpu, client);
+}
+
+/**
+ * Which circuit a confirmed tape-out created. The server re-reads the receipt from the chain instead of trusting the
+ * browser, and only accepts a successful tape-out on that processor authored by the signed-in operator.
+ */
+export async function circuitFromTapeout(hash: string, cpuNumber: string, operator: string): Promise<{ name: string }> {
+  if (!/^0x[0-9a-fA-F]{64}$/.test(hash) || !/^(0|[1-9][0-9]{0,5})$/.test(cpuNumber)) throw new ServiceError(400, 'BAD_REQUEST', 'A transaction hash and processor number are required.');
+  const cfg = appConfig().chain;
+  const client = clientFor(cfg);
+  const receipt = await client.getTransactionReceipt({ hash: hash as `0x${string}` }).catch(() => null);
+  if (!receipt) throw new ServiceError(404, 'TX_NOT_FOUND', 'That transaction is not mined on this chain yet. Wait for it to confirm, then try again.');
+  if (receipt.status !== 'success') throw new ServiceError(409, 'TX_REVERTED', 'That tape-out transaction reverted, so no circuit was created.');
+  const quote = await quoteCircuitAcquisition(cfg, BigInt(cpuNumber), client);
+  const found = circuitFromTapeoutLogs(receipt.logs, quote.circuits, operator, BigInt(cpuNumber));
+  if (!found) throw new ServiceError(409, 'NO_CIRCUIT', 'That transaction did not tape out a circuit for the signed-in wallet on this processor.');
+  return { name: found.name };
+}
+
 export async function prepareRelease(id: string, circuitName: string, wallet: string, actor: string): Promise<PrepareResult> {
   const cfg = appConfig().chain;
   const rel = get(id);
@@ -315,15 +347,19 @@ export async function prepareRelease(id: string, circuitName: string, wallet: st
     throw new ServiceError(409, 'ILLEGAL_TRANSITION', `Release is ${r.state}; the container can only be chosen before publication starts.`);
   const q = await setupQuote(circuitName, wallet);
   if (!q.ready || !q.state) return q;
-  // Never write into the container the current approved release lives in: its recovery link would stop matching the moment the
-  // first file is replaced, long before the new release is verified and approved (audit 2026-12-01, finding 2).
-  const live = db().prepare("SELECT id, version FROM releases WHERE state = 'APPROVED_CURRENT' AND lower(container) = ? AND id != ?").get(q.state.container.toLowerCase(), id) as
-    { id: string; version: string } | undefined;
+  // Never write into a container that holds an approved release, current or superseded: recovery links for it may already be
+  // shared, and they would stop matching the moment the first file is replaced (audit 2026-12-01, finding 2; review 2026-12-03:
+  // a shared link must keep opening while its release's files stay on chain, so Fallback itself must never change them).
+  const live = db()
+    .prepare("SELECT id, version, state FROM releases WHERE state IN ('APPROVED_CURRENT','SUPERSEDED') AND lower(container) = ? AND id != ?")
+    .get(q.state.container.toLowerCase(), id) as { id: string; version: string; state: string } | undefined;
   if (live)
     throw new ServiceError(
       409,
       'CONTAINER_IN_USE',
-      `${q.state.name} holds the current approved release (version ${live.version}). Publishing here would change the files its recovery link checks before this release is approved. Choose a different circuit for this release.`,
+      live.state === 'APPROVED_CURRENT'
+        ? `${q.state.name} holds the current approved release (version ${live.version}). Publishing here would change the files its recovery link checks before this release is approved. Choose a different circuit for this release.`
+        : `${q.state.name} holds an earlier approved release (version ${live.version}) whose recovery links may already be shared. Publishing here would make those links stop opening. Choose a different circuit for this release.`,
     );
   const manifest = JSON.parse(r.manifest_json!) as Manifest;
   const digest = r.manifest_digest!;

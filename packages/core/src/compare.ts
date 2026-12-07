@@ -1,6 +1,6 @@
 // Pure comparison of what the chain returned against the manifest. No I/O. The chain layer produces
 // `Observation`; this function decides the verdict. It can never return MATCH unless EVERY condition holds.
-import { type Manifest, MANIFEST_PATH, expectedOnchainPaths } from './manifest.ts';
+import { type Manifest, expectedOnchainPaths } from './manifest.ts';
 import { comparePaths } from './path.ts';
 
 export type FileVerdict = 'MATCH' | 'HASH_MISMATCH' | 'SIZE_MISMATCH' | 'MISSING' | 'UNEXPECTED' | 'INCOMPLETE' | 'NO_ONCHAIN_HASH' | 'UNREADABLE';
@@ -50,7 +50,6 @@ export interface CompareResult {
 const ZERO = '0x' + '0'.repeat(64);
 
 export function compareToManifest(manifest: Manifest, obs: Observation): CompareResult {
-  const expected = new Map(manifest.files.map((f) => [f.path, f]));
   const byPath = new Map(obs.files.map((f) => [f.path, f]));
   const results: FileResult[] = [];
 
@@ -91,10 +90,11 @@ export function compareToManifest(manifest: Manifest, obs: Observation): Compare
     results.push({ ...base, observedSha256, observedSize, verdict: 'MATCH' });
   }
 
-  // anything on chain that the manifest does not know about (other than the manifest document) is drift
+  // anything on chain that the manifest does not know about (other than the manifest document) is drift.
+  // expectedOnchainPaths already contains every manifest file plus the manifest document, so `allowed` alone is sufficient.
   const allowed = new Set(expectedOnchainPaths(manifest));
   for (const p of [...obs.listedPaths].sort(comparePaths)) {
-    if (!allowed.has(p) && !expected.has(p)) results.push({ path: p, verdict: 'UNEXPECTED', note: 'Present on chain but not in the approved manifest.' });
+    if (!allowed.has(p)) results.push({ path: p, verdict: 'UNEXPECTED', note: 'Present on chain but not in the approved manifest.' });
   }
 
   const counts: Record<FileVerdict, number> = { MATCH: 0, HASH_MISMATCH: 0, SIZE_MISMATCH: 0, MISSING: 0, UNEXPECTED: 0, INCOMPLETE: 0, NO_ONCHAIN_HASH: 0, UNREADABLE: 0 };
@@ -118,6 +118,5 @@ export function compareToManifest(manifest: Manifest, obs: Observation): Compare
     summary = `${verified} of ${expectedFiles} files match; the rest are missing, incomplete or unreadable.`;
   }
   results.sort((a, b) => comparePaths(a.path, b.path));
-  void MANIFEST_PATH;
   return { verdict, files: results, counts, verifiedFiles: verified, expectedFiles, summary };
 }

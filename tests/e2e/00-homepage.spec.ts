@@ -41,7 +41,7 @@ test.describe('public homepage', () => {
     // four named steps
     for (const step of ['Publish', 'Verify independently', 'Approve', 'Share the recovery link']) await expect(page.getByRole('heading', { name: step, exact: true })).toBeVisible();
     // audiences and use cases
-    for (const who of [/web3 front-ends/i, /developers and release engineers/i, /agencies/i, /docs, status and marketing sites/i]) await expect(page.locator('#who')).toContainText(who);
+    for (const who of [/web3 teams in an incident/i, /developers and release engineers/i, /agencies/i, /docs, status and marketing sites/i]) await expect(page.locator('#who')).toContainText(who);
     await expect(page.locator('#use-cases')).toContainText(/hosting account suspended/i);
     // the hackathon asks how TapeOut is used: name the exact pieces
     for (const t of [/DeWEB SiteRegistry/, /TapeOut circuits and containers/, /TapeKit kernel/, /chain 196/, /37c617e/]) await expect(page.locator('#ecosystem')).toContainText(t);
@@ -159,7 +159,7 @@ test.describe('public homepage', () => {
     await expect(rp.getByRole('main')).toContainText(/you need a link from the website.s owner/i);
     await expect(rp.getByRole('main')).toContainText(/files match/i);
     await expect(rp.getByRole('main')).toContainText(/files differ/i);
-    await expect(rp.getByRole('main')).toContainText(/could not be checked/i);
+    await expect(rp.getByRole('main')).toContainText(/can[’']t confirm/i);
     await expect(rp.getByRole('main')).toContainText(/does not mean the code is free of bugs/i);
     expect(await rp.evaluate(() => document.cookie)).toBe('');
     expect(await rp.evaluate(() => 'ethereum' in window)).toBe(false);
@@ -226,17 +226,19 @@ test.describe('public homepage', () => {
     }
   });
 
-  test('keyboard users reach the main content and every control shows focus', async ({ page }) => {
+  test('keyboard users reach the main content and every control shows focus', async ({ page, browserName }) => {
+    // Safari/WebKit only moves focus to links with Option+Tab unless "Press Tab to highlight each item" is enabled
+    const TAB = browserName === 'webkit' ? 'Alt+Tab' : 'Tab';
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/');
-    await page.keyboard.press('Tab');
+    await page.keyboard.press(TAB);
     await expect(page.getByRole('link', { name: /skip to main content/i })).toBeFocused();
     await page.keyboard.press('Enter');
     await expect(page.locator('#main')).toBeFocused();
     // tab through the header: each focused element has a visible focus indicator
     await page.goto('/');
     for (let i = 0; i < 8; i++) {
-      await page.keyboard.press('Tab');
+      await page.keyboard.press(TAB);
       const ok = await page.evaluate(() => {
         const el = document.activeElement as HTMLElement | null;
         if (!el || el === document.body) return true;

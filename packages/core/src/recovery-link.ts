@@ -14,8 +14,8 @@ export const RecoveryPayloadSchema = z.object({
   container: addr,
   circuits: addr,
   tokenId: z.string().regex(/^[1-9][0-9]{0,40}$/),
-  /** processor number + area code give the on-chain name; kept so the viewer can show the canonical name */
-  name: z.string().regex(/^[1-9][0-9]*\.[0-9]+\.[0-9]+\.tape$/),
+  /** tokenId + area code + processor number give the on-chain name; X Layer is area 2, so the area is fixed */
+  name: z.string().regex(/^[1-9][0-9]*\.2\.[0-9]+\.tape$/),
   releaseId: z.string().regex(/^rel_[0-9a-f]{24}$/),
   manifestDigest: z.string().regex(DIGEST_RE),
   version: z.string().min(1).max(64),

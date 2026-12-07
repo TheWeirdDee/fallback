@@ -33,7 +33,9 @@ export const ALLOWED_TYPES: Readonly<Record<string, TypeInfo>> = Object.freeze({
   woff2: T('font/woff2', false),
   ttf: T('font/ttf', false),
   otf: T('font/otf', false),
-  wasm: T('application/wasm', false),
+  // .wasm is deliberately NOT allowed: the recovery viewer's CSP does not grant 'wasm-unsafe-eval', so a
+  // wasm file would pass validation and verify as MATCH yet be inert. Rejecting it keeps the validator and
+  // the viewer consistent (fail-closed at upload instead of silently serving a dead file).
   mp3: T('audio/mpeg', false),
   mp4: T('video/mp4', false),
   webm: T('video/webm', false),

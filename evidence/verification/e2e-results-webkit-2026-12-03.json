@@ -1,0 +1,2674 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\DELL\\Desktop\\fallback\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--reporter=list,json"
+    ],
+    "configFile": "C:\\Users\\DELL\\Desktop\\fallback\\playwright.config.ts",
+    "rootDir": "C:/Users/DELL/Desktop/fallback/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/DELL/Desktop/fallback/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "C:/Users/DELL/Desktop/fallback/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "/.*\\.spec\\.ts/"
+        ],
+        "timeout": 300000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\DELL\\Desktop\\fallback\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "webkit",
+        "testDir": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e",
+        "snapshotDir": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 300000,
+        "use": {
+          "baseURL": "http://operator.localhost:3000",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "off",
+          "actionTimeout": 30000,
+          "reducedMotion": "reduce",
+          "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1792,
+            "height": 1120
+          },
+          "deviceScaleFactor": 2,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "webkit"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "webkit"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": {
+      "command": "node tests/e2e/run-stack.mjs",
+      "url": "http://localhost:3000/login",
+      "reuseExistingServer": false,
+      "timeout": 360000,
+      "stdout": "pipe",
+      "stderr": "pipe"
+    }
+  },
+  "suites": [
+    {
+      "title": "00-homepage.spec.ts",
+      "file": "00-homepage.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "public homepage",
+          "file": "00-homepage.spec.ts",
+          "line": 16,
+          "column": 6,
+          "specs": [
+            {
+              "title": "a first-time visitor learns what Fallback is, why it matters and what to do next",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 22617,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#who')\nExpected pattern: \u001b[32m/web3 front-ends/i\u001b[39m\nReceived string:  \u001b[31m\"06 / Who it’s forFor teams whose users can’t be left at a dead link.Web3 teams in an incidentProtocols, DAOs and wallets: keep incident pages, docs and emergency instructions reachable and checkable when the hosted site is down or disputed. Static content only: visitors cannot transact from the copy.Developers and release engineersPin every approved build by hash, somewhere your hosting provider does not control.AgenciesHand each client a recovery link and an evidence report of what was approved, and when.Docs, status and marketing sitesAny static site that has to stay reachable, Web2 included. No visitor ever needs a wallet.Use cases01Hosting account suspended or lockedThe recovery link does not depend on that account.02A bad or tampered deploy goes liveUsers can open the release you approved and see, file by file, that it matches.03Domain or DNS troubleThe recovery page lives at its own address, separate from your site.04Planned migrationShare the link in advance so users have a working version while you move.\"\u001b[39m\nTimeout: 20000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('#who') with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for locator('#who')\u001b[22m\n\u001b[2m    41 × locator resolved to <section id=\"who\" aria-labelledby=\"who-h\" class=\"scroll-mt-12 lg:mt-14 py-16 sm:py-20 lg:py-24\">…</section>\u001b[22m\n\u001b[2m       - unexpected value \"06 / Who it’s forFor teams whose users can’t be left at a dead link.Web3 teams in an incidentProtocols, DAOs and wallets: keep incident pages, docs and emergency instructions reachable and checkable when the hosted site is down or disputed. Static content only: visitors cannot transact from the copy.Developers and release engineersPin every approved build by hash, somewhere your hosting provider does not control.AgenciesHand each client a recovery link and an evidence report of what was approved, and when.Docs, status and marketing sitesAny static site that has to stay reachable, Web2 included. No visitor ever needs a wallet.Use cases01Hosting account suspended or lockedThe recovery link does not depend on that account.02A bad or tampered deploy goes liveUsers can open the release you approved and see, file by file, that it matches.03Domain or DNS troubleThe recovery page lives at its own address, separate from your site.04Planned migrationShare the link in advance so users have a working version while you move.\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#who')\nExpected pattern: \u001b[32m/web3 front-ends/i\u001b[39m\nReceived string:  \u001b[31m\"06 / Who it’s forFor teams whose users can’t be left at a dead link.Web3 teams in an incidentProtocols, DAOs and wallets: keep incident pages, docs and emergency instructions reachable and checkable when the hosted site is down or disputed. Static content only: visitors cannot transact from the copy.Developers and release engineersPin every approved build by hash, somewhere your hosting provider does not control.AgenciesHand each client a recovery link and an evidence report of what was approved, and when.Docs, status and marketing sitesAny static site that has to stay reachable, Web2 included. No visitor ever needs a wallet.Use cases01Hosting account suspended or lockedThe recovery link does not depend on that account.02A bad or tampered deploy goes liveUsers can open the release you approved and see, file by file, that it matches.03Domain or DNS troubleThe recovery page lives at its own address, separate from your site.04Planned migrationShare the link in advance so users have a working version while you move.\"\u001b[39m\nTimeout: 20000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('#who') with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for locator('#who')\u001b[22m\n\u001b[2m    41 × locator resolved to <section id=\"who\" aria-labelledby=\"who-h\" class=\"scroll-mt-12 lg:mt-14 py-16 sm:py-20 lg:py-24\">…</section>\u001b[22m\n\u001b[2m       - unexpected value \"06 / Who it’s forFor teams whose users can’t be left at a dead link.Web3 teams in an incidentProtocols, DAOs and wallets: keep incident pages, docs and emergency instructions reachable and checkable when the hosted site is down or disputed. Static content only: visitors cannot transact from the copy.Developers and release engineersPin every approved build by hash, somewhere your hosting provider does not control.AgenciesHand each client a recovery link and an evidence report of what was approved, and when.Docs, status and marketing sitesAny static site that has to stay reachable, Web2 included. No visitor ever needs a wallet.Use cases01Hosting account suspended or lockedThe recovery link does not depend on that account.02A bad or tampered deploy goes liveUsers can open the release you approved and see, file by file, that it matches.03Domain or DNS troubleThe recovery page lives at its own address, separate from your site.04Planned migrationShare the link in advance so users have a working version while you move.\"\u001b[22m\n\n    at C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\00-homepage.spec.ts:44:167",
+                        "location": {
+                          "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\00-homepage.spec.ts",
+                          "column": 167,
+                          "line": 44
+                        },
+                        "snippet": " \u001b[90m 42 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m step \u001b[36mof\u001b[39m [\u001b[32m'Publish'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'Verify independently'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'Approve'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'Share the recovery link'\u001b[39m]) \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'heading'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m step\u001b[33m,\u001b[39m exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m 43 |\u001b[39m     \u001b[90m// audiences and use cases\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 44 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m who \u001b[36mof\u001b[39m [\u001b[35m/web3 front-ends/i\u001b[39m\u001b[33m,\u001b[39m \u001b[35m/developers and release engineers/i\u001b[39m\u001b[33m,\u001b[39m \u001b[35m/agencies/i\u001b[39m\u001b[33m,\u001b[39m \u001b[35m/docs, status and marketing sites/i\u001b[39m]) \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'#who'\u001b[39m))\u001b[33m.\u001b[39mtoContainText(who)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                                                                                                       \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 45 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'#use-cases'\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[35m/hosting account suspended/i\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 46 |\u001b[39m     \u001b[90m// the hackathon asks how TapeOut is used: name the exact pieces\u001b[39m\n \u001b[90m 47 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m t \u001b[36mof\u001b[39m [\u001b[35m/DeWEB SiteRegistry/\u001b[39m\u001b[33m,\u001b[39m \u001b[35m/TapeOut circuits and containers/\u001b[39m\u001b[33m,\u001b[39m \u001b[35m/TapeKit kernel/\u001b[39m\u001b[33m,\u001b[39m \u001b[35m/chain 196/\u001b[39m\u001b[33m,\u001b[39m \u001b[35m/37c617e/\u001b[39m]) \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'#ecosystem'\u001b[39m))\u001b[33m.\u001b[39mtoContainText(t)\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\00-homepage.spec.ts",
+                            "column": 167,
+                            "line": 44
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#who')\nExpected pattern: \u001b[32m/web3 front-ends/i\u001b[39m\nReceived string:  \u001b[31m\"06 / Who it’s forFor teams whose users can’t be left at a dead link.Web3 teams in an incidentProtocols, DAOs and wallets: keep incident pages, docs and emergency instructions reachable and checkable when the hosted site is down or disputed. Static content only: visitors cannot transact from the copy.Developers and release engineersPin every approved build by hash, somewhere your hosting provider does not control.AgenciesHand each client a recovery link and an evidence report of what was approved, and when.Docs, status and marketing sitesAny static site that has to stay reachable, Web2 included. No visitor ever needs a wallet.Use cases01Hosting account suspended or lockedThe recovery link does not depend on that account.02A bad or tampered deploy goes liveUsers can open the release you approved and see, file by file, that it matches.03Domain or DNS troubleThe recovery page lives at its own address, separate from your site.04Planned migrationShare the link in advance so users have a working version while you move.\"\u001b[39m\nTimeout: 20000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('#who') with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for locator('#who')\u001b[22m\n\u001b[2m    41 × locator resolved to <section id=\"who\" aria-labelledby=\"who-h\" class=\"scroll-mt-12 lg:mt-14 py-16 sm:py-20 lg:py-24\">…</section>\u001b[22m\n\u001b[2m       - unexpected value \"06 / Who it’s forFor teams whose users can’t be left at a dead link.Web3 teams in an incidentProtocols, DAOs and wallets: keep incident pages, docs and emergency instructions reachable and checkable when the hosted site is down or disputed. Static content only: visitors cannot transact from the copy.Developers and release engineersPin every approved build by hash, somewhere your hosting provider does not control.AgenciesHand each client a recovery link and an evidence report of what was approved, and when.Docs, status and marketing sitesAny static site that has to stay reachable, Web2 included. No visitor ever needs a wallet.Use cases01Hosting account suspended or lockedThe recovery link does not depend on that account.02A bad or tampered deploy goes liveUsers can open the release you approved and see, file by file, that it matches.03Domain or DNS troubleThe recovery page lives at its own address, separate from your site.04Planned migrationShare the link in advance so users have a working version while you move.\"\u001b[22m\n\n\n  42 |     for (const step of ['Publish', 'Verify independently', 'Approve', 'Share the recovery link']) await expect(page.getByRole('heading', { name: step, exact: true })).toBeVisible();\n  43 |     // audiences and use cases\n> 44 |     for (const who of [/web3 front-ends/i, /developers and release engineers/i, /agencies/i, /docs, status and marketing sites/i]) await expect(page.locator('#who')).toContainText(who);\n     |                                                                                                                                                                       ^\n  45 |     await expect(page.locator('#use-cases')).toContainText(/hosting account suspended/i);\n  46 |     // the hackathon asks how TapeOut is used: name the exact pieces\n  47 |     for (const t of [/DeWEB SiteRegistry/, /TapeOut circuits and containers/, /TapeKit kernel/, /chain 196/, /37c617e/]) await expect(page.locator('#ecosystem')).toContainText(t);\n    at C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\00-homepage.spec.ts:44:167"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T14:17:16.162Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\00-homepage-public-homepag-b6940-matters-and-what-to-do-next-webkit\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\00-homepage-public-homepag-b6940-matters-and-what-to-do-next-webkit\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\00-homepage-public-homepag-b6940-matters-and-what-to-do-next-webkit\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\00-homepage.spec.ts",
+                        "column": 167,
+                        "line": 44
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "64fcc2313ceb69e10595-d418bfeee70f3a980ef9",
+              "file": "00-homepage.spec.ts",
+              "line": 17,
+              "column": 3
+            },
+            {
+              "title": "every header, body and footer link goes somewhere real",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 9941,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T14:17:42.685Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "64fcc2313ceb69e10595-ec81ea29d6c4886f46e9",
+              "file": "00-homepage.spec.ts",
+              "line": 85,
+              "column": 3
+            },
+            {
+              "title": "homepage → operator sign-in, and the sign-in page leads back to the product",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3129,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T14:17:52.739Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "64fcc2313ceb69e10595-49befb658c7fdd415074",
+              "file": "00-homepage.spec.ts",
+              "line": 119,
+              "column": 3
+            },
+            {
+              "title": "homepage → recovery explanation, which stands on its own without any link",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 26755,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('main')\nExpected pattern: \u001b[32m/could not be checked/i\u001b[39m\nReceived string:  \u001b[31m\"For visitorsOpen a recovery linkIf a website you rely on is down or behaving strangely, its team may have shared a recovery link with you. This page checks the files behind that link against the release the team approved, then lets you open a static copy of the site. No account, wallet or install.You need a link from the website’s owner. This page cannot look a site up by name, and it has nothing to check without a link.Recovery linkPaste the link the publisher gave you.Check this linkHow it worksWhat happens when you check a link01Paste the linkThe website’s team gave you a recovery link in advance. Everything that identifies the release is inside it.02Your browser checksIt reads the release’s files from X Layer through more than one independent node, and compares every file with the release the team approved.03You get a plain resultFiles match, files differ, or it can’t confirm the release. Only a complete, exact match lets you open the copy.ResultsWhat you will seeFiles matchEvery file is identical to the approved release. You can open the static copy.Files differA file was changed, or a file that is not part of the approved release was added. The copy is not opened, and the page lists what differs.Can’t confirmApproved files are missing or incomplete on the chain, or the nodes disagreed or could not be reached. That is never treated as a pass. Try again later.Where to get a link you can rely onUse a link the publisher announced through a channel you already trust, such as their documentation or a pinned announcement. Do not use a link from a search result, a reply or a private message. This page cannot tell a genuine link from a forged one.What this page does not doIt opens a static copy only. Features that need the original servers, databases or accounts will not work.A match does not mean the code is free of bugs or malicious logic.It does not prove the release is the newest one.How Fallback works, in full\"\u001b[39m\nTimeout: 20000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('main') with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('main')\u001b[22m\n\u001b[2m    39 × locator resolved to <main id=\"main\" tabindex=\"-1\" class=\"on-night flex-1 bg-void text-on-night outline-none\">…</main>\u001b[22m\n\u001b[2m       - unexpected value \"For visitorsOpen a recovery linkIf a website you rely on is down or behaving strangely, its team may have shared a recovery link with you. This page checks the files behind that link against the release the team approved, then lets you open a static copy of the site. No account, wallet or install.You need a link from the website’s owner. This page cannot look a site up by name, and it has nothing to check without a link.Recovery linkPaste the link the publisher gave you.Check this linkHow it worksWhat happens when you check a link01Paste the linkThe website’s team gave you a recovery link in advance. Everything that identifies the release is inside it.02Your browser checksIt reads the release’s files from X Layer through more than one independent node, and compares every file with the release the team approved.03You get a plain resultFiles match, files differ, or it can’t confirm the release. Only a complete, exact match lets you open the copy.ResultsWhat you will seeFiles matchEvery file is identical to the approved release. You can open the static copy.Files differA file was changed, or a file that is not part of the approved release was added. The copy is not opened, and the page lists what differs.Can’t confirmApproved files are missing or incomplete on the chain, or the nodes disagreed or could not be reached. That is never treated as a pass. Try again later.Where to get a link you can rely onUse a link the publisher announced through a channel you already trust, such as their documentation or a pinned announcement. Do not use a link from a search result, a reply or a private message. This page cannot tell a genuine link from a forged one.What this page does not doIt opens a static copy only. Features that need the original servers, databases or accounts will not work.A match does not mean the code is free of bugs or malicious logic.It does not prove the release is the newest one.How Fallback works, in full\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('main')\nExpected pattern: \u001b[32m/could not be checked/i\u001b[39m\nReceived string:  \u001b[31m\"For visitorsOpen a recovery linkIf a website you rely on is down or behaving strangely, its team may have shared a recovery link with you. This page checks the files behind that link against the release the team approved, then lets you open a static copy of the site. No account, wallet or install.You need a link from the website’s owner. This page cannot look a site up by name, and it has nothing to check without a link.Recovery linkPaste the link the publisher gave you.Check this linkHow it worksWhat happens when you check a link01Paste the linkThe website’s team gave you a recovery link in advance. Everything that identifies the release is inside it.02Your browser checksIt reads the release’s files from X Layer through more than one independent node, and compares every file with the release the team approved.03You get a plain resultFiles match, files differ, or it can’t confirm the release. Only a complete, exact match lets you open the copy.ResultsWhat you will seeFiles matchEvery file is identical to the approved release. You can open the static copy.Files differA file was changed, or a file that is not part of the approved release was added. The copy is not opened, and the page lists what differs.Can’t confirmApproved files are missing or incomplete on the chain, or the nodes disagreed or could not be reached. That is never treated as a pass. Try again later.Where to get a link you can rely onUse a link the publisher announced through a channel you already trust, such as their documentation or a pinned announcement. Do not use a link from a search result, a reply or a private message. This page cannot tell a genuine link from a forged one.What this page does not doIt opens a static copy only. Features that need the original servers, databases or accounts will not work.A match does not mean the code is free of bugs or malicious logic.It does not prove the release is the newest one.How Fallback works, in full\"\u001b[39m\nTimeout: 20000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('main') with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('main')\u001b[22m\n\u001b[2m    39 × locator resolved to <main id=\"main\" tabindex=\"-1\" class=\"on-night flex-1 bg-void text-on-night outline-none\">…</main>\u001b[22m\n\u001b[2m       - unexpected value \"For visitorsOpen a recovery linkIf a website you rely on is down or behaving strangely, its team may have shared a recovery link with you. This page checks the files behind that link against the release the team approved, then lets you open a static copy of the site. No account, wallet or install.You need a link from the website’s owner. This page cannot look a site up by name, and it has nothing to check without a link.Recovery linkPaste the link the publisher gave you.Check this linkHow it worksWhat happens when you check a link01Paste the linkThe website’s team gave you a recovery link in advance. Everything that identifies the release is inside it.02Your browser checksIt reads the release’s files from X Layer through more than one independent node, and compares every file with the release the team approved.03You get a plain resultFiles match, files differ, or it can’t confirm the release. Only a complete, exact match lets you open the copy.ResultsWhat you will seeFiles matchEvery file is identical to the approved release. You can open the static copy.Files differA file was changed, or a file that is not part of the approved release was added. The copy is not opened, and the page lists what differs.Can’t confirmApproved files are missing or incomplete on the chain, or the nodes disagreed or could not be reached. That is never treated as a pass. Try again later.Where to get a link you can rely onUse a link the publisher announced through a channel you already trust, such as their documentation or a pinned announcement. Do not use a link from a search result, a reply or a private message. This page cannot tell a genuine link from a forged one.What this page does not doIt opens a static copy only. Features that need the original servers, databases or accounts will not work.A match does not mean the code is free of bugs or malicious logic.It does not prove the release is the newest one.How Fallback works, in full\"\u001b[22m\n\n    at C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\00-homepage.spec.ts:162:40",
+                        "location": {
+                          "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\00-homepage.spec.ts",
+                          "column": 40,
+                          "line": 162
+                        },
+                        "snippet": " \u001b[90m 160 |\u001b[39m     \u001b[36mawait\u001b[39m expect(rp\u001b[33m.\u001b[39mgetByRole(\u001b[32m'main'\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[35m/files match/i\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 161 |\u001b[39m     \u001b[36mawait\u001b[39m expect(rp\u001b[33m.\u001b[39mgetByRole(\u001b[32m'main'\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[35m/files differ/i\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 162 |\u001b[39m     \u001b[36mawait\u001b[39m expect(rp\u001b[33m.\u001b[39mgetByRole(\u001b[32m'main'\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[35m/could not be checked/i\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 163 |\u001b[39m     \u001b[36mawait\u001b[39m expect(rp\u001b[33m.\u001b[39mgetByRole(\u001b[32m'main'\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[35m/does not mean the code is free of bugs/i\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 164 |\u001b[39m     expect(\u001b[36mawait\u001b[39m rp\u001b[33m.\u001b[39mevaluate(() \u001b[33m=>\u001b[39m document\u001b[33m.\u001b[39mcookie))\u001b[33m.\u001b[39mtoBe(\u001b[32m''\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 165 |\u001b[39m     expect(\u001b[36mawait\u001b[39m rp\u001b[33m.\u001b[39mevaluate(() \u001b[33m=>\u001b[39m \u001b[32m'ethereum'\u001b[39m \u001b[36min\u001b[39m window))\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\00-homepage.spec.ts",
+                            "column": 40,
+                            "line": 162
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('main')\nExpected pattern: \u001b[32m/could not be checked/i\u001b[39m\nReceived string:  \u001b[31m\"For visitorsOpen a recovery linkIf a website you rely on is down or behaving strangely, its team may have shared a recovery link with you. This page checks the files behind that link against the release the team approved, then lets you open a static copy of the site. No account, wallet or install.You need a link from the website’s owner. This page cannot look a site up by name, and it has nothing to check without a link.Recovery linkPaste the link the publisher gave you.Check this linkHow it worksWhat happens when you check a link01Paste the linkThe website’s team gave you a recovery link in advance. Everything that identifies the release is inside it.02Your browser checksIt reads the release’s files from X Layer through more than one independent node, and compares every file with the release the team approved.03You get a plain resultFiles match, files differ, or it can’t confirm the release. Only a complete, exact match lets you open the copy.ResultsWhat you will seeFiles matchEvery file is identical to the approved release. You can open the static copy.Files differA file was changed, or a file that is not part of the approved release was added. The copy is not opened, and the page lists what differs.Can’t confirmApproved files are missing or incomplete on the chain, or the nodes disagreed or could not be reached. That is never treated as a pass. Try again later.Where to get a link you can rely onUse a link the publisher announced through a channel you already trust, such as their documentation or a pinned announcement. Do not use a link from a search result, a reply or a private message. This page cannot tell a genuine link from a forged one.What this page does not doIt opens a static copy only. Features that need the original servers, databases or accounts will not work.A match does not mean the code is free of bugs or malicious logic.It does not prove the release is the newest one.How Fallback works, in full\"\u001b[39m\nTimeout: 20000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('main') with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('main')\u001b[22m\n\u001b[2m    39 × locator resolved to <main id=\"main\" tabindex=\"-1\" class=\"on-night flex-1 bg-void text-on-night outline-none\">…</main>\u001b[22m\n\u001b[2m       - unexpected value \"For visitorsOpen a recovery linkIf a website you rely on is down or behaving strangely, its team may have shared a recovery link with you. This page checks the files behind that link against the release the team approved, then lets you open a static copy of the site. No account, wallet or install.You need a link from the website’s owner. This page cannot look a site up by name, and it has nothing to check without a link.Recovery linkPaste the link the publisher gave you.Check this linkHow it worksWhat happens when you check a link01Paste the linkThe website’s team gave you a recovery link in advance. Everything that identifies the release is inside it.02Your browser checksIt reads the release’s files from X Layer through more than one independent node, and compares every file with the release the team approved.03You get a plain resultFiles match, files differ, or it can’t confirm the release. Only a complete, exact match lets you open the copy.ResultsWhat you will seeFiles matchEvery file is identical to the approved release. You can open the static copy.Files differA file was changed, or a file that is not part of the approved release was added. The copy is not opened, and the page lists what differs.Can’t confirmApproved files are missing or incomplete on the chain, or the nodes disagreed or could not be reached. That is never treated as a pass. Try again later.Where to get a link you can rely onUse a link the publisher announced through a channel you already trust, such as their documentation or a pinned announcement. Do not use a link from a search result, a reply or a private message. This page cannot tell a genuine link from a forged one.What this page does not doIt opens a static copy only. Features that need the original servers, databases or accounts will not work.A match does not mean the code is free of bugs or malicious logic.It does not prove the release is the newest one.How Fallback works, in full\"\u001b[22m\n\n\n  160 |     await expect(rp.getByRole('main')).toContainText(/files match/i);\n  161 |     await expect(rp.getByRole('main')).toContainText(/files differ/i);\n> 162 |     await expect(rp.getByRole('main')).toContainText(/could not be checked/i);\n      |                                        ^\n  163 |     await expect(rp.getByRole('main')).toContainText(/does not mean the code is free of bugs/i);\n  164 |     expect(await rp.evaluate(() => document.cookie)).toBe('');\n  165 |     expect(await rp.evaluate(() => 'ethereum' in window)).toBe(false);\n    at C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\00-homepage.spec.ts:162:40"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T14:17:55.885Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\00-homepage-public-homepag-d3205-on-its-own-without-any-link-webkit\\test-failed-2.png"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\00-homepage-public-homepag-d3205-on-its-own-without-any-link-webkit\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\00-homepage-public-homepag-d3205-on-its-own-without-any-link-webkit\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\00-homepage-public-homepag-d3205-on-its-own-without-any-link-webkit\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\00-homepage.spec.ts",
+                        "column": 40,
+                        "line": 162
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "64fcc2313ceb69e10595-30630d74912e3eb5e0ef",
+              "file": "00-homepage.spec.ts",
+              "line": 141,
+              "column": 3
+            },
+            {
+              "title": "the homepage works at every viewport: no overflow, readable type, usable navigation, full-page screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 56179,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T14:18:25.145Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "64fcc2313ceb69e10595-bc602a8efb74e3001bc2",
+              "file": "00-homepage.spec.ts",
+              "line": 172,
+              "column": 3
+            },
+            {
+              "title": "keyboard users reach the main content and every control shows focus",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 26055,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeFocused\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('link', { name: /skip to main content/i })\nExpected: focused\nReceived: inactive\nTimeout:  20000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeFocused\" getByRole('link', { name: /skip to main content/i }) with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('link', { name: /skip to main content/i })\u001b[22m\n\u001b[2m    42 × locator resolved to <a href=\"#main\" class=\"sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-surface focus:px-4 focus:py-3 focus:shadow-pop\">Skip to main content</a>\u001b[22m\n\u001b[2m       - unexpected value \"inactive\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeFocused\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('link', { name: /skip to main content/i })\nExpected: focused\nReceived: inactive\nTimeout:  20000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeFocused\" getByRole('link', { name: /skip to main content/i }) with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('link', { name: /skip to main content/i })\u001b[22m\n\u001b[2m    42 × locator resolved to <a href=\"#main\" class=\"sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-surface focus:px-4 focus:py-3 focus:shadow-pop\">Skip to main content</a>\u001b[22m\n\u001b[2m       - unexpected value \"inactive\"\u001b[22m\n\n    at C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\00-homepage.spec.ts:235:77",
+                        "location": {
+                          "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\00-homepage.spec.ts",
+                          "column": 77,
+                          "line": 235
+                        },
+                        "snippet": " \u001b[90m 233 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'/'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 234 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[33mTAB\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 235 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'link'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[35m/skip to main content/i\u001b[39m }))\u001b[33m.\u001b[39mtoBeFocused()\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                             \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 236 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Enter'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 237 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'#main'\u001b[39m))\u001b[33m.\u001b[39mtoBeFocused()\u001b[33m;\u001b[39m\n \u001b[90m 238 |\u001b[39m     \u001b[90m// tab through the header: each focused element has a visible focus indicator\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\00-homepage.spec.ts",
+                            "column": 77,
+                            "line": 235
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeFocused\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('link', { name: /skip to main content/i })\nExpected: focused\nReceived: inactive\nTimeout:  20000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeFocused\" getByRole('link', { name: /skip to main content/i }) with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('link', { name: /skip to main content/i })\u001b[22m\n\u001b[2m    42 × locator resolved to <a href=\"#main\" class=\"sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-surface focus:px-4 focus:py-3 focus:shadow-pop\">Skip to main content</a>\u001b[22m\n\u001b[2m       - unexpected value \"inactive\"\u001b[22m\n\n\n  233 |     await page.goto('/');\n  234 |     await page.keyboard.press(TAB);\n> 235 |     await expect(page.getByRole('link', { name: /skip to main content/i })).toBeFocused();\n      |                                                                             ^\n  236 |     await page.keyboard.press('Enter');\n  237 |     await expect(page.locator('#main')).toBeFocused();\n  238 |     // tab through the header: each focused element has a visible focus indicator\n    at C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\00-homepage.spec.ts:235:77"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T14:19:21.426Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\00-homepage-public-homepag-0ea18-d-every-control-shows-focus-webkit\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\00-homepage-public-homepag-0ea18-d-every-control-shows-focus-webkit\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\00-homepage.spec.ts",
+                        "column": 77,
+                        "line": 235
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "64fcc2313ceb69e10595-89a5c8154d9fe7b38024",
+              "file": "00-homepage.spec.ts",
+              "line": 229,
+              "column": 3
+            },
+            {
+              "title": "the local-preview sign-in cannot exist in a production build, and the server refuses it",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1173,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T14:19:51.424Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "64fcc2313ceb69e10595-8d816c518cd5f53f7c24",
+              "file": "00-homepage.spec.ts",
+              "line": 252,
+              "column": 3
+            },
+            {
+              "title": "error and offline behaviour on public pages is explained, not blank",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3833,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T14:19:53.044Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "64fcc2313ceb69e10595-91448f737ee785efcb1b",
+              "file": "00-homepage.spec.ts",
+              "line": 263,
+              "column": 3
+            },
+            {
+              "title": "the three real recovery outcomes can be explored with the keyboard",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1733,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T14:19:56.903Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "64fcc2313ceb69e10595-e7d1c27ca3e35a586a1c",
+              "file": "00-homepage.spec.ts",
+              "line": 278,
+              "column": 3
+            },
+            {
+              "title": "with motion allowed: smooth scrolling and scroll animations run, nothing stays hidden, no errors",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 16630,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T14:19:58.654Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "64fcc2313ceb69e10595-3f1de3d500bbcc873236",
+              "file": "00-homepage.spec.ts",
+              "line": 296,
+              "column": 3
+            },
+            {
+              "title": "with reduced motion: no smooth scrolling and nothing is ever hidden",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1396,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T14:20:15.324Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "64fcc2313ceb69e10595-5cbb3b032a788e452f2a",
+              "file": "00-homepage.spec.ts",
+              "line": 328,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "01-auth-and-empty.spec.ts",
+      "file": "01-auth-and-empty.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "operator access and first use",
+          "file": "01-auth-and-empty.spec.ts",
+          "line": 6,
+          "column": 6,
+          "specs": [
+            {
+              "title": "1. a fresh operator sees an honest empty state, with no fabricated data",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6204,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T14:20:16.790Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "00a165462766ff1f3071-053b6009da87f54dab8a",
+              "file": "01-auth-and-empty.spec.ts",
+              "line": 7,
+              "column": 3
+            },
+            {
+              "title": "sign-in refuses a wallet that is not the configured operator",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1277,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T14:20:23.009Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "00a165462766ff1f3071-c13151ae1dbf8da08d70",
+              "file": "01-auth-and-empty.spec.ts",
+              "line": 25,
+              "column": 3
+            },
+            {
+              "title": "declining the signature in the wallet leaves the user signed out with a clear message",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1309,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T14:20:24.301Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "00a165462766ff1f3071-4391c864726644f21cd1",
+              "file": "01-auth-and-empty.spec.ts",
+              "line": 33,
+              "column": 3
+            },
+            {
+              "title": "mutating API calls need a session and a same-origin request",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 71,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T14:20:25.626Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "00a165462766ff1f3071-9509cc6c16a150625e86",
+              "file": "01-auth-and-empty.spec.ts",
+              "line": 41,
+              "column": 3
+            },
+            {
+              "title": "unknown pages show a helpful 404",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3901,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T14:20:25.710Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "00a165462766ff1f3071-2338dd56b9e5026cc64a",
+              "file": "01-auth-and-empty.spec.ts",
+              "line": 52,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "02-journey.spec.ts",
+      "file": "02-journey.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "3. an invalid bundle is rejected with actionable reasons and nothing can be published",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\02-journey.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3578,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T14:20:29.673Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\02-journey.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "337b1718c358fc5292ff-435c2bfaf159b9f4f571",
+          "file": "02-journey.spec.ts",
+          "line": 25,
+          "column": 1
+        },
+        {
+          "title": "2. a valid static bundle is accepted and shows its inventory and manifest identity",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\02-journey.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6739,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T14:20:34.807Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\02-journey.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "337b1718c358fc5292ff-2d77270169a344df47c8",
+          "file": "02-journey.spec.ts",
+          "line": 40,
+          "column": 1
+        },
+        {
+          "title": "4. setup and publication go through the wallet, pending is shown until the chain confirms",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 720000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\02-journey.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 502103,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T14:20:41.567Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\02-journey.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "337b1718c358fc5292ff-b5e22bf8413329061adc",
+          "file": "02-journey.spec.ts",
+          "line": 56,
+          "column": 1
+        },
+        {
+          "title": "5. approval is locked before independent verification",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\02-journey.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1824,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T14:29:03.784Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\02-journey.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "337b1718c358fc5292ff-87a9012776cfa8fa06d5",
+          "file": "02-journey.spec.ts",
+          "line": 92,
+          "column": 1
+        },
+        {
+          "title": "7. a hash mismatch on chain fails verification and can never be approved",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\02-journey.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 103394,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T14:29:05.844Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\02-journey.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "337b1718c358fc5292ff-0c09a6c7c28d0fa9ce9b",
+          "file": "02-journey.spec.ts",
+          "line": 102,
+          "column": 1
+        },
+        {
+          "title": "6. independent verification succeeds only after actual retrieval; then the operator explicitly approves",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\02-journey.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 38758,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T14:30:49.827Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\02-journey.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "337b1718c358fc5292ff-529d866b405a4a0fdbd4",
+          "file": "02-journey.spec.ts",
+          "line": 128,
+          "column": 1
+        },
+        {
+          "title": "share: a separate recovery URL is generated and distribution guidance is shown",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\02-journey.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 27342,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T14:31:28.812Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\02-journey.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "337b1718c358fc5292ff-cad0f3b7253bae108f67",
+          "file": "02-journey.spec.ts",
+          "line": 150,
+          "column": 1
+        },
+        {
+          "title": "evidence view separates supplied, computed and observed facts and exports JSON",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\02-journey.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 42802,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T14:31:56.517Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\02-journey.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "337b1718c358fc5292ff-b9ba71c801abc1155813",
+          "file": "02-journey.spec.ts",
+          "line": 165,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "03-visitor.spec.ts",
+      "file": "03-visitor.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "9. a visitor opens the separate recovery URL with no login, wallet or account, even if the operator origin is unreachable",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5489,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T14:32:40.780Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4f4c97a21f0a26ac94f2-e5423cb6128a4b28e0b6",
+          "file": "03-visitor.spec.ts",
+          "line": 9,
+          "column": 1
+        },
+        {
+          "title": "the operator session cookie is never sent to the recovery origin",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1803,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\03-visitor.spec.ts:61:126",
+                    "location": {
+                      "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\03-visitor.spec.ts",
+                      "column": 126,
+                      "line": 61
+                    },
+                    "snippet": " \u001b[90m 59 |\u001b[39m   \u001b[36mconst\u001b[39m { login } \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m \u001b[36mimport\u001b[39m(\u001b[32m'./helpers/ui'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 60 |\u001b[39m   \u001b[36mawait\u001b[39m login(page)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 61 |\u001b[39m   expect((\u001b[36mawait\u001b[39m ctx\u001b[33m.\u001b[39mcookies(\u001b[33mOPERATOR_ORIGIN\u001b[39m))\u001b[33m.\u001b[39msome((c) \u001b[33m=>\u001b[39m c\u001b[33m.\u001b[39mname \u001b[33m===\u001b[39m \u001b[32m'fb_session'\u001b[39m \u001b[33m&&\u001b[39m c\u001b[33m.\u001b[39mhttpOnly \u001b[33m&&\u001b[39m c\u001b[33m.\u001b[39msameSite \u001b[33m===\u001b[39m \u001b[32m'Strict'\u001b[39m))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 62 |\u001b[39m   expect(\u001b[36mawait\u001b[39m ctx\u001b[33m.\u001b[39mcookies(\u001b[33mRECOVERY_ORIGIN\u001b[39m))\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m 63 |\u001b[39m   \u001b[36mconst\u001b[39m seen\u001b[33m:\u001b[39m \u001b[33mArray\u001b[39m\u001b[33m<\u001b[39m{ url\u001b[33m:\u001b[39m string\u001b[33m;\u001b[39m cookie\u001b[33m?\u001b[39m\u001b[33m:\u001b[39m string }\u001b[33m>\u001b[39m \u001b[33m=\u001b[39m []\u001b[33m;\u001b[39m\n \u001b[90m 64 |\u001b[39m   page\u001b[33m.\u001b[39mon(\u001b[32m'request'\u001b[39m\u001b[33m,\u001b[39m (r) \u001b[33m=>\u001b[39m {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\03-visitor.spec.ts",
+                        "column": 126,
+                        "line": 61
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  59 |   const { login } = await import('./helpers/ui');\n  60 |   await login(page);\n> 61 |   expect((await ctx.cookies(OPERATOR_ORIGIN)).some((c) => c.name === 'fb_session' && c.httpOnly && c.sameSite === 'Strict')).toBe(true);\n     |                                                                                                                              ^\n  62 |   expect(await ctx.cookies(RECOVERY_ORIGIN)).toEqual([]);\n  63 |   const seen: Array<{ url: string; cookie?: string }> = [];\n  64 |   page.on('request', (r) => {\n    at C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\03-visitor.spec.ts:61:126"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T14:32:46.307Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\03-visitor-the-operator-se-67c3e-sent-to-the-recovery-origin-webkit\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\03-visitor-the-operator-se-67c3e-sent-to-the-recovery-origin-webkit\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\03-visitor-the-operator-se-67c3e-sent-to-the-recovery-origin-webkit\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\03-visitor.spec.ts",
+                    "column": 126,
+                    "line": 61
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4f4c97a21f0a26ac94f2-51d01085406d54268ffe",
+          "file": "03-visitor.spec.ts",
+          "line": 53,
+          "column": 1
+        },
+        {
+          "title": "10. the recovery copy opens in an isolated sandbox and states its partial-functionality limits",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 23540,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-testid=viewer-frame]').contentFrame().locator('body')\nExpected substring: \u001b[32m\"Harbor Ledger demo changelog\"\u001b[39m\nReceived string:    \u001b[31m\"\"\u001b[39m\nTimeout: 20000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('[data-testid=viewer-frame]').contentFrame().locator('body') with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=viewer-frame]').contentFrame().locator('body')\u001b[22m\n\u001b[2m    37 × locator resolved to <body></body>\u001b[22m\n\u001b[2m       - unexpected value \"\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-testid=viewer-frame]').contentFrame().locator('body')\nExpected substring: \u001b[32m\"Harbor Ledger demo changelog\"\u001b[39m\nReceived string:    \u001b[31m\"\"\u001b[39m\nTimeout: 20000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('[data-testid=viewer-frame]').contentFrame().locator('body') with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=viewer-frame]').contentFrame().locator('body')\u001b[22m\n\u001b[2m    37 × locator resolved to <body></body>\u001b[22m\n\u001b[2m       - unexpected value \"\"\u001b[22m\n\n    at C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\03-visitor.spec.ts:132:81",
+                    "location": {
+                      "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\03-visitor.spec.ts",
+                      "column": 81,
+                      "line": 132
+                    },
+                    "snippet": " \u001b[90m 130 |\u001b[39m   \u001b[90m// in-site navigation stays inside verified files\u001b[39m\n \u001b[90m 131 |\u001b[39m   \u001b[36mawait\u001b[39m frame\u001b[33m.\u001b[39mgetByRole(\u001b[32m'link'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[35m/release changelog/i\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 132 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mframeLocator(\u001b[32m'[data-testid=viewer-frame]'\u001b[39m)\u001b[33m.\u001b[39mlocator(\u001b[32m'body'\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'Harbor Ledger demo changelog'\u001b[39m\u001b[33m,\u001b[39m { timeout\u001b[33m:\u001b[39m \u001b[35m20_000\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                 \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 133 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[35m/exit recovery copy/i\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m 134 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByTestId(\u001b[32m'result'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m 135 |\u001b[39m   \u001b[36mawait\u001b[39m ctx\u001b[33m.\u001b[39mclose()\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\03-visitor.spec.ts",
+                        "column": 81,
+                        "line": 132
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-testid=viewer-frame]').contentFrame().locator('body')\nExpected substring: \u001b[32m\"Harbor Ledger demo changelog\"\u001b[39m\nReceived string:    \u001b[31m\"\"\u001b[39m\nTimeout: 20000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('[data-testid=viewer-frame]').contentFrame().locator('body') with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=viewer-frame]').contentFrame().locator('body')\u001b[22m\n\u001b[2m    37 × locator resolved to <body></body>\u001b[22m\n\u001b[2m       - unexpected value \"\"\u001b[22m\n\n\n  130 |   // in-site navigation stays inside verified files\n  131 |   await frame.getByRole('link', { name: /release changelog/i }).click();\n> 132 |   await expect(page.frameLocator('[data-testid=viewer-frame]').locator('body')).toContainText('Harbor Ledger demo changelog', { timeout: 20_000 });\n      |                                                                                 ^\n  133 |   await page.getByRole('button', { name: /exit recovery copy/i }).click();\n  134 |   await expect(page.getByTestId('result')).toBeVisible();\n  135 |   await ctx.close();\n    at C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\03-visitor.spec.ts:132:81"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T14:32:53.491Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\03-visitor-10-the-recovery-18e3a-artial-functionality-limits-webkit\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\03-visitor-10-the-recovery-18e3a-artial-functionality-limits-webkit\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\03-visitor-10-the-recovery-18e3a-artial-functionality-limits-webkit\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\03-visitor.spec.ts",
+                    "column": 81,
+                    "line": 132
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4f4c97a21f0a26ac94f2-4b14c29379eddea4cbd9",
+          "file": "03-visitor.spec.ts",
+          "line": 74,
+          "column": 1
+        },
+        {
+          "title": "the visitor flow works with the keyboard alone",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 15569,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T14:33:23.166Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4f4c97a21f0a26ac94f2-ced140b8686a16abe865",
+          "file": "03-visitor.spec.ts",
+          "line": 138,
+          "column": 1
+        },
+        {
+          "title": "the landing page needs no link to explain itself and accepts a pasted link",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 13799,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T14:33:39.270Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4f4c97a21f0a26ac94f2-b8bd325ee75997a3e8d1",
+          "file": "03-visitor.spec.ts",
+          "line": 153,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "04-visitor-failures.spec.ts",
+      "file": "04-visitor-failures.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "visitor sees the precise failure, never a green state",
+          "file": "04-visitor-failures.spec.ts",
+          "line": 31,
+          "column": 6,
+          "specs": [
+            {
+              "title": "11a. changed file on chain => File mismatch, recovery copy not offered",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 158696,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T14:33:53.882Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "00c5a3af04f075762055-3e1e1fafb3a7b56b015c",
+              "file": "04-visitor-failures.spec.ts",
+              "line": 32,
+              "column": 3
+            },
+            {
+              "title": "11b. missing file => partial, cannot confirm, not opened",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 116689,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T14:36:32.661Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "00c5a3af04f075762055-0507ffa82a6535a70d86",
+              "file": "04-visitor-failures.spec.ts",
+              "line": 54,
+              "column": 3
+            },
+            {
+              "title": "11c. chain nodes disagree => cannot independently confirm; no majority vote",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1861,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T14:38:29.805Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "00c5a3af04f075762055-8851bfeb5cab3199bddc",
+              "file": "04-visitor-failures.spec.ts",
+              "line": 72,
+              "column": 3
+            },
+            {
+              "title": "11d. wrong chain from a node => verification unavailable",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1363,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T14:38:31.706Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "00c5a3af04f075762055-e0953054290e7d450366",
+              "file": "04-visitor-failures.spec.ts",
+              "line": 81,
+              "column": 3
+            },
+            {
+              "title": "11e. a node is down => verification unavailable with a retry; retry succeeds once it is back",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7166,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T14:38:33.103Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "00c5a3af04f075762055-e510d56d74b71d76d9d0",
+              "file": "04-visitor-failures.spec.ts",
+              "line": 90,
+              "column": 3
+            },
+            {
+              "title": "11f. TapeOut implementation not recognised => refused (fail closed)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2581,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T14:38:40.303Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "00c5a3af04f075762055-7a1e882f96178a19c26f",
+              "file": "04-visitor-failures.spec.ts",
+              "line": 104,
+              "column": 3
+            },
+            {
+              "title": "11g. slow network: the page says it is still working, then completes",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 46988,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T14:38:42.934Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "00c5a3af04f075762055-a6721c091ac48f444bfd",
+              "file": "04-visitor-failures.spec.ts",
+              "line": 114,
+              "column": 3
+            },
+            {
+              "title": "11h. offline browser: unavailable, never a pass",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6542,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T14:39:30.035Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "00c5a3af04f075762055-3959184bfb7b90e63f1a",
+              "file": "04-visitor-failures.spec.ts",
+              "line": 123,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "bad, forged or mismatched links",
+          "file": "04-visitor-failures.spec.ts",
+          "line": 134,
+          "column": 6,
+          "specs": [
+            {
+              "title": "missing or garbage link data => not a valid recovery link",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 12822,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T14:39:36.794Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "00c5a3af04f075762055-84e96f115e1e58d04a55",
+              "file": "04-visitor-failures.spec.ts",
+              "line": 135,
+              "column": 3
+            },
+            {
+              "title": "a link edited after approval fails the signature check (approval invalid)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 20441,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T14:39:49.812Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "00c5a3af04f075762055-fad93fdc80c1b7b18d18",
+              "file": "04-visitor-failures.spec.ts",
+              "line": 144,
+              "column": 3
+            },
+            {
+              "title": "a link for another environment is refused",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7893,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T14:40:10.391Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "00c5a3af04f075762055-8baf98da321b961e1657",
+              "file": "04-visitor-failures.spec.ts",
+              "line": 154,
+              "column": 3
+            },
+            {
+              "title": "a forged link signed by an attacker names the attacker as approver (visible, not hidden)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 11934,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T14:40:18.580Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "00c5a3af04f075762055-3ac9b5ad0c377625516c",
+              "file": "04-visitor-failures.spec.ts",
+              "line": 163,
+              "column": 3
+            },
+            {
+              "title": "a link whose container is not the one on chain => identity mismatch, not opened",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6224,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T14:40:30.729Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\04-visitor-failures.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "00c5a3af04f075762055-cf7c8d755dc56e2e2f43",
+              "file": "04-visitor-failures.spec.ts",
+              "line": 174,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "05-supersession.spec.ts",
+      "file": "05-supersession.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "12. a new approved release supersedes the old one; history is kept and labelled",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 900000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 623118,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('heading', { name: /^independently verify$/i })\nExpected: visible\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('heading', { name: /^independently verify$/i }) with timeout 600000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { name: /^independently verify$/i })\u001b[22m\n\u001b[2m  - Target page, context or browser has been closed\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('heading', { name: /^independently verify$/i })\nExpected: visible\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('heading', { name: /^independently verify$/i }) with timeout 600000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { name: /^independently verify$/i })\u001b[22m\n\u001b[2m  - Target page, context or browser has been closed\u001b[22m\n\n    at publishViaUi (C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\helpers\\ui.ts:136:80)\n    at C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\05-supersession.spec.ts:22:3",
+                    "location": {
+                      "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\helpers\\ui.ts",
+                      "column": 80,
+                      "line": 136
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mhelpers\\ui.ts:136\n\n \u001b[90m 134 |\u001b[39m     \u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[35m/start publishing/i\u001b[39m })\n \u001b[90m 135 |\u001b[39m     \u001b[33m.\u001b[39mclick({ timeout\u001b[33m:\u001b[39m \u001b[35m180_000\u001b[39m })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 136 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'heading'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[35m/^independently verify$/i\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible({ timeout\u001b[33m:\u001b[39m \u001b[35m600_000\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 137 |\u001b[39m }\n \u001b[90m 138 |\u001b[39m\n \u001b[90m 139 |\u001b[39m \u001b[36mexport\u001b[39m \u001b[36masync\u001b[39m \u001b[36mfunction\u001b[39m verifyViaUi(page\u001b[33m:\u001b[39m \u001b[33mPage\u001b[39m) {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\helpers\\ui.ts",
+                        "column": 80,
+                        "line": 136
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('heading', { name: /^independently verify$/i })\nExpected: visible\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('heading', { name: /^independently verify$/i }) with timeout 600000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { name: /^independently verify$/i })\u001b[22m\n\u001b[2m  - Target page, context or browser has been closed\u001b[22m\n\n\n   at helpers\\ui.ts:136\n\n  134 |     .getByRole('button', { name: /start publishing/i })\n  135 |     .click({ timeout: 180_000 });\n> 136 |   await expect(page.getByRole('heading', { name: /^independently verify$/i })).toBeVisible({ timeout: 600_000 });\n      |                                                                                ^\n  137 | }\n  138 |\n  139 | export async function verifyViaUi(page: Page) {\n    at publishViaUi (C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\helpers\\ui.ts:136:80)\n    at C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\05-supersession.spec.ts:22:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T14:40:37.879Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\05-supersession-12-a-new-a-cf051-istory-is-kept-and-labelled-webkit\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\05-supersession-12-a-new-a-cf051-istory-is-kept-and-labelled-webkit\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\helpers\\ui.ts",
+                    "column": 80,
+                    "line": 136
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "368268001b75ee5eb090-8c82cbb86e87d3578740",
+          "file": "05-supersession.spec.ts",
+          "line": 7,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "06-responsive-a11y.spec.ts",
+      "file": "06-responsive-a11y.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "operator screens at all viewports",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\06-responsive-a11y.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 308040,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 300000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 300000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 300000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\06-responsive-a11y.spec.ts",
+                        "column": 18,
+                        "line": 44
+                      },
+                      "message": "Error: page.goto: Test timeout of 300000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://operator.localhost:3000/app/releases/new\", waiting until \"load\"\u001b[22m\n\n\n  42 |     await page.setViewportSize(vp);\n  43 |     for (const [name, path] of routes) {\n> 44 |       await page.goto(path);\n     |                  ^\n  45 |       await expect(page.getByRole('main')).toBeVisible();\n  46 |       await shot(page, `operator-${name}`, vp.width);\n  47 |       if (vp.width === 320 || vp.width === 390 || vp.width === 1280) await expectNoSeriousA11y(page, `operator-${name}-${vp.width}`);\n    at C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\06-responsive-a11y.spec.ts:44:18"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T14:51:42.456Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\06-responsive-a11y.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\06-responsive-a11y-operator-screens-at-all-viewports-webkit\\test-failed-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\06-responsive-a11y-operator-screens-at-all-viewports-webkit\\test-failed-2.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\06-responsive-a11y-operator-screens-at-all-viewports-webkit\\error-context.md"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\06-responsive-a11y-operator-screens-at-all-viewports-webkit\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\DELL\\Desktop\\fallback\\test-results\\06-responsive-a11y-operator-screens-at-all-viewports-webkit\\trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "43069d6dd16b33714e87-80e153ceca36762e2897",
+          "file": "06-responsive-a11y.spec.ts",
+          "line": 25,
+          "column": 1
+        },
+        {
+          "title": "operator mobile navigation works with the keyboard and touch targets are large enough",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\06-responsive-a11y.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T14:56:58.028Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "43069d6dd16b33714e87-474c5879da7c6abbbefa",
+          "file": "06-responsive-a11y.spec.ts",
+          "line": 52,
+          "column": 1
+        },
+        {
+          "title": "operator sign-in page at all viewports (signed out)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\06-responsive-a11y.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T14:56:58.033Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "43069d6dd16b33714e87-80a3ff43182f2283d700",
+          "file": "06-responsive-a11y.spec.ts",
+          "line": 86,
+          "column": 1
+        },
+        {
+          "title": "recovery portal screens at all viewports: landing, verified, viewer and invalid link",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\06-responsive-a11y.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T14:56:58.033Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "43069d6dd16b33714e87-63e231aaa2a80d06360a",
+          "file": "06-responsive-a11y.spec.ts",
+          "line": 98,
+          "column": 1
+        },
+        {
+          "title": "recovery failure state and verified state pass axe at 360px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\06-responsive-a11y.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T14:56:58.034Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "43069d6dd16b33714e87-126fb03bc017f73b73e4",
+          "file": "06-responsive-a11y.spec.ts",
+          "line": 125,
+          "column": 1
+        },
+        {
+          "title": "zoom/reflow: 320px has no horizontal scroll and reduced motion is respected",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\DELL\\Desktop\\fallback\\tests\\e2e\\06-responsive-a11y.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T14:56:58.034Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "43069d6dd16b33714e87-f86ed8f8452cf5065dbd",
+          "file": "06-responsive-a11y.spec.ts",
+          "line": 147,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "07-drill.spec.ts",
+      "file": "07-drill.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "P1: the controlled recovery drill compares a labelled test fixture with the independent recovery check",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 25545,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T14:57:10.171Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "546d5d4b364936d401d9-64b0d14c97a888d00513",
+          "file": "07-drill.spec.ts",
+          "line": 6,
+          "column": 1
+        },
+        {
+          "title": "the drill fixture never serves uploaded content as executable web content",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 19,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T14:57:36.220Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "546d5d4b364936d401d9-ad14bf68088d211cc20f",
+          "file": "07-drill.spec.ts",
+          "line": 56,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-03T14:16:58.517Z",
+    "duration": 2438658.9239999996,
+    "expected": 39,
+    "skipped": 5,
+    "unexpected": 7,
+    "flaky": 0
+  }
+}

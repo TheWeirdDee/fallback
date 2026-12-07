@@ -155,6 +155,7 @@ test('zoom/reflow: 320px has no horizontal scroll and reduced motion is respecte
     const el = document.querySelector('summary svg, button, a');
     return el ? getComputedStyle(el).transitionDuration : '0s';
   });
-  expect(['0s', '1e-06s']).toContain(anim.split(',')[0]!.trim());
+  // reduced motion sets durations to 0 or 1 microsecond; engines format it differently (Chromium/Firefox "1e-06s", WebKit "0.000001s")
+  expect(['0s', '1e-06s', '0.000001s']).toContain(anim.split(',')[0]!.trim());
   await ctx.close();
 });

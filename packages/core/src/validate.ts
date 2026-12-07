@@ -178,11 +178,13 @@ export async function validateFiles(input: RawFile[], opts: ValidateOptions = {}
     if (f.bytes.length > REGISTRY_MAX_FILE_BYTES) reject('ENTRY_TOO_LARGE_FOR_REGISTRY', 'File exceeds the on-chain registry limit of 8,400,000 bytes.');
     if (f.bytes.length === 0) reject('FILE_EMPTY_ENTRY', 'Empty files cannot be stored on chain: the registry treats a file with zero chunks as non-existent. Remove it or add content.');
 
-    if (info?.text && SCAN_EXT.has(extensionOf(entry.path)) && f.bytes.length <= SCAN_MAX_BYTES && entry.status === 'accepted') {
+    // Secret scanning is independent of acceptance: a text file that is also, say, over the size cap must still be
+    // checked for secrets so the "secrets are checked" promise holds for every file, not only the ones that pass.
+    if (info?.text && SCAN_EXT.has(extensionOf(entry.path)) && f.bytes.length <= SCAN_MAX_BYTES) {
       const text = new TextDecoder('utf-8').decode(f.bytes);
       const secret = scanSecrets(text);
       if (secret) reject('SECRET_DETECTED', `Looks like it contains a ${secret}. The matching text is not shown. Remove it and rebuild.`);
-      else {
+      else if (entry.status === 'accepted') {
         const ext = extensionOf(entry.path);
         if (['html', 'htm', 'css', 'js', 'mjs', 'svg'].includes(ext)) {
           for (const h of externalHosts(text)) {
@@ -238,7 +240,6 @@ export async function validateFiles(input: RawFile[], opts: ValidateOptions = {}
 export async function validateArchive(zip: Uint8Array, opts: ValidateOptions = {}): Promise<ValidationReport> {
   const limits: Limits = { ...DEFAULT_LIMITS, ...opts.limits };
   const z = readZip(zip, limits);
-  const issues: FileIssue[] = z.issues.map((i) => ({ code: 'ZIP_ISSUE' as const, message: `${i.entry ? i.entry + ': ' : ''}${i.message}` }));
   if (z.fatal) {
     return {
       ok: false,
@@ -270,6 +271,5 @@ export async function validateArchive(zip: Uint8Array, opts: ValidateOptions = {
   report.totals.files = report.files.length;
   report.totals.rejectedFiles = report.files.filter((f) => f.status === 'rejected').length;
   report.ok = report.globalIssues.length === 0 && report.totals.rejectedFiles === 0;
-  void issues;
   return report;
 }

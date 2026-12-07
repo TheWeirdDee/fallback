@@ -24,6 +24,12 @@ interface RemainingTx {
   estGas: number;
 }
 type Row = { id: string; label: string; status: 'waiting' | 'wallet' | 'mining' | 'done' | 'failed'; hash?: string; error?: string };
+interface AcquireQuote {
+  cpuNumber: string;
+  steps: Array<{ id: string; label: string; to: string; data: string; valueWei: string; valueOKB: string; why: string }>;
+  totalValueOKB: string;
+  note: string;
+}
 
 const okb = (wei: bigint) => {
   const s = wei.toString().padStart(19, '0');
@@ -55,7 +61,8 @@ export function PublishPanel({
   const [circuit, setCircuit] = React.useState(defaultCircuit ?? '');
   const [check, setCheck] = React.useState<CheckResult | null>(null);
   const [rows, setRows] = React.useState<Row[]>([]);
-  const [busy, setBusy] = React.useState<null | 'check' | 'setup' | 'prepare' | 'publish' | 'confirm'>(null);
+  const [busy, setBusy] = React.useState<null | 'check' | 'setup' | 'prepare' | 'publish' | 'confirm' | 'quote' | 'acquire'>(null);
+  const [acq, setAcq] = React.useState<AcquireQuote | null>(null);
   const [error, setError] = React.useState<string | null>(null);
   const [message, setMessage] = React.useState('');
   const [confirmOpen, setConfirmOpen] = React.useState(false);
@@ -96,6 +103,50 @@ export function PublishPanel({
         if (r !== 'success') throw new Error(`${step.label} did not succeed (${r}). Check your wallet and the chain, then try again.`);
       }
       await doCheck();
+    } catch (e) {
+      fail(e);
+    }
+  }
+
+  async function quoteCircuit() {
+    setError(null);
+    setBusy('quote');
+    setMessage('Finding a TapeOut processor with capacity and reading live fees…');
+    try {
+      setAcq(await post<AcquireQuote>('/api/circuits/quote', {}));
+      setMessage('Costs loaded. Nothing has been sent.');
+      setBusy(null);
+    } catch (e) {
+      fail(e);
+    }
+  }
+
+  /** Mint + tape out from the operator's own wallet, then let the server read the new circuit's name from the chain. */
+  async function acquireCircuit() {
+    if (!acq) return;
+    setError(null);
+    setBusy('acquire');
+    try {
+      const { address } = await connect();
+      if (address.toLowerCase() !== operator.toLowerCase()) throw new WalletError('FAILED', 'Switch your wallet to the signed-in operator account.');
+      let tapeoutHash: `0x${string}` | null = null;
+      for (const step of acq.steps) {
+        setMessage(`Confirm in your wallet: ${step.label} (${step.valueOKB} OKB)`);
+        const hash = await sendTx({ from: address, to: step.to, data: step.data, value: step.valueWei });
+        setMessage(`Waiting for ${step.label} to be mined…`);
+        const r = await waitForReceipt(hash);
+        if (r !== 'success') throw new Error(`${step.label} did not succeed (${r}). Check your wallet and the chain, then try again.`);
+        if (step.id === 'tapeout') tapeoutHash = hash;
+      }
+      if (!tapeoutHash) throw new Error('The tape-out step did not run.');
+      const { name } = await post<{ name: string }>('/api/circuits/acquired', { hash: tapeoutHash, cpuNumber: acq.cpuNumber });
+      setCircuit(name);
+      setAcq(null);
+      setMessage(`You now own ${name}. Checking what it needs before publishing…`);
+      setBusy('check');
+      const r = await post<CheckResult>(`/api/releases/${releaseId}/check-circuit`, { circuit: name });
+      setCheck(r);
+      setBusy(null);
     } catch (e) {
       fail(e);
     }
@@ -243,6 +294,37 @@ export function PublishPanel({
                 </Button>
               ) : null}
             </div>
+            <details className="rounded-lg border border-line p-4">
+              <summary className="cursor-pointer font-medium">Don&apos;t own a circuit yet?</summary>
+              <div className="mt-3 space-y-3 text-sm">
+                <p className="text-muted">
+                  Fallback can get you one from your own wallet: mint a transistor on an existing TapeOut processor, then tape out a one-gate circuit. You see every step and its live fee first;
+                  nothing is sent until you confirm each transaction in your wallet.
+                </p>
+                {acq ? (
+                  <div className="space-y-3">
+                    <ul className="space-y-2">
+                      {acq.steps.map((s) => (
+                        <li key={s.id}>
+                          <strong className="font-medium">{s.label}</strong>: <span className="tnum">{s.valueOKB} OKB</span>
+                          <span className="block text-muted">{s.why}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <p>
+                      Total fees: <strong className="tnum">{acq.totalValueOKB} OKB</strong> plus network gas. <span className="text-muted">{acq.note}</span>
+                    </p>
+                    <Button onClick={acquireCircuit} loading={busy === 'acquire'} disabled={busy !== null && busy !== 'acquire'}>
+                      Sign in wallet and get a circuit
+                    </Button>
+                  </div>
+                ) : (
+                  <Button variant="secondary" onClick={quoteCircuit} loading={busy === 'quote'} disabled={busy !== null && busy !== 'quote'}>
+                    Show steps and live fees
+                  </Button>
+                )}
+              </div>
+            </details>
           </div>
         ) : null}
 

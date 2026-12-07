@@ -1,4 +1,6 @@
-# Fallback: X Layer × TapeOut Build X hackathon submission notes
+# Fallback: X Layer TapeOut Accelerate submission notes
+
+Event page (checked 3 December 2026): https://web3.okx.com/xlayer/build-x-series · submit via the event's Google Form (https://forms.gle/EoDNbxQ65dev1wFd9) by **7 December 2026, 23:59 UTC** (provisional; 00:59 WAT on 8 December). The video is not a form requirement but is a judging criterion (recommended ≤ 3 minutes).
 
 Prepared 1 December 2026 for the project owner. **Status, everywhere:** live X Layer mainnet read path (deployed); publication proven on a local fork with the real TapeOut contracts; first Fallback publication to mainnet pending. Read against the official event text ("How to participate" and "Judging criteria"), line by line. Every "met" below points at evidence in this repository. Nothing here is a claim of mainnet use, adoption or revenue.
 
@@ -14,7 +16,7 @@ Prepared 1 December 2026 for the project owner. **Status, everywhere:** live X L
 | …target users and how to reach them | Section 3, "Who it is for" and "How we reach them". | — | Draft ready (a plan, not traction) |
 | …the proposed revenue model | Section 3, "Revenue model"; homepage section 07. | `apps/operator/src/app/(site)/page.tsx` | Draft ready (planned tiers, no prices invented) |
 | …why users would pay and keep using it | Section 3, "Why teams keep paying". | — | Draft ready |
-| Websites, apps and tools must provide an **access link** | https://operator-production-23820637.up.railway.app (homepage + dashboard) and https://fallback-recovery.vercel.app (recovery portal), deployed on Railway on 1 December 2026 | `tests/prod/smoke.spec.ts`, `evidence/verification/prod-live-mainnet-read.json` | Met |
+| Websites, apps and tools must provide an **access link** | https://operator-production-23820637.up.railway.app (homepage + dashboard, on Railway) and https://fallback-recovery.vercel.app (recovery portal, on Vercel), deployed 1 December 2026 | `tests/prod/smoke.spec.ts`, `evidence/verification/prod-live-mainnet-read.json` | Met |
 | …and explain which TapeOut ecosystem projects or features they use | DeWEB SiteRegistry (write and read), TapeOut circuits and containers (publish target, live fees), DomainBinding (activating the circuit's on-chain name during setup), TapeKit kernel @ `37c617e` (independent read-back), X Layer chain 196. Not used: FabX, TapeCode, TapeSend. | Homepage section 05 "Built on TapeOut" | Met (text ready) |
 | Existing projects must describe substantial new development | Not applicable: the project was started from zero during the event (handoff package and PRD dated 22 November 2026). | `TASKS.md`, `DECISIONS.md`, file dates | — |
 | Circuit projects must submit processor address and circuit ID | Not a circuit project. For a mainnet demo the owner will publish into a circuit they own; record its name (e.g. `27.2.2.tape`) and the recovery link here when it exists. | — | n/a |
@@ -36,7 +38,7 @@ Prepared 1 December 2026 for the project owner. **Status, everywhere:** live X L
 
 *What it is.* Fallback keeps an independently retrievable copy of the static website release a team approved. The team uploads a build; Fallback validates it and writes a deterministic SHA-256 manifest; the team's own wallet publishes the files into a TapeOut container through DeWEB on X Layer; a separate reader fetches them back through at least two independent node operators at one pinned block and re-hashes every file; only after an exact match can the team approve, with a wallet signature bound to that release. Fallback then produces a recovery link to share in advance. When the normal site is down, or serving files the team did not release, a visitor opens the link: their browser re-reads the release from X Layer, checks it against the signed manifest, and only on a complete match opens a sandboxed static copy. Visitors need no wallet or account. Anything uncertain is reported as "cannot independently confirm", never as a pass.
 
-*Who it is for.* Teams running browser front-ends their users depend on: DeFi interfaces, wallets, DAO and governance tools, documentation and status sites, and agencies that run sites for clients. Web2 static sites benefit the same way.
+*Who it is for.* Web3 teams (protocols, DAOs, wallets) that must keep incident pages, documentation and emergency instructions reachable and checkable during an outage; release engineers who want every approved build pinned outside their host; agencies that run sites for clients; and any static docs or status site, Web2 included. Fallback restores static content only: visitors can read and check the copy, not transact from it.
 
 *How we reach them.* Start inside the X Layer and TapeOut builder community (DeWEB builders, this hackathon's teams, ecosystem channels), then teams that publish incident post-mortems about front-end or hosting failures, and agencies that maintain many client sites. The self-hosted version is the entry point; design-partner pilots come next. There is no traction to report yet.
 
@@ -44,7 +46,7 @@ Prepared 1 December 2026 for the project owner. **Status, everywhere:** live X L
 
 *Why teams keep paying.* The work recurs: every release has to be published, verified and approved again, and a failover plan is only worth something if it is rehearsed and monitored.
 
-*TapeOut and X Layer features used.* DeWEB SiteRegistry (`0xd6ef…adb6`, chain 196) for files and the on-chain release manifest; TapeOut circuits and containers as the publication target, with opening fees read live; the TapeKit kernel, vendored unmodified and hash-pinned at commit `37c617e`, for independent read-back; ERC-1967 implementation pinning so an unreviewed contract upgrade stops verification instead of passing it.
+*TapeOut and X Layer features used.* DeWEB SiteRegistry (`0xd6efb7adcc9c83dc4924ad56f6a8e4e969b9adb6`, https://www.oklink.com/x-layer/address/0xd6efb7adcc9c83dc4924ad56f6a8e4e969b9adb6, chain 196) for files and the on-chain release manifest; DomainBinding (`0x68809fd2fb343aa57d0aeb7f33defe477c9666f9`) to activate the circuit's name; the container opener (`0x536add8f30f03b69f6fbf29d425a816a0dc50106`); TapeOut circuits and containers as the publication target, with opening fees read live, and an in-app flow that gets a newcomer a circuit on an existing processor; the TapeKit kernel, vendored unmodified and hash-pinned at commit `37c617e`, for independent read-back; ERC-1967 implementation pinning so an unreviewed contract upgrade stops verification instead of passing it.
 
 *Built during the event.* Everything: the operator dashboard and API, the recovery portal and sandboxed viewer, the verifier, the publication planner, the public site, and the test suites.
 
@@ -52,7 +54,7 @@ Prepared 1 December 2026 for the project owner. **Status, everywhere:** live X L
 
 ## 4. What still stands between this build and a strong submission
 
-1. ~~Access link~~: done (Railway, see section 3).
+1. ~~Access link~~: done (operator on Railway, recovery portal on Vercel, see section 3).
 2. **Mainnet proof**: one real publication and a recovery link that verifies on X Layer mainnet (`MANUAL_ACTION_REQUIRED.md`, action 1).
 3. ~~License~~: done. MIT (`LICENSE`), so the site says "open source".
 4. ~~Open audit findings~~: done. All twelve findings from `evidence/AUDIT-2026-12-01.md` were addressed on 1 December (`DECISIONS.md` D-022, D-024, D-026).

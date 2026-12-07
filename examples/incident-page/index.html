@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fallback: emergency information</title>
+<meta name="description" content="What to do if the Fallback dashboard or recovery portal cannot be reached, and how to check a recovery link yourself.">
+<style>
+  :root { color-scheme: light dark; --fg: #111; --bg: #fff; --mute: #555; --line: #ddd; --accent: #0a6b5a; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #eee; --bg: #0e1012; --mute: #a3a8ad; --line: #2a2f34; --accent: #5fd3b8; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--fg); background: var(--bg); }
+  main { max-width: 42rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 .5rem; }
+  h2 { font-size: 1.2rem; margin: 2.2rem 0 .5rem; }
+  p, li { color: var(--fg); }
+  .lede { color: var(--mute); }
+  .note { border-left: 4px solid var(--accent); padding: .6rem 1rem; background: color-mix(in srgb, var(--accent) 8%, transparent); }
+  code { font: 14px/1.5 ui-monospace, "Cascadia Mono", Menlo, monospace; overflow-wrap: anywhere; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  footer { margin-top: 3rem; color: var(--mute); font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Fallback: emergency information</h1>
+  <p class="lede">This page is stored on X Layer through TapeOut DeWEB. If you are reading it through a Fallback recovery link that said <strong>Files match</strong>, these are exactly the words the Fallback team approved.</p>
+
+  <p class="note">This is a static page. It cannot sign transactions, show balances or contact any server. It only tells you what to do.</p>
+
+  <h2>If the Fallback dashboard is down</h2>
+  <ul>
+    <li>Recovery links you already have <strong>do not need the dashboard</strong>. Open them as usual.</li>
+    <li>Do not trust a new "recovery link" sent to you in a direct message. Use the one published in advance in the team's docs, status page or pinned post.</li>
+    <li>Publishers: nothing is lost. Your approved releases live on X Layer, not on Fallback's servers.</li>
+  </ul>
+
+  <h2>If the recovery portal is down</h2>
+  <p>A recovery link is a normal web address with the release identity after the <code>#</code>. You can check it without the portal, from a copy of the open-source code:</p>
+  <p><code>git clone https://github.com/TheWeirdDee/fallback</code><br><code>cd fallback &amp;&amp; npm ci</code><br><code>node --experimental-strip-types scripts/verify-release.mjs "&lt;your recovery link&gt;"</code></p>
+  <p>It reads the files from X Layer through two independent node operators and reports the same result the portal would.</p>
+
+  <h2>What the result means</h2>
+  <table>
+    <tr><th scope="row">Files match</th><td>Every file is byte-for-byte the approved release. It does <strong>not</strong> mean the code is safe or that this is the newest release.</td></tr>
+    <tr><th scope="row">Files differ</th><td>Something was changed or added. Do not use the copy; contact the publisher through a channel you trust.</td></tr>
+    <tr><th scope="row">Can't confirm</th><td>Files are missing, or the chain could not be read reliably. Never a pass. Try again later.</td></tr>
+  </table>
+
+  <h2>The contracts Fallback uses (X Layer, chain 196)</h2>
+  <table>
+    <tr><th scope="row">DeWEB SiteRegistry</th><td><code>0xd6efb7adcc9c83dc4924ad56f6a8e4e969b9adb6</code></td></tr>
+    <tr><th scope="row">Container opener</th><td><code>0x536add8f30f03b69f6fbf29d425a816a0dc50106</code></td></tr>
+    <tr><th scope="row">DomainBinding</th><td><code>0x68809fd2fb343aa57d0aeb7f33defe477c9666f9</code></td></tr>
+  </table>
+  <p>Anyone claiming other addresses for Fallback is not Fallback. Fallback deploys no contracts of its own.</p>
+
+  <footer>Fallback is open source (MIT): github.com/TheWeirdDee/fallback</footer>
+</main>
+</body>
+</html>

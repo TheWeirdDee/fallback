@@ -19,8 +19,6 @@ export interface ApprovalClaim {
   issuedAt: string; // ISO-8601 UTC
 }
 
-const LINES = ['Fallback release approval', 'Policy', 'Release', 'Manifest digest', 'Chain ID', 'Registry', 'Container', 'Circuit', 'Version', 'Nonce', 'Issued at'] as const;
-
 export function approvalMessage(c: ApprovalClaim): string {
   return [
     'Fallback release approval',
@@ -39,7 +37,6 @@ export function approvalMessage(c: ApprovalClaim): string {
     'It does not state that the code is safe, audited or free of vulnerabilities.',
   ].join('\n');
 }
-void LINES;
 
 export function newNonce(): string {
   const b = crypto.getRandomValues(new Uint8Array(16));

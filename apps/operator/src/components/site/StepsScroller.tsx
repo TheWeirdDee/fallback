@@ -120,7 +120,7 @@ export const STEPS = [
   {
     t: 'Share the recovery link',
     Icon: Link2,
-    d: 'You get a link to publish before anything goes wrong. It carries the release identity and your signature, and keeps working without your website, the Fallback dashboard, a wallet or an account.',
+    d: 'You get a link to publish before anything goes wrong. It identifies one approved release by its identity and your signature, and opens without your website, the Fallback dashboard, a wallet or an account, for as long as that release’s exact files stay on X Layer. If they change, it says so and refuses to open.',
     V: ShareVignette,
   },
 ] as const;

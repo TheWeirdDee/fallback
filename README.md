@@ -2,7 +2,16 @@
 
 A second way in to your website, verified on X Layer.
 
-**Live:** [Homepage and dashboard](https://operator-production-23820637.up.railway.app) · [Recovery portal](https://fallback-recovery.vercel.app) (Vercel, a different provider from the dashboard on Railway) · **Built on:** TapeOut DeWEB, X Layer (chain 196) · **Event:** X Layer × TapeOut Build X, December 2026 · **License:** MIT
+**When your site, domain or host goes down, Fallback gives your users a link that still opens the exact release you approved, checked against X Layer in their own browser.**
+
+**Live:** [Homepage and dashboard](https://operator-production-23820637.up.railway.app) (Railway) · [Recovery portal](https://fallback-recovery.vercel.app) (Vercel, a different provider) · **Built on:** TapeOut DeWEB, X Layer (chain 196) · **Event:** X Layer TapeOut Accelerate, December 2026 · **License:** MIT
+
+| For judges | |
+|---|---|
+| **Open a verified release** | _Pending: the first mainnet publication by Fallback has not happened yet. The real recovery link goes here the moment it exists; nothing is shown until then._ |
+| **Release receipt** | _Pending, same reason: circuit, container, publication transactions, verification block, manifest digest and approval will be listed here with explorer links._ |
+| **Demo video (≤ 3 min)** | _Not recorded yet._ |
+| **Built during the event** | Everything: dashboard and API, recovery portal and sandboxed viewer, independent verifier, publication planner, in-app circuit acquisition, public site and all test suites (first files 22 November 2026). |
 
 <table>
   <tr>
@@ -19,20 +28,22 @@ A second way in to your website, verified on X Layer.
 - **What Fallback does.** It keeps the release you approved on X Layer through TapeOut DeWEB, re-reads it independently, and gives you a recovery link to share before anything breaks. Visitors open the link; their own browser checks every file against the chain; only an exact match opens the copy.
 - **Why X Layer and TapeOut.** Storage that your host, your registrar and Fallback itself cannot take down or quietly change, readable by anyone's browser with no account or wallet.
 - **Try it.** Open the [recovery portal](https://fallback-recovery.vercel.app). No wallet needed. Or run the [read-only mainnet check](#verify-it-yourself) in one command.
-- **What works today.** The whole journey runs end to end on a local fork of X Layer and is covered by 51 browser tests. The deployed portal reads X Layer mainnet live. The first release published to mainnet by Fallback is still to come ([what that needs](#what-is-not-done-yet)).
+- **What works today.** The whole journey runs end to end on a local fork of X Layer. The last fully-green browser run is 51 Chromium tests (1 December 2026); Chromium/Firefox/WebKit runs on 3 December surfaced failures that are now being reconciled ([see TASKS.md](TASKS.md)). The deployed portal reads X Layer mainnet live. The first release published to mainnet by Fallback is still to come ([what that needs](#what-is-not-done-yet)).
 
 * * *
 
 ## Who it's for
 
-Teams whose users depend on a browser front-end and cannot be left at a dead link:
+Teams who need their users to reach a page they can trust **during an outage**. Fallback restores static content, so it fits pages that stay useful without a backend:
 
-| Who | Why they care |
+| Who | What they keep reachable |
 |---|---|
-| Web3 front-ends: DeFi interfaces, wallets, DAO and governance tools | When the hosted interface is down or disputed, users need a known-good copy they can check for themselves |
-| Developers and release engineers | Every approved build is pinned by hash somewhere the hosting provider does not control |
-| Agencies | Each client gets a recovery link and an evidence report of what was approved, and when |
+| Web3 teams (protocols, DAOs, wallets) | **Incident pages, docs and emergency instructions**: how to withdraw, which contracts are real, what to ignore. Visitors can check them without trusting the host |
+| Developers and release engineers | Every approved build pinned by hash somewhere the hosting provider does not control |
+| Agencies | A recovery link per client site and an evidence report of what was approved, and when |
 | Docs, status and marketing sites (Web2 included) | Any static site that has to stay reachable. Visitors never need a wallet |
+
+It does **not** let users keep transacting: the recovery copy has no network access, wallet connection, API or backend.
 
 ## The problem
 
@@ -61,13 +72,16 @@ flowchart LR
 3. **Approve.** Only a fresh, exact match can be approved. The approval is an EIP-191 wallet signature bound to that release, container and manifest, with a single-use nonce.
 4. **Share the recovery link.** The link carries the release identity and the signature in the URL fragment, which browsers never send to any server. Publish it in your docs, on your status page or in a pinned post.
 
-What a visitor sees is one of three plain outcomes:
+What a visitor sees is one of three plain results, or an input error for a broken link:
 
-| Outcome | What happens |
-|---|---|
-| **Files match** | Every file is byte-for-byte the approved release. The static copy opens in a sandbox (`allow-scripts` only, network closed by CSP). |
-| **Files differ** | Something is missing, extra or changed. Nothing opens, and the differences are listed. |
-| **Cannot independently confirm** | Nodes disagreed, were unreachable, or answered for the wrong chain. Never shown as a pass. |
+| Result | When | What happens |
+|---|---|---|
+| **Files match** | Every approved file is on chain, byte-for-byte | The static copy opens in a sandbox (`allow-scripts` only, network closed by CSP) |
+| **Files differ** | A file's bytes or size changed, or a file outside the approved release was added | Nothing opens; the differences are listed |
+| **Can't confirm** | Approved files are missing or incomplete on chain, or the nodes disagreed, were unreachable or answered for the wrong chain | Nothing opens; never shown as a pass; the visitor can retry |
+| _Not a valid link_ | The link is truncated, edited, forged or for another environment | Refused before any check runs |
+
+**How long a link works.** A link identifies one approved release. It opens for as long as that release's exact files stay on X Layer; if they change it says so and refuses to open. Fallback never writes into a container that holds an approved release (current or superseded), so a newer release always goes into its own circuit and older links keep opening. The circuit owner could still change those files with other tools; the link would then show "Files differ", never the changed copy.
 
 <table>
   <tr>
@@ -90,10 +104,11 @@ Fallback deploys no contracts of its own. It uses TapeOut's, on X Layer mainnet:
 
 | Contract | Address | How Fallback uses it |
 |---|---|---|
-| DeWEB SiteRegistry (proxy) | [`0xd6ef…adb6`](https://www.oklink.com/x-layer/address/0xd6efb7adcc9c83dc4924ad56f6a8e4e969b9adb6) | Files, chunks and the on-chain release manifest are written to your container and read back from it |
-| SiteRegistry implementation (pinned) | [`0xa85c…a45f`](https://www.oklink.com/x-layer/address/0xa85c4143d1d4a77f54b8e4ecc9e6d1418afea45f) | Checked through the ERC-1967 slot on every read; any other implementation stops verification |
-| DomainBinding (proxy) | [`0x6880…66f9`](https://www.oklink.com/x-layer/address/0x68809fd2fb343aa57d0aeb7f33defe477c9666f9) | Activates the circuit's on-chain name during setup; implementation `0x5ebf…47df` pinned the same way |
-| Container opener | [`0x536a…0106`](https://www.oklink.com/x-layer/address/0x536add8f30f03b69f6fbf29d425a816a0dc50106) | Opens the container for a TapeOut circuit your wallet owns; its fee is read live before you sign |
+| DeWEB SiteRegistry (proxy) | [`0xd6efb7adcc9c83dc4924ad56f6a8e4e969b9adb6`](https://www.oklink.com/x-layer/address/0xd6efb7adcc9c83dc4924ad56f6a8e4e969b9adb6) | Files, chunks and the on-chain release manifest are written to your container and read back from it |
+| SiteRegistry implementation (pinned) | [`0xa85c4143d1d4a77f54b8e4ecc9e6d1418afea45f`](https://www.oklink.com/x-layer/address/0xa85c4143d1d4a77f54b8e4ecc9e6d1418afea45f) | Checked through the ERC-1967 slot on every read; any other implementation stops verification |
+| DomainBinding (proxy) | [`0x68809fd2fb343aa57d0aeb7f33defe477c9666f9`](https://www.oklink.com/x-layer/address/0x68809fd2fb343aa57d0aeb7f33defe477c9666f9) | Activates the circuit's on-chain name during setup; its implementation is pinned the same way |
+| Container opener | [`0x536add8f30f03b69f6fbf29d425a816a0dc50106`](https://www.oklink.com/x-layer/address/0x536add8f30f03b69f6fbf29d425a816a0dc50106) | Opens the container for a TapeOut circuit your wallet owns; its fee is read live before you sign |
+| TapeOut CPU factory and existing processors | read live | Fallback's dashboard can get a newcomer a circuit on an existing processor (mint one transistor, tape out a one-gate circuit), with fees read live and every transaction signed in the operator's own wallet |
 
 The **TapeKit kernel** is vendored unmodified at commit `37c617e` and hash-checked in CI (`npm run check:vendor`); Fallback uses it for the independent read-back. Not used: FabX, TapeCode, TapeSend.
 
@@ -132,10 +147,11 @@ npx playwright test -c tests/prod/playwright.config.ts
 | Live mainnet read from a browser on the deployed portal (both operators responded, block pinned) | [`evidence/verification/prod-live-mainnet-read.json`](evidence/verification/prod-live-mainnet-read.json) |
 | Production smoke tests (homepage, operator security, mainnet read) | [`evidence/verification/prod-smoke-2026-12-01.txt`](evidence/verification/prod-smoke-2026-12-01.txt) |
 | Phase 0: X Layer contracts, implementation pins and a real DeWEB site read on mainnet; a full write cycle with the real contract bytecode on a fork | [`evidence/PHASE0-GO-NO-GO.md`](evidence/PHASE0-GO-NO-GO.md) |
-| Browser test suite on a local X Layer fork, recovery portal served from its deployable static export | [`evidence/verification/e2e-results.json`](evidence/verification/e2e-results.json) |
+| Browser test suite on a local X Layer fork, recovery portal served from its deployable static export (last green run: Chromium 51/51 on 1 Dec) | [`evidence/verification/e2e-results.json`](evidence/verification/e2e-results.json) |
+| Cross-browser runs (Chromium/Firefox/WebKit, 3 Dec) with failures still being reconciled | [`evidence/verification/e2e-results-chromium-2026-12-03.json`](evidence/verification/e2e-results-chromium-2026-12-03.json), [`…-firefox-…`](evidence/verification/e2e-results-firefox-2026-12-03.json), [`…-webkit-…`](evidence/verification/e2e-results-webkit-2026-12-03.json) |
 | Integration tests: 22/22 against real TapeOut bytecode on a fork pinned at block 77,353,000 | [`evidence/verification/integration-2026-12-01.txt`](evidence/verification/integration-2026-12-01.txt) |
 | Accessibility scans (axe, WCAG 2.2 AA tags) | [`evidence/accessibility/`](evidence/accessibility/) |
-| Independent audit of the build (1 December 2026) and what was fixed | [`evidence/AUDIT-2026-12-01.md`](evidence/AUDIT-2026-12-01.md), [`DECISIONS.md`](DECISIONS.md) D-022 to D-027 |
+| Build review (1 December 2026) and what was fixed. Not an external security audit, which is still pending | [`evidence/AUDIT-2026-12-01.md`](evidence/AUDIT-2026-12-01.md), [`DECISIONS.md`](DECISIONS.md) D-022 to D-027 |
 
 Everything produced on the local fork is labelled "Fork test environment · not X Layer mainnet" in the UI, in evidence and in recovery links.
 
@@ -165,7 +181,7 @@ Deployment (two hostnames: a Node service with a persistent volume, and a static
 |---|---|
 | Built in the TapeOut ecosystem, using TapeOut contracts or on-chain data on X Layer | Publishes through and reads from the DeWEB SiteRegistry and TapeOut circuits on X Layer; the deployed portal reads mainnet data live |
 | Explain the product, target users and how to reach them | This README, the homepage, and [`docs/product/SUBMISSION.md`](docs/product/SUBMISSION.md) |
-| Revenue model, and why users would pay and keep using it | Open source and free to self-host. Planned paid tiers: CI publishing on every release, scheduled recovery drills, alerts when the live site stops matching, hosted recovery pages, multi-approver workflows. The work recurs with every release, which is why teams keep paying. Prices will be set after pilot interviews |
+| Revenue model, and why users would pay and keep using it | Open source (MIT) and free to self-host today. Planned paid tiers: CI publishing on every release, scheduled recovery drills, alerts when the live site stops matching, hosted recovery pages, multi-approver workflows. The work recurs with every release, which is why teams keep paying. Prices will be set after pilot interviews |
 | Access link | [Homepage and dashboard](https://operator-production-23820637.up.railway.app) · [Recovery portal](https://fallback-recovery.vercel.app) |
 | Which TapeOut projects or features are used | DeWEB SiteRegistry, TapeOut circuits and containers, DomainBinding, TapeKit kernel ([above](#built-on-tapeout-and-x-layer)) |
 | New work during the event | Built from zero during the event (first files 22 November 2026) |

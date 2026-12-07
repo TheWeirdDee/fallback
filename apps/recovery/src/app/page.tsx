@@ -7,7 +7,7 @@ export const metadata = { title: 'Open a recovery link' };
 const STEPS = [
   { t: 'Paste the link', d: 'The website’s team gave you a recovery link in advance. Everything that identifies the release is inside it.' },
   { t: 'Your browser checks', d: 'It reads the release’s files from X Layer through more than one independent node, and compares every file with the release the team approved.' },
-  { t: 'You get a plain result', d: 'Files match, files differ, or the check could not be completed. Only a complete, exact match lets you open the copy.' },
+  { t: 'You get a plain result', d: 'Files match, files differ, or it can’t confirm the release. Only a complete, exact match lets you open the copy.' },
 ];
 
 const RESULTS = [
@@ -17,14 +17,14 @@ const RESULTS = [
     tone: 'text-danger-night',
     line: 'border-danger-night/40',
     t: 'Files differ',
-    d: 'Something is missing, extra or changed. The copy is not opened, and the page lists what differs.',
+    d: 'A file was changed, or a file that is not part of the approved release was added. The copy is not opened, and the page lists what differs.',
   },
   {
     Icon: CircleHelp,
     tone: 'text-warn-night',
     line: 'border-warn-night/40',
-    t: 'Could not be checked',
-    d: 'The nodes disagreed or could not be reached. That is never treated as a pass. Try again later.',
+    t: 'Can’t confirm',
+    d: 'Approved files are missing or incomplete on the chain, or the nodes disagreed or could not be reached. That is never treated as a pass. Try again later.',
   },
 ];
 
