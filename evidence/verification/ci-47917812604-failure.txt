@@ -1,0 +1,173 @@
+integration-and-e2e	Run npm run test:integration	﻿2026-12-07T21:02:13.8722087Z ##[group]Run npm run test:integration
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:13.8722405Z ^[[36;1mnpm run test:integration^[[0m
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:13.8752167Z shell: /usr/bin/bash -e {0}
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:13.8752410Z ##[endgroup]
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:13.9569541Z 
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:13.9570466Z > fallback@0.1.0 test:integration
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:13.9570992Z > vitest run tests/integration
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:13.9571231Z 
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:14.1764039Z 
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:14.1767227Z ^[[1m^[[30m^[[46m RUN ^[[49m^[[39m^[[22m ^[[36mv4.1.12 ^[[39m^[[90m/home/runner/work/fallback/fallback^[[39m
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:14.1767728Z 
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:45.6091866Z  ^[[32m✓^[[39m tests/integration/acquire.test.ts ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[33m 30862^[[2mms^[[22m^[[39m
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:45.6093315Z      ^[[33m^[[2m✓^[[22m^[[39m finds a processor with capacity, quotes live fees, and the signed steps yield an owned circuit ready for setup ^[[33m 23805^[[2mms^[[22m^[[39m
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7347245Z  ^[[31m❯^[[39m tests/integration/verify.test.ts ^[[2m(^[[22m^[[2m22 tests^[[22m^[[2m | ^[[22m^[[33m22 skipped^[[39m^[[2m)^[[22m^[[33m 32956^[[2mms^[[22m^[[39m
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7348665Z      ^[[2m^[[90m↓^[[39m^[[22m MATCH after a complete publication, with cross-check, evidence and no upload buffer
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7349743Z      ^[[2m^[[90m↓^[[39m^[[22m recovery side verifies from (identity + digest) only, reading the manifest from chain
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7350752Z      ^[[2m^[[90m↓^[[39m^[[22m records factory implementation drift versus the upstream pin instead of hiding it
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7351790Z      ^[[2m^[[90m↓^[[39m^[[22m RPC disagreement (one node tampers with bytes) => INCONCLUSIVE, no majority vote
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7352524Z      ^[[2m^[[90m↓^[[39m^[[22m both nodes serve tampered bytes => bytes fail the on-chain hash => not MATCH, file flagged
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7353113Z      ^[[2m^[[90m↓^[[39m^[[22m both nodes lie about the declared hash => not MATCH
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7353653Z      ^[[2m^[[90m↓^[[39m^[[22m nodes hide files (chunkCount 0) => files MISSING => PARTIAL at best, not openable
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7354525Z      ^[[2m^[[90m↓^[[39m^[[22m wrong chain from one node => it is excluded; with one operator left => INCONCLUSIVE WRONG_CHAIN
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7355094Z      ^[[2m^[[90m↓^[[39m^[[22m node outage (HTTP 503) => UNREACHABLE
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7355478Z      ^[[2m^[[90m↓^[[39m^[[22m node timeout (hang) => UNREACHABLE
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7355882Z      ^[[2m^[[90m↓^[[39m^[[22m a lagging node (stale head) => refuses the read
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7356537Z      ^[[2m^[[90m↓^[[39m^[[22m unknown proxy implementation (both nodes report a swapped implementation) => IMPLEMENTATION_CHANGED, fail closed
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7357551Z      ^[[2m^[[90m↓^[[39m^[[22m identity mismatches fail closed: wrong container / circuit / token / registry / chain
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7358169Z      ^[[2m^[[90m↓^[[39m^[[22m manifest digest that the chain document does not hash to => DIFFERENT
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7358722Z      ^[[2m^[[90m↓^[[39m^[[22m a container that was never opened is reported as such
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7359170Z      ^[[2m^[[90m↓^[[39m^[[22m missing file => PARTIAL; restoring it => MATCH again
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7359681Z      ^[[2m^[[90m↓^[[39m^[[22m unexpected extra file => DIFFERENT; removing it => MATCH again
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7361190Z      ^[[2m^[[90m↓^[[39m^[[22m overwritten file with DIFFERENT bytes of the SAME length => HASH_MISMATCH, DIFFERENT, never green
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7362016Z      ^[[2m^[[90m↓^[[39m^[[22m overwritten file with a different SIZE => SIZE_MISMATCH, DIFFERENT
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7362572Z      ^[[2m^[[90m↓^[[39m^[[22m manifest document replaced on chain => DIFFERENT (manifest digest mismatch)
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7363305Z      ^[[2m^[[90m↓^[[39m^[[22m remainingTransactions: complete => nothing; partial multi-chunk file => only the missing chunks; absent => rewrite
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7364014Z      ^[[2m^[[90m↓^[[39m^[[22m plan encodes the exact putFile/appendChunk calls and puts the manifest document last
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7413327Z 
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7413738Z ^[[31m⎯⎯⎯⎯⎯⎯^[[39m^[[1m^[[41m Failed Suites 1 ^[[49m^[[22m^[[31m⎯⎯⎯⎯⎯⎯⎯^[[39m
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7414223Z 
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7416714Z ^[[41m^[[1m FAIL ^[[22m^[[49m tests/integration/verify.test.ts^[[2m [ tests/integration/verify.test.ts ]^[[22m
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7421798Z ^[[31m^[[1mContractFunctionExecutionError^[[22m: HTTP request failed.
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7422125Z 
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7422639Z URL: http://127.0.0.1:8545/
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7423409Z Request body: {"method":"eth_getTransactionCount","params":["0xb3974b14F9b9F99CEF9aC78A641619B31deccd5e","pending"]}
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7423930Z  
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7424204Z Request Arguments:
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7424666Z   from:   0xb3974b14F9b9F99CEF9aC78A641619B31deccd5e
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7425114Z   to:     0x536add8f30f03b69f6fbf29d425a816a0dc50106
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7425418Z   value:  0.08 ETH
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7426148Z   data:   0x0a0e5c9d000000000000000000000000e0ef4fffd869cbd24b2f83e6d2d83109937e05ff000000000000000000000000000000000000000000000000000000000000001f
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7426767Z  
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7427003Z Contract Call:
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7427440Z   address:   0x536add8f30f03b69f6fbf29d425a816a0dc50106
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7427912Z   function:  open(address circuits, uint256 id)
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7428450Z   args:          (0xE0EF4FffD869cBD24b2F83E6d2d83109937E05ff, 31)
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7428943Z   sender:    0xb3974b14F9b9F99CEF9aC78A641619B31deccd5e
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7429226Z 
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7429508Z Docs: https://viem.sh/docs/contract/writeContract
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7429915Z Details: fetch failed
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7430255Z Version: viem@2.58.4^[[39m
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7431004Z ^[[90m ^[[2m❯^[[22m getContractError node_modules/viem/utils/errors/getContractError.ts:^[[2m84:9^[[22m^[[39m
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7432117Z ^[[90m ^[[2m❯^[[22m writeContract.internal node_modules/viem/actions/wallet/writeContract.ts:^[[2m241:12^[[22m^[[39m
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7433031Z ^[[36m ^[[2m❯^[[22m send tests/integration/helpers/fork.ts:^[[2m134:18^[[22m^[[39m
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7483513Z     ^[[90m132|^[[39m   await pub.request({ method: 'anvil_setBalance' as never, params: [ac…
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7484765Z     ^[[90m133|^[[39m   const send = async (req: Parameters<WalletClient['writeContract']>[0…
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7485853Z     ^[[90m134|^[[39m     ^[[35mconst^[[39m hash ^[[33m=^[[39m ^[[35mawait^[[39m wallet^[[33m.^[[39m^[[34mwriteContract^[[39m(req)^[[33m;^[[39m
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7486603Z     ^[[90m   |^[[39m                  ^[[31m^^[[39m
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7487515Z     ^[[90m135|^[[39m     ^[[35mconst^[[39m r ^[[33m=^[[39m ^[[35mawait^[[39m pub^[[33m.^[[39m^[[34mwaitForTransactionReceipt^[[39m({ hash })^[[33m;^[[39m
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7488539Z     ^[[90m136|^[[39m     if (r.status !== 'success') throw new Error('provision tx reverted…
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7489464Z ^[[90m ^[[2m❯^[[22m provisionContainer tests/integration/helpers/fork.ts:^[[2m165:3^[[22m^[[39m
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7490321Z ^[[90m ^[[2m❯^[[22m tests/integration/verify.test.ts:^[[2m42:7^[[22m^[[39m
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7490662Z 
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7491115Z ^[[31m^[[1mCaused by: TransactionExecutionError^[[22m: HTTP request failed.
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7491503Z 
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7491677Z URL: http://127.0.0.1:8545/
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7492490Z Request body: {"method":"eth_getTransactionCount","params":["0xb3974b14F9b9F99CEF9aC78A641619B31deccd5e","pending"]}
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7493495Z  
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7493778Z Request Arguments:
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7494172Z   from:   0xb3974b14F9b9F99CEF9aC78A641619B31deccd5e
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7494870Z   to:     0x536add8f30f03b69f6fbf29d425a816a0dc50106
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7495276Z   value:  0.08 ETH
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7496157Z   data:   0x0a0e5c9d000000000000000000000000e0ef4fffd869cbd24b2f83e6d2d83109937e05ff000000000000000000000000000000000000000000000000000000000000001f
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7496919Z 
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7497085Z Details: fetch failed
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7497494Z Version: viem@2.58.4^[[39m
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7498464Z ^[[90m ^[[2m❯^[[22m getTransactionError node_modules/viem/_esm/utils/errors/getTransactionError.js:^[[2m11:12^[[22m^[[39m
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7499667Z ^[[90m ^[[2m❯^[[22m sendTransaction node_modules/viem/_esm/actions/wallet/sendTransaction.js:^[[2m248:15^[[22m^[[39m
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7501186Z ^[[90m ^[[2m❯^[[22m writeContract.internal node_modules/viem/_esm/actions/wallet/writeContract.js:^[[2m74:20^[[22m^[[39m
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7502185Z ^[[36m ^[[2m❯^[[22m send tests/integration/helpers/fork.ts:^[[2m134:18^[[22m^[[39m
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7503056Z ^[[90m ^[[2m❯^[[22m provisionContainer tests/integration/helpers/fork.ts:^[[2m165:3^[[22m^[[39m
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7503870Z ^[[90m ^[[2m❯^[[22m tests/integration/verify.test.ts:^[[2m42:7^[[22m^[[39m
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7504212Z 
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7504839Z ^[[31m^[[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯^[[22m^[[39m
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7509202Z ^[[31m^[[1mSerialized Error:^[[22m^[[39m ^[[90m{ details: 'fetch failed', docsPath: undefined, metaMessages: [ 'URL: http://127.0.0.1:8545/', 'Request body: {"method":"eth_getTransactionCount","params":["0xb3974b14F9b9F99CEF9aC78A641619B31deccd5e","pending"]}', ' ', 'Request Arguments:', '  from:   0xb3974b14F9b9F99CEF9aC78A641619B31deccd5e\n  to:     0x536add8f30f03b69f6fbf29d425a816a0dc50106\n  value:  0.08 ETH\n  data:   0x0a0e5c9d000000000000000000000000e0ef4fffd869cbd24b2f83e6d2d83109937e05ff000000000000000000000000000000000000000000000000000000000000001f' ], shortMessage: 'HTTP request failed.', version: '2.58.4', walk: 'Function<walk>' }^[[39m
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7513149Z ^[[31m^[[1mCaused by: HttpRequestError^[[22m: HTTP request failed.
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7513507Z 
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7513654Z URL: http://127.0.0.1:8545/
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7516707Z Request body: {"method":"eth_getTransactionCount","params":["0xb3974b14F9b9F99CEF9aC78A641619B31deccd5e","pending"]}
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7517324Z 
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7517481Z Details: fetch failed
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7517909Z Version: viem@2.58.4^[[39m
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7518698Z ^[[90m ^[[2m❯^[[22m Object.request node_modules/viem/_esm/utils/rpc/http.js:^[[2m149:23^[[22m^[[39m
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7519673Z ^[[90m ^[[2m❯^[[22m fn node_modules/viem/_esm/clients/transports/http.js:^[[2m92:25^[[22m^[[39m
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7520609Z ^[[90m ^[[2m❯^[[22m request node_modules/viem/_esm/clients/transports/http.js:^[[2m97:45^[[22m^[[39m
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7521696Z ^[[90m ^[[2m❯^[[22m withRetry.delay.count.count node_modules/viem/_esm/utils/buildRequest.js:^[[2m30:24^[[22m^[[39m
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7522794Z ^[[90m ^[[2m❯^[[22m attemptRetry node_modules/viem/_esm/utils/promise/withRetry.js:^[[2m27:30^[[22m^[[39m
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7523280Z 
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7523623Z ^[[31m^[[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯^[[22m^[[39m
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7527492Z ^[[31m^[[1mSerialized Error:^[[22m^[[39m ^[[90m{ details: 'fetch failed', docsPath: undefined, metaMessages: [ 'URL: http://127.0.0.1:8545/', 'Request body: {"method":"eth_getTransactionCount","params":["0xb3974b14F9b9F99CEF9aC78A641619B31deccd5e","pending"]}' ], shortMessage: 'HTTP request failed.', version: '2.58.4', body: { method: 'eth_getTransactionCount', params: [ '0xb3974b14F9b9F99CEF9aC78A641619B31deccd5e', 'pending' ] }, headers: undefined, status: undefined, url: 'http://127.0.0.1:8545/', walk: 'Function<walk>' }^[[39m
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7530006Z ^[[31m^[[1mCaused by: TypeError^[[22m: fetch failed^[[39m
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7531024Z ^[[31m^[[1mCaused by: Error^[[22m: connect ECONNREFUSED 127.0.0.1:8545^[[39m
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7531721Z ^[[31m^[[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯^[[22m^[[39m
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7532784Z ^[[31m^[[1mSerialized Error:^[[22m^[[39m ^[[90m{ errno: -111, code: 'ECONNREFUSED', syscall: 'connect', address: '127.0.0.1', port: 8545 }^[[39m
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7533677Z ^[[31m^[[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯^[[22m^[[39m
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7533949Z 
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7533972Z 
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7534857Z ^[[2m Test Files ^[[22m ^[[1m^[[31m1 failed^[[39m^[[22m^[[2m | ^[[22m^[[1m^[[32m1 passed^[[39m^[[22m^[[90m (2)^[[39m
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7536170Z ^[[2m      Tests ^[[22m ^[[1m^[[32m1 passed^[[39m^[[22m^[[2m | ^[[22m^[[33m22 skipped^[[39m^[[90m (23)^[[39m
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7537066Z ^[[2m   Start at ^[[22m 21:02:14
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7538220Z ^[[2m   Duration ^[[22m 33.56s^[[2m (transform 361ms, setup 0ms, import 907ms, tests 63.82s, environment 0ms)^[[22m
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7539114Z 
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7543904Z 
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.7609749Z ##[error]ContractFunctionExecutionError: HTTP request failed.
+integration-and-e2e	Run npm run test:integration	
+integration-and-e2e	Run npm run test:integration	URL: http://127.0.0.1:8545/
+integration-and-e2e	Run npm run test:integration	Request body: {"method":"eth_getTransactionCount","params":["0xb3974b14F9b9F99CEF9aC78A641619B31deccd5e","pending"]}
+integration-and-e2e	Run npm run test:integration	 
+integration-and-e2e	Run npm run test:integration	Request Arguments:
+integration-and-e2e	Run npm run test:integration	  from:   0xb3974b14F9b9F99CEF9aC78A641619B31deccd5e
+integration-and-e2e	Run npm run test:integration	  to:     0x536add8f30f03b69f6fbf29d425a816a0dc50106
+integration-and-e2e	Run npm run test:integration	  value:  0.08 ETH
+integration-and-e2e	Run npm run test:integration	  data:   0x0a0e5c9d000000000000000000000000e0ef4fffd869cbd24b2f83e6d2d83109937e05ff000000000000000000000000000000000000000000000000000000000000001f
+integration-and-e2e	Run npm run test:integration	 
+integration-and-e2e	Run npm run test:integration	Contract Call:
+integration-and-e2e	Run npm run test:integration	  address:   0x536add8f30f03b69f6fbf29d425a816a0dc50106
+integration-and-e2e	Run npm run test:integration	  function:  open(address circuits, uint256 id)
+integration-and-e2e	Run npm run test:integration	  args:          (0xE0EF4FffD869cBD24b2F83E6d2d83109937E05ff, 31)
+integration-and-e2e	Run npm run test:integration	  sender:    0xb3974b14F9b9F99CEF9aC78A641619B31deccd5e
+integration-and-e2e	Run npm run test:integration	
+integration-and-e2e	Run npm run test:integration	Docs: https://viem.sh/docs/contract/writeContract
+integration-and-e2e	Run npm run test:integration	Details: fetch failed
+integration-and-e2e	Run npm run test:integration	Version: viem@2.58.4
+integration-and-e2e	Run npm run test:integration	 ❯ getContractError node_modules/viem/utils/errors/getContractError.ts:84:9
+integration-and-e2e	Run npm run test:integration	 ❯ writeContract.internal node_modules/viem/actions/wallet/writeContract.ts:241:12
+integration-and-e2e	Run npm run test:integration	 ❯ send tests/integration/helpers/fork.ts:134:18
+integration-and-e2e	Run npm run test:integration	 ❯ provisionContainer tests/integration/helpers/fork.ts:165:3
+integration-and-e2e	Run npm run test:integration	 ❯ tests/integration/verify.test.ts:42:7
+integration-and-e2e	Run npm run test:integration	
+integration-and-e2e	Run npm run test:integration	⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+integration-and-e2e	Run npm run test:integration	Serialized Error: { details: 'fetch failed', docsPath: '/docs/contract/writeContract', metaMessages: [ 'URL: http://127.0.0.1:8545/', 'Request body: {"method":"eth_getTransactionCount","params":["0xb3974b14F9b9F99CEF9aC78A641619B31deccd5e","pending"]}', ' ', 'Request Arguments:', '  from:   0xb3974b14F9b9F99CEF9aC78A641619B31deccd5e\n  to:     0x536add8f30f03b69f6fbf29d425a816a0dc50106\n  value:  0.08 ETH\n  data:   0x0a0e5c9d000000000000000000000000e0ef4fffd869cbd24b2f83e6d2d83109937e05ff000000000000000000000000000000000000000000000000000000000000001f', ' ', 'Contract Call:', '  address:   0x536add8f30f03b69f6fbf29d425a816a0dc50106\n  function:  open(address circuits, uint256 id)\n  args:          (0xE0EF4FffD869cBD24b2F83E6d2d83109937E05ff, 31)\n  sender:    0xb3974b14F9b9F99CEF9aC78A641619B31deccd5e' ], shortMessage: 'HTTP request failed.', version: '2.58.4', abi: [ { name: 'open', type: 'function', stateMutability: 'payable', inputs: [ { type: 'address', name: 'circuits' }, { type: 'uint256', name: 'id' } ], outputs: [ { type: 'address' } ] }, { name: 'FEE', type: 'function', stateMutability: 'view', inputs: [], outputs: [ { type: 'uint256' } ] }, { name: 'accountOf', type: 'function', stateMutability: 'view', inputs: [ { type: 'address', name: 'circuits' }, { type: 'uint256', name: 'id' } ], outputs: [ { type: 'address' } ] }, { name: 'isOpened', type: 'function', stateMutability: 'view', inputs: [ { type: 'address', name: 'circuits' }, { type: 'uint256', name: 'id' } ], outputs: [ { type: 'bool' } ] } ], args: [ '0xE0EF4FffD869cBD24b2F83E6d2d83109937E05ff', 31n ], contractAddress: '0x536add8f30f03b69f6fbf29d425a816a0dc50106', formattedArgs: undefined, functionName: 'open', sender: '0xb3974b14F9b9F99CEF9aC78A641619B31deccd5e', walk: 'Function<walk>' }
+integration-and-e2e	Run npm run test:integration	Caused by: Caused by: TransactionExecutionError: HTTP request failed.
+integration-and-e2e	Run npm run test:integration	
+integration-and-e2e	Run npm run test:integration	URL: http://127.0.0.1:8545/
+integration-and-e2e	Run npm run test:integration	Request body: {"method":"eth_getTransactionCount","params":["0xb3974b14F9b9F99CEF9aC78A641619B31deccd5e","pending"]}
+integration-and-e2e	Run npm run test:integration	 
+integration-and-e2e	Run npm run test:integration	Request Arguments:
+integration-and-e2e	Run npm run test:integration	  from:   0xb3974b14F9b9F99CEF9aC78A641619B31deccd5e
+integration-and-e2e	Run npm run test:integration	  to:     0x536add8f30f03b69f6fbf29d425a816a0dc50106
+integration-and-e2e	Run npm run test:integration	  value:  0.08 ETH
+integration-and-e2e	Run npm run test:integration	  data:   0x0a0e5c9d000000000000000000000000e0ef4fffd869cbd24b2f83e6d2d83109937e05ff000000000000000000000000000000000000000000000000000000000000001f
+integration-and-e2e	Run npm run test:integration	
+integration-and-e2e	Run npm run test:integration	Details: fetch failed
+integration-and-e2e	Run npm run test:integration	Version: viem@2.58.4
+integration-and-e2e	Run npm run test:integration	 ❯ getTransactionError node_modules/viem/_esm/utils/errors/getTransactionError.js:11:12
+integration-and-e2e	Run npm run test:integration	 ❯ sendTransaction node_modules/viem/_esm/actions/wallet/sendTransaction.js:248:15
+integration-and-e2e	Run npm run test:integration	 ❯ writeContract.internal node_modules/viem/_esm/actions/wallet/writeContract.js:74:20
+integration-and-e2e	Run npm run test:integration	 ❯ send tests/integration/helpers/fork.ts:134:18
+integration-and-e2e	Run npm run test:integration	 ❯ provisionContainer tests/integration/helpers/fork.ts:165:3
+integration-and-e2e	Run npm run test:integration	 ❯ tests/integration/verify.test.ts:42:7
+integration-and-e2e	Run npm run test:integration	
+integration-and-e2e	Run npm run test:integration	⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+integration-and-e2e	Run npm run test:integration	Serialized Error: { details: 'fetch failed', docsPath: undefined, metaMessages: [ 'URL: http://127.0.0.1:8545/', 'Request body: {"method":
+integration-and-e2e	Run npm run test:integration	2026-12-07T21:02:47.8090510Z ##[error]Process completed with exit code 1.

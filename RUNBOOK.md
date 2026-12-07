@@ -70,6 +70,8 @@ npm run test:integration        # tests/integration: real contract bytecode on a
 npm run test:e2e                # Playwright against the fork stack (builds first: npm run build:e2e)
 npm run check                   # typecheck + lint + unit
 ```
+Integration files run sequentially (`--no-file-parallelism`) because they share `FORK_PORT` and each file owns its fork setup/teardown. Keep this flag when running the suite directly; parallel files can stop Anvil while another file is still using it.
+
 Evidence is written to `evidence/` (`verification/`, `accessibility/`, `frontend/`, `chain/`, `fork/`).
 
 ## 7. Data and recovery

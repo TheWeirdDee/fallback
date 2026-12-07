@@ -21,7 +21,7 @@
     "lint": "eslint \"packages/*/{src,test}/**/*.{ts,tsx}\" \"apps/*/src/**/*.{ts,tsx}\" \"tests/**/*.ts\" && prettier --check \"packages/*/{src,test}/**/*.{ts,tsx}\" \"apps/*/src/**/*.{ts,tsx}\" \"tests/**/*.ts\" \"*.ts\" \"*.mjs\" --log-level warn",
     "format": "prettier --write \"packages/*/{src,test}/**/*.{ts,tsx}\" \"apps/*/src/**/*.{ts,tsx}\" \"tests/**/*.ts\" \"*.ts\" \"*.mjs\"",
     "test:unit": "vitest run packages tests/unit",
-    "test:integration": "vitest run tests/integration",
+    "test:integration": "vitest run tests/integration --no-file-parallelism",
     "check": "npm run typecheck && npm run lint && npm run test:unit",
     "check:vendor": "node scripts/check-vendor.mjs",
     "phase0:live-read": "node scripts/phase0-live-read.mjs",

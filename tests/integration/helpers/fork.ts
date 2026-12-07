@@ -1,6 +1,7 @@
 // Integration harness: a local anvil fork of X Layer mainnet (chain id 196). TEST ENVIRONMENT ONLY.
 // Uses throwaway keys funded with anvil_setBalance. Never touches mainnet state: forks are local.
 import { spawn, type ChildProcess } from 'node:child_process';
+import { once } from 'node:events';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { createPublicClient, createWalletClient, defineChain, http, parseEventLogs, toHex, type PublicClient, type WalletClient } from 'viem';
@@ -49,7 +50,6 @@ async function chainIdOf(url: string): Promise<number | null> {
   }
 }
 
-let spawned: ChildProcess | null = null;
 /** Opt-in setup timings (DEBUG_FORK=1): shows which step is slow when the fork's upstream is slow or unreachable. */
 const t0 = Date.now();
 const trace = (step: string) => {
@@ -59,7 +59,7 @@ const trace = (step: string) => {
 export async function ensureFork(): Promise<() => Promise<void>> {
   if ((await chainIdOf(FORK_URL)) === 196) return async () => {};
   const bin = process.env.ANVIL_BIN ?? join(homedir(), '.foundry', 'bin', process.platform === 'win32' ? 'anvil.exe' : 'anvil');
-  spawned = spawn(
+  const spawned: ChildProcess = spawn(
     bin,
     [
       '--fork-url',
@@ -88,7 +88,10 @@ export async function ensureFork(): Promise<() => Promise<void>> {
   if ((await chainIdOf(FORK_URL)) !== 196) throw new Error('anvil fork did not start (is Foundry installed? set ANVIL_BIN)');
   trace('anvil fork answering');
   return async () => {
-    spawned?.kill();
+    if (spawned.exitCode !== null || spawned.signalCode !== null) return;
+    const exited = once(spawned, 'exit');
+    spawned.kill();
+    await exited;
   };
 }
 
