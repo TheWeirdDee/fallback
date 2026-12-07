@@ -13,7 +13,7 @@ A task is DONE only with a linked artefact. Updated 2026-11-22. **Version contro
 | Chain id, bytecode, ERC-1967 implementation slots (live mainnet) | DONE | `evidence/chain/phase0-live-read-*.json` |
 | Real MAINNET independent read + SHA-256 recompute (third-party site `2.2.0.tape`) | DONE | same + `evidence/chain/raw/` |
 | Write path (mint → tape-out → open → activate → putFile/appendChunk) with real bytecode | DONE (fork) | `evidence/fork/phase0-fork-cycle-*.json` |
-| **Real X Layer MAINNET publication by Fallback** | **WAITING_FOR_HUMAN** | `MANUAL_ACTION_REQUIRED.md` |
+| **Real X Layer MAINNET publication by Fallback** | DONE | Release `1.0.0` on circuit `29.2.2.tape` (7 Dec 2026): published, independently verified MATCH, approved. Recovery link re-verified read-only (`evidence/chain/mainnet/verify-rel_76946110…json`) |
 | Negative cases: wrong chain, RPC disagreement/timeout/outage, stale head, swapped implementation, tampered bytes/hash, missing/extra files, identity mismatch, not-opened, manifest tamper, reverted/pending/reorg classification | DONE (fork + unit) | `tests/integration/verify.test.ts` (22), `packages/chain/test/lifecycle.test.ts` |
 
 ## P0 product capabilities
@@ -22,7 +22,7 @@ A task is DONE only with a linked artefact. Updated 2026-11-22. **Version contro
 | Accept one static build (zip or folder) | DONE | `apps/operator/src/app/api/uploads`, E2E 2 |
 | Validate paths, counts, sizes, types, prohibited content, secrets (reasons shown) | DONE | `packages/core/test/validate.test.ts`, E2E 3 |
 | Deterministic manifest + canonical digest + release identity | DONE | `packages/core/test/release.test.ts`, `manifest-parse.test.ts`, `docs/architecture/MANIFEST-AND-TRUST.md` |
-| Publish through TapeOut on X Layer with wallet signing, resumable, lifecycle-correct | DONE (fork) | E2E 4; mainnet: WAITING_FOR_HUMAN |
+| Publish through TapeOut on X Layer with wallet signing, resumable, lifecycle-correct | DONE (fork + mainnet) | E2E 4; mainnet release 1.0.0 published and approved (7 Dec 2026) |
 | Independent retrieval + recompute + compare, evidence captured | DONE (fork + mainnet read path) | integration, E2E 6/7 |
 | Approval only after verification, bound to identity, replay-safe | DONE | unit + E2E 5/6/12 |
 | Separate recovery URL; isolated sandboxed viewer; wallet-free visitor; partial/mismatch/unavailable/untrusted states | DONE (fork) | E2E 9/10/11a–h + forged-link specs |
@@ -65,11 +65,10 @@ A task is DONE only with a linked artefact. Updated 2026-11-22. **Version contro
 | Competition rules / deadline reconfirmation | DONE (3 Dec 2026) | Official page https://web3.okx.com/xlayer/build-x-series: event "X Layer TapeOut Accelerate", Google Form submission, deadline 7 Dec 2026 23:59 UTC (still marked provisional), video recommended ≤ 3 min as a judging criterion (`docs/product/SUBMISSION.md`) |
 
 ## Remaining, all needing a human
-1. **Mainnet publication** and read-back (`MANUAL_ACTION_REQUIRED.md`).
-2. External uncoached testers, customer interviews, signed-mirror baseline (`docs/product/VALIDATION-PROTOCOLS.md`).
-3. Demo recording; reconfirm rules/deadline; submit (needs the owner's authorisation).
-4. Person-run screen-reader, Firefox, Safari and device testing.
-5. Re-run the cross-browser E2E suite (chromium/firefox/webkit) after the 12-03 failures were reconciled (stale copy assertions fixed; see D-030). The last recorded cross-browser run was not green, so no green cross-browser result exists yet.
+1. External uncoached testers, customer interviews, signed-mirror baseline (`docs/product/VALIDATION-PROTOCOLS.md`).
+2. Demo recording; reconfirm rules/deadline; submit (needs the owner's authorisation).
+3. Person-run screen-reader, Firefox, Safari and device testing.
+4. Re-run the cross-browser E2E suite (chromium/firefox/webkit) after the 12-03 failures were reconciled (stale copy assertions fixed; see D-030). The last recorded cross-browser run was not green, so no green cross-browser result exists yet.
 
 ## 2026-12-01 build audit
 - Audited Git history, critical implementation paths, copy, deployment configuration and byte-identical duplicate documents. Findings remain open; see `evidence/AUDIT-2026-12-01.md`.

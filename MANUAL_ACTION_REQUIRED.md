@@ -2,12 +2,12 @@
 
 Actions that need a human (`docs/product/SUBMISSION.md`).
 
-1. **Real X Layer mainnet publication** (below).
-2. ~~**Public access link.**~~ Done on 1 December 2026: https://operator-production-23820637.up.railway.app (homepage and dashboard) on Railway and https://fallback-recovery.vercel.app (recovery portal) on Vercel. `FALLBACK_OPERATOR_ADDRESS` is set on Railway (service `operator`) to `0x97f32Ba0b4DD5c274DFD9C2A7e6Aa403a9B7dE8d` with `FALLBACK_CHAIN_ENV=mainnet` (checked 3 December 2026). Confirm that address is the wallet you will sign with.
+1. ~~**Real X Layer mainnet publication.**~~ **Done on 7 December 2026**: release `1.0.0` published on circuit `29.2.2.tape`, independently verified MATCH and approved by `0x97f32Ba0b4DD5c274DFD9C2A7e6Aa403a9B7dE8d`. Recovery link re-verified read-only (`evidence/chain/mainnet/verify-rel_76946110…json`). The step-by-step below is kept as the record of how it was done.
+2. ~~**Public access link.**~~ Done on 1 December 2026: https://operator-production-23820637.up.railway.app (homepage and dashboard) on Railway and https://fallback-recovery.vercel.app (recovery portal) on Vercel. `FALLBACK_OPERATOR_ADDRESS` is set on Railway (service `operator`) to `0x97f32Ba0b4DD5c274DFD9C2A7e6Aa403a9B7dE8d` with `FALLBACK_CHAIN_ENV=mainnet`.
 
 # 1. Real X Layer mainnet publication
 
-**Status: WAITING_FOR_HUMAN (all other work continues).**
+**Status: DONE (7 December 2026).**
 
 ## What you must do
 Publish the demo release to X Layer **mainnet** from a wallet you control, using the Fallback operator app's *Publish* step. That wallet must (a) hold ≈ 0.1 OKB, and (b) own a TapeOut circuit NFT on an existing X Layer CPU whose container is opened and activated.

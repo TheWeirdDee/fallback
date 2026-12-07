@@ -2,7 +2,7 @@
 
 Event page (checked 3 December 2026): https://web3.okx.com/xlayer/build-x-series · submit via the event's Google Form (https://forms.gle/EoDNbxQ65dev1wFd9) by **7 December 2026, 23:59 UTC** (provisional; 00:59 WAT on 8 December). The video is not a form requirement but is a judging criterion (recommended ≤ 3 minutes).
 
-Prepared 1 December 2026 for the project owner. **Status, everywhere:** live X Layer mainnet read path (deployed); publication proven on a local fork with the real TapeOut contracts; first Fallback publication to mainnet pending. Read against the official event text ("How to participate" and "Judging criteria"), line by line. Every "met" below points at evidence in this repository. Nothing here is a claim of mainnet use, adoption or revenue.
+Prepared 1 December 2026 for the project owner; updated 7 December 2026 after the first mainnet publication. **Status:** release `1.0.0` is published, independently verified and approved on X Layer mainnet (circuit `29.2.2.tape`, 7 Dec 2026); the recovery link re-verifies read-only (`evidence/chain/mainnet/`). Read against the official event text ("How to participate" and "Judging criteria"), line by line. Every "met" below points at evidence in this repository. Nothing here is a claim of adoption or revenue.
 
 **Deadline:** 7 December 2026, 23:59 UTC, through the event's Google Form. Reconfirm on the official page before submitting.
 
@@ -10,7 +10,7 @@ Prepared 1 December 2026 for the project owner. **Status, everywhere:** live X L
 
 | Event requirement | How Fallback meets it | Evidence | Status |
 |---|---|---|---|
-| Build within the TapeOut ecosystem and use TapeOut circuits, contracts or on-chain data on X Layer, or run on X Layer DeWEB | Releases are written into a TapeOut circuit's container through the DeWEB **SiteRegistry** on X Layer (chain 196), then read back with the vendored **TapeKit** kernel. The recovery page reads TapeOut on-chain data in the visitor's browser. | `evidence/PHASE0-GO-NO-GO.md` (live mainnet read of a real DeWEB site; full write cycle on a fork with the real contract bytecode); `tests/integration` (22/22 on a fork pinned at block 77,353,000, 1 Dec 2026); `packages/chain` | Met in code and on a fork. **A Fallback-initiated mainnet publication has not happened yet** (`MANUAL_ACTION_REQUIRED.md`). |
+| Build within the TapeOut ecosystem and use TapeOut circuits, contracts or on-chain data on X Layer, or run on X Layer DeWEB | Releases are written into a TapeOut circuit's container through the DeWEB **SiteRegistry** on X Layer (chain 196), then read back with the vendored **TapeKit** kernel. The recovery page reads TapeOut on-chain data in the visitor's browser. | `evidence/PHASE0-GO-NO-GO.md` (live mainnet read of a real DeWEB site); `tests/integration` (against real contract bytecode on a fork); `evidence/chain/mainnet/` (release 1.0.0 published, verified MATCH, approved, re-verified read-only) | **Met on mainnet**: release `1.0.0` on circuit `29.2.2.tape`, approved by `0x97f3…dE8d`, recovery link verifies in a browser. |
 | Eligible directions: apps, games, online services, developer tools… addressing real needs of Web2 and Web3 users | A developer tool and service for release continuity. Visitors need no wallet, so it serves Web2 sites as well as Web3 front-ends. | Homepage sections 06 and 07 | Met |
 | Description must explain the product or service | See section 3 (paste-ready text). | — | Draft ready |
 | …target users and how to reach them | Section 3, "Who it is for" and "How we reach them". | — | Draft ready (a plan, not traction) |
@@ -29,7 +29,7 @@ Prepared 1 December 2026 for the project owner. **Status, everywhere:** live X L
 | User value and commercial potential | A clear failure mode (the host, domain or pipeline is what broke, and backups sit next to it) and a second route that does not share it. Free self-hosted use plus planned paid automation. A dedicated [`/pricing`](https://operator-production-23820637.up.railway.app/pricing) page spells out the target markets, why each pays, the recurring-revenue logic (every release re-runs the loop, drills, drift alerts) and the cost structure (self-host is free because it costs us nothing; hosted tiers are where the margin is). | No interviews, pilots or customers yet (`docs/product/VALIDATION-PROTOCOLS.md`). |
 | Innovation | Uses DeWEB as a **continuity layer**, not as primary hosting: a signed, self-verifying recovery link, verified in the visitor's browser against a pinned block by two independent operators, with fail-closed results. | Static sites only. |
 | Ecosystem integration | DeWEB SiteRegistry + TapeOut circuits/containers + TapeKit kernel, with implementation pinning and live fee reads. | FabX, TapeCode and TapeSend are not used. A strong addition would be hosting the recovery portal itself on DeWEB (needs a real static export: audit finding 7). |
-| Product readiness and UX | Complete journey (upload, validate, publish, verify, approve, share, visitor check, sandboxed copy, drill), 51 browser tests on a local fork, accessible public site with motion that respects reduced-motion settings; deployed on Railway with live mainnet reads. | First mainnet publication pending; operator wallet not yet configured on the deployment; publishing still needs a wallet that owns a TapeOut circuit, which is a real barrier for new users. Open audit findings listed in section 4. |
+| Product readiness and UX | Complete journey (upload, validate, publish, verify, approve, share, visitor check, sandboxed copy, drill), browser tests on a local fork, accessible public site with motion that respects reduced-motion settings; deployed on Railway with live mainnet reads, and a real mainnet release approved end-to-end. | Publishing still needs a wallet that owns a TapeOut circuit (with an in-app "get a circuit" flow), which is a real barrier for new users. Open audit findings listed in section 4. |
 | Demo video | Deferred by the owner. `docs/product/DEMO-SCRIPT.md` has a script. | Not recorded. |
 
 ## 3. Paste-ready project description (edit before submitting)
@@ -55,7 +55,7 @@ Prepared 1 December 2026 for the project owner. **Status, everywhere:** live X L
 ## 4. What still stands between this build and a strong submission
 
 1. ~~Access link~~: done (operator on Railway, recovery portal on Vercel, see section 3).
-2. **Mainnet proof**: one real publication and a recovery link that verifies on X Layer mainnet (`MANUAL_ACTION_REQUIRED.md`, action 1).
+2. ~~Mainnet proof~~: done on 7 December 2026 — release `1.0.0` published, verified and approved on X Layer mainnet; recovery link re-verified read-only (`evidence/chain/mainnet/verify-rel_76946110…json`).
 3. ~~License~~: done. MIT (`LICENSE`), so the site says "open source".
 4. ~~Open audit findings~~: done. All twelve findings from `evidence/AUDIT-2026-12-01.md` were addressed on 1 December (`DECISIONS.md` D-022, D-024, D-026).
 5. **Demo video** (deferred by the owner).
