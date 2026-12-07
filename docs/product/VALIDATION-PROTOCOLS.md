@@ -26,7 +26,11 @@ Fill the table with one row per interview, including the verbatim quote and any 
 
 | # | Role / product type | Date | Does today | Would maintain a recovery link? | Would pay (per site/mo) | Objections / disinterest (verbatim) | The one-line quote |
 |---|---|---|---|---|---|---|---|
-| — | _no interviews held_ | | | | | | |
+| 1 | _role not captured yet_ | 2026-12-07 | — | Yes | — | — | _quote not captured yet_ |
+| 2 | _role not captured yet_ | 2026-12-07 | — | Yes | — | — | _quote not captured yet_ |
+| 3 | _not held_ | | | | | | |
+
+**Progress: 2 of 3 interviews held (both positive).** The verbatim quote, role and willingness-to-pay cells above are still to be filled — capture the exact sentence each person said and add one more interview to reach the ≥3 threshold.
 
 ## 12.2 External uncoached usability — status: WAITING_FOR_HUMAN
 ≥ 2 people who did not build the product open a recovery link **without coaching**. Use a fresh browser profile. Give only: "Your team's website is down. Here is a link from an announcement. Open it and tell me what you found." Observe silently.
