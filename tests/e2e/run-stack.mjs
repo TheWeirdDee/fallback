@@ -33,7 +33,7 @@ rmSync(join(DATA, 'fallback.db'), { force: true }); rmSync(join(DATA, 'fallback.
 if ((await chainId(FORK_URL)) !== 196) {
   const bin = process.env.ANVIL_BIN ?? join(homedir(), '.foundry', 'bin', process.platform === 'win32' ? 'anvil.exe' : 'anvil');
   log('starting anvil fork of', process.env.FORK_UPSTREAM ?? 'https://rpc.xlayer.tech');
-  run('anvil', bin, ['--fork-url', process.env.FORK_UPSTREAM ?? 'https://rpc.xlayer.tech', '--fork-block-number', String(process.env.FORK_BLOCK ?? 77353000), '--chain-id', '196', '--port', '8545', '--auto-impersonate', '--silent', '--block-time', '2', '--retries', '20', '--fork-retry-backoff', '1500', '--timeout', '60000'], {}, ROOT);
+  run('anvil', bin, ['--fork-url', process.env.FORK_UPSTREAM ?? 'https://rpc.xlayer.tech', '--fork-block-number', String(process.env.FORK_BLOCK ?? 77890000), '--chain-id', '196', '--port', '8545', '--auto-impersonate', '--silent', '--block-time', '2', '--retries', '20', '--fork-retry-backoff', '1500', '--timeout', '60000'], {}, ROOT);
   for (let i = 0; i < 90 && (await chainId(FORK_URL)) !== 196; i++) await new Promise((r) => setTimeout(r, 1000));
   if ((await chainId(FORK_URL)) !== 196) throw new Error('anvil fork failed to start');
 }

@@ -28,10 +28,10 @@ export const FORK_URL = `http://127.0.0.1:${FORK_PORT}`;
 const UPSTREAM = process.env.FORK_UPSTREAM ?? 'https://rpc.xlayer.tech';
 /**
  * Forks start from a RECORDED X Layer block, not "latest", so a passing run is a reproducible snapshot (audit 2026-12-01).
- * rpc.xlayer.tech serves historical state (checked 1,000,000 blocks back on 2026-12-01). Override with FORK_BLOCK.
- * Keep in step with tests/e2e/run-stack.mjs.
+ * Keep in step with tests/e2e/run-stack.mjs. Bump periodically: an old block makes anvil fetch deep historical state,
+ * which is slow and can crash the fork mid-run (ECONNREFUSED) — 2026-12-07 moved it from 77,353,000 to 77,890,000.
  */
-export const FORK_BLOCK = Number(process.env.FORK_BLOCK ?? 77_353_000);
+export const FORK_BLOCK = Number(process.env.FORK_BLOCK ?? 77_890_000);
 
 const chain = defineChain({ id: 196, name: 'X Layer (local fork)', nativeCurrency: { name: 'OKB', symbol: 'OKB', decimals: 18 }, rpcUrls: { default: { http: [FORK_URL] } } });
 
